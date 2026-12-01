@@ -11,7 +11,6 @@ import type { MediaAsset } from '../components/primitives/Media';
 
 export const aboutHero = {
   headline: 'When everyone can make, knowing what to make matters more.',
-  statement: 'AI makes execution faster. Taste, judgment and strategy make it valuable.',
 };
 
 export const aboutTabs = {
@@ -27,14 +26,29 @@ export type AboutTabId = (typeof aboutTabs.tabs)[number]['id'];
 /* ── Chapter 1 · About me ────────────────────────────────────────────── */
 
 export const aboutIntroduction = {
-  /** Full-width portrait (Figma Frame 521, 1278 × 565). Add `src` and `alt` when the photo is ready. */
+  /**
+   * Full-width portrait (Figma Frame 521, 1278 × 565): trying the Mount Fuji photo in autumn.
+   * The earlier Eiffel Tower portrait is kept at /about/portrait.webp with the alt
+   * 'Fernanda Rosa in a white beret, round glasses and a fleece coat, smiling under the lit Eiffel Tower at night.'
+   */
   portrait: {
     type: 'image',
-    aspectRatio: '1280 / 565',
-    objectPosition: 'center 30%',
+    src: '/about/portrait-fuji-2048.webp', // a lighter copy (491 KB) of portrait-fuji.webp (1.1 MB), same look at display size
+    alt: 'Fernanda Rosa in round glasses and a red puffer jacket under orange autumn leaves, Mount Fuji behind her.',
+    // The whole photo is served; the taller band frames Fuji's peak down to the waist.
+    aspectRatio: '1280 / 800',
+    objectPosition: '50% 48%',
     placeholder: 'Portrait — Fernanda Rosa',
   } satisfies MediaAsset,
-  metadata: ['Bachelor of Design.', 'Based in Heidelberg, Germany.', 'Originally from Brazil.'],
+  /** Second portrait, below the introduction, in the photo's own 3 : 4 format: the Louvre pyramid at night. */
+  portraitSecond: {
+    type: 'image',
+    src: '/about/portrait-louvre.webp',
+    alt: 'Fernanda Rosa in a grey beret, round glasses and a fleece coat, smiling in front of the lit Louvre pyramid at night.',
+    aspectRatio: '1500 / 2000',
+    placeholder: 'Portrait — Fernanda Rosa at the Louvre',
+  } satisfies MediaAsset,
+  metadata: ['Bachelor of Visual Design with Marketing Focus, ESPM', 'Based in Heidelberg, Germany.', 'Originally from Brazil.'],
   // Fernanda's wording, built on the original Figma About opening. **…** marks bold.
   body: [
     'Frosa is the independent practice of designer Fernanda Rosa, focused on **identity systems**, **digital products**, **user experience strategy** and the details that shape everyday experiences.',
@@ -50,11 +64,13 @@ export const fromPhotoshop = {
     'Over 12 years in design, from visual identities and digital experiences to UX research and product strategy.',
     'The tools have changed. My attention to detail hasn’t.',
   ],
-  /** Reserved image slot. Add `src` and `alt` when the image is ready. */
+  /** Presenting at an all-hands, kept in the photo's own portrait format. */
   media: {
     type: 'image',
-    aspectRatio: '2 / 1',
-    placeholder: 'Image — early work or a personal moment',
+    src: '/about/presenting.webp',
+    alt: 'Fernanda Rosa presenting beside a projected slide that reads “For All Hands”, a laptop with an Appose sticker in front of her.',
+    aspectRatio: '1051 / 1496',
+    placeholder: 'Image — presenting at an all-hands',
   } satisfies MediaAsset,
 };
 
@@ -62,7 +78,7 @@ export const experienceWorldMap = {
   /** Accessible name of the section (no visible heading). */
   label: 'Projects in multiple countries',
   /** Describes the highlighted regions for screen readers. */
-  mapLabel: 'World map highlighting North America, South America, Europe and South Asia',
+  mapLabel: 'World map highlighting the countries of the projects: the United States (including Alaska), Brazil, Norway (including Svalbard), Spain, Germany and India',
 };
 
 export type Milestone = {
@@ -107,13 +123,14 @@ export const careerTimeline = {
       milestones: [
         { year: '2016', title: 'From identity to digital', text: 'Translating visual identities into digital experiences through interface design and user flows.', org: '3G Comunicação' },
         { year: '2017', title: 'Designing for complexity', text: 'My first large-scale UX project: complex information made clear, in a fast-moving startup.', org: '4all, Grupo Four' },
-        { year: '2019', title: 'Modernizing established products', text: 'A mature hospitality platform, balancing familiar experiences with a modern, evolving product.', org: 'Pmweb, Let’s Book, CRM' },
+        { year: '2019', title: 'Leading For All Hands', text: 'One of the leaders of For All Hands, an initiative of talks and team-building events for the teams and companies at Hub 4all.', org: 'Hub 4all' },
+        { year: '2019–2021', title: 'Modernizing established products', text: 'A mature hospitality platform, balancing familiar experiences with a modern, evolving product.', org: 'Pmweb, Letsbook, CRM' },
       ],
     },
     {
       title: 'Research, strategy and product decisions',
       milestones: [
-        { year: '2021', title: 'Designing at scale', text: 'Multicultural teams and data-informed products, improved through rapid feedback and customer insight.', org: 'GreatPetCare (Covetrus)' },
+        { year: '2021–2024', title: 'Designing at scale', text: 'Multicultural teams and data-informed products, improved through rapid feedback and customer insight.', org: 'GreatPetCare (Covetrus)' },
         { year: '2022', title: 'Designing across the pet industry', text: 'Short-term product and brand initiatives for pet-focused companies.', org: 'Guaw, Pawprint Oxygen, Angel Paw' },
         { year: '2024', title: 'Leading in a startup environment', text: 'A German startup where ownership, collaboration and rapid iteration were essential.', org: 'Appose' },
       ],
@@ -121,10 +138,76 @@ export const careerTimeline = {
     {
       title: 'Cross-functional collaboration and AI-\u2060assisted building',
       milestones: [
-        { year: '2026', title: 'Designing closer to the product', text: 'Working in product codebases with engineers, using AI-\u2060assisted tools to prototype and refine.' },
+        { year: '2026', title: 'Designing closer to the product', text: 'Working in product codebases with engineers: vibe coding the final front end with AI for developers to review, guided by design-system documentation.' },
       ],
     },
   ] as CareerStage[],
+};
+
+/** The languages I work in (Figma About, 348:30–348:37); shown as the first FAQ answer. */
+export const languages = {
+  items: [
+    { language: 'Portuguese', level: 'Native' },
+    { language: 'English', level: 'C1' },
+    { language: 'German', level: 'A2' },
+    { language: 'Spanish', level: 'A2' },
+  ],
+};
+
+export type FaqItem = { question: string; answer: string; link?: { label: string; href: string } };
+
+/**
+ * FAQ at the end of About me, replacing the languages block. Every answer restates something the
+ * site already says (contact page, About my work, the timeline, the industries band): no new claims.
+ */
+export const faq = {
+  label: 'FAQ',
+  heading: 'Questions people often ask.',
+  items: [
+    {
+      question: 'Which languages do you speak?',
+      answer: `${languages.items.map((l) => `${l.language} (${l.level === 'Native' ? 'native' : l.level})`).join(', ').replace(/, ([^,]*)$/, ' and $1')}.`,
+    },
+    {
+      // where I can work: confirmed by Fernanda 2026-11-27, merged into this answer 2026-11-28
+      question: 'Where are you based?',
+      answer: 'In Heidelberg, Germany. I’m originally from Brazil. I’m open to remote work from anywhere in Europe, or in person in Heidelberg or Valencia, Spain.',
+    },
+    {
+      question: 'What kind of work are you open to?',
+      answer: 'Independent projects, design collaborations, product team opportunities and professional conversations.',
+      link: { label: 'Get in touch', href: '/contact' },
+    },
+    {
+      question: 'Which industries have you worked in?',
+      answer: 'HR technology, AI, hospitality, e-commerce, pet healthcare, media and publishing, gaming and esports, and sustainability.',
+    },
+    {
+      // leading projects confirmed by Fernanda, 2026-11-27; the rest is what the case studies and
+      // About my work already describe
+      question: 'What are your main responsibilities?',
+      answer: 'I lead projects and design initiatives, aligning priorities and helping teams move from decisions to action. Along the way: research with users and data, competitive analysis, product direction, information architecture, UX/UI design, design systems, brand identity, prototyping, front-end building, testing, including A/B tests, and refining the work from the overall direction to the smallest details. I work alongside product managers, engineers, stakeholders and other designers.',
+    },
+    {
+      question: 'How do you start a brand identity project?',
+      answer: 'With the client’s own ideas: a questionnaire after the brief, then research into competitors and references, then two or three distinct directions to compare before one is refined into the identity.',
+    },
+    {
+      question: 'Which tools do you use?',
+      answer: 'Figma for design systems and collaborative design. AI-assisted tools for exploration and for vibe coding the final front end, which developers then review, guided by design-system documentation I write so the quality holds. My visual foundation started in Photoshop and Sketch.',
+    },
+    {
+      question: 'How can I get in touch?',
+      answer: 'By email at f.rosa.design@gmail.com, or on LinkedIn and Instagram.',
+      link: { label: 'Contact page', href: '/contact' },
+    },
+  ] satisfies FaqItem[],
+};
+
+/** The industries band after the timeline (Figma About, Frame 530 / 348:4214). */
+export const industries = {
+  label: 'Industries I have worked in',
+  items: ['HR Technology', 'AI', 'Hospitality', 'E-commerce', 'Pet Healthcare', 'Media & Publishing', 'Gaming & Esports', 'Sustainability'],
 };
 
 export const practiceEvolution = {
@@ -172,66 +255,112 @@ export const toolsTimeline = {
 };
 
 /**
- * Reserved image slots between the About my work sections (wide bands, like the portrait).
- * Each one becomes real by adding `src` and `alt`; no other change is needed.
+ * What Fernanda specialises in, closing the red Capricho section (copy from Fernanda, 2026-11-30):
+ * each with a short line and its own drawn study; project leadership added 2026-11-30.
  */
+export type ExpertiseStudy = 'strategy' | 'leadership' | 'research' | 'systems' | 'experience' | 'visual' | 'prototyping';
+
+export const expertise = {
+  heading: 'Areas of\nexpertise.',
+  items: [
+    { number: '01', title: 'Product strategy', text: 'Turning opportunities into informed product decisions.', study: 'strategy' },
+    // leading projects confirmed by Fernanda (2026-11-27); the line restates the About FAQ answer
+    { number: '02', title: 'Project leadership', text: 'Leading projects and design initiatives, aligning priorities and moving teams to action.', study: 'leadership' },
+    { number: '03', title: 'Research & discovery', text: 'Finding meaningful patterns in people, markets and problems.', study: 'research' },
+    { number: '04', title: 'Complex systems', text: 'Making complex structures and workflows easier to navigate.', study: 'systems' },
+    { number: '05', title: 'Experience design', text: 'Creating clear journeys and purposeful interactions.', study: 'experience' },
+    { number: '06', title: 'Visual design', text: 'Building distinctive identities and coherent visual systems.', study: 'visual' },
+    { number: '07', title: 'AI-assisted front end', text: 'Building the final front end with AI for developers to review, guided by design-system documentation I write.', study: 'prototyping' },
+  ] satisfies { number: string; title: string; text: string; study: ExpertiseStudy }[],
+};
+
+/** Images on About my work: the process band, from the whiteboard to the next plan. */
 export const workImages = {
-  /** After "How I approach a project": the process in practice. */
-  process: {
-    type: 'image',
-    aspectRatio: '1280 / 565',
-    placeholder: 'Image — work in progress: workshop, sketches or a Figma board',
-  } satisfies MediaAsset,
-  /** Between the tools and "Craft makes the difference": a close look at detail. */
-  detail: {
-    type: 'image',
-    aspectRatio: '1280 / 565',
-    placeholder: 'Image — detail: typography, early work or an interface close-up',
-  } satisfies MediaAsset,
+  /** After "How I approach a project": the process in practice, from the whiteboard to the shipped
+      screen (Appose, organisation and staffing). */
+  process: [
+    { src: '/about/work/process-whiteboard.webp', alt: 'A whiteboard from a workshop at Appose: staffing a project by skills, price and availability, and the steps to create a project.', caption: 'Workshop', ratio: '708 / 414' },
+    { src: '/about/work/process-sketch-paper.webp', alt: 'A paper sketch of the product: the core, its integrations and market data, fanning out into columns for skills, cost and the skill gap analysis.', caption: 'Sketch', ratio: '1024 / 768' },
+    { src: '/about/work/process-planning-figma.webp', alt: 'Planning in Figma: the skill match dashboard laid out with its cards, tables and charts, beside a second version of the page.', caption: 'Planning', ratio: '1670 / 1102' },
+    { src: '/about/work/process-build-screens.webp', alt: 'Design and development side by side: an AI coding session, the dashboard widgets it builds running in Storybook, the Appose app with a scenario timeline, and the Figma file behind them.', caption: 'Design & development', ratio: '1846 / 637' },
+    { src: '/work/appose-organization/final-overview.webp', alt: 'The shipped Appose organisation page: units, job roles and a selected role in three columns.', caption: 'Shipped', ratio: '2882 / 1954' },
+    { src: '/about/work/process-feedback-replan.webp', alt: 'After release: the Org Improvements project, completed, with the update to the team and the next project it unblocks, ready to plan.', caption: 'Feedback & replan', ratio: '2000 / 1118' },
+  ],
 };
 
 export type ProcessStage = { number: string; title: string; text: string };
 
+export type ProcessTrack = { id: 'product' | 'brand'; label: string; intro: string; stages: ProcessStage[] };
+
+/**
+ * How I approach a project, for product and for brand work: one set of four stages per track,
+ * switched by the reader to compare them. Brand follows "For brand identities, I start by
+ * listening" (the note it replaces); the AI step is as confirmed by Fernanda, 2026-11-30: no AI
+ * prototypes — the final front end is vibe coded for the developers to review, kept to the
+ * design system by documentation she writes.
+ */
 export const process = {
   heading: 'How I approach\na project.',
-  intro: 'Four stages I come back to on almost every project. The order bends to the problem; the attention to it doesn’t.',
-  stages: [
+  switchLabel: 'Show the process for',
+  tracks: [
     {
-      number: '01',
-      title: 'Understand',
-      text: 'Talking to people, exploring the context and looking at the evidence to understand what really needs solving.',
+      id: 'product',
+      label: 'Product',
+      intro: 'Four stages, rarely in a straight line. I move back and forth as the problem asks.',
+      stages: [
+        { number: '01', title: 'Understand', text: 'Talking to people and reading the evidence to find what really needs solving.' },
+        { number: '02', title: 'Define & lead', text: 'Turning insights into direction: I lead initiatives, align priorities and move teams to action.' },
+        {
+          number: '03',
+          title: 'Design & build',
+          text: 'Flows, interfaces and interactions with care and character. With AI-assisted coding, I build the final front end for developers to review.',
+        },
+        { number: '04', title: 'Review & improve', text: 'Feedback, then refinement, from the overall direction to the smallest detail.' },
+      ],
     },
     {
-      number: '02',
-      title: 'Define & lead',
-      text: 'Turning insights into direction. I lead design initiatives, align priorities and help teams move from decisions to action.',
+      id: 'brand',
+      label: 'Brand',
+      intro: 'For brand identities, I start by listening, and we decide together.',
+      stages: [
+        { number: '01', title: 'Listen', text: 'A questionnaire after the brief: the business, the expectations, the ideas and references the client already has.' },
+        { number: '02', title: 'Research', text: 'Competitors and kindred brands, grouped by logo, type, colour, symbol and illustration: a shared vocabulary.' },
+        { number: '03', title: 'Explore', text: 'Two or three distinct directions, compared before investing in one.' },
+        { number: '04', title: 'Refine', text: 'The chosen direction becomes the identity: logo and variations, and type, colour, guidelines or a website as needed.' },
+      ],
     },
-    {
-      number: '03',
-      title: 'Design & build',
-      text: 'Shaping flows, interfaces and interactions with care and character. I prototype and build to make ideas tangible.',
-    },
-    {
-      number: '04',
-      title: 'Review & improve',
-      text: 'Looking critically at the work, gathering feedback and refining what could be better, from the overall direction to the smallest details.',
-    },
-  ] satisfies ProcessStage[],
+  ] satisfies ProcessTrack[],
 };
 
+/**
+ * Craft makes the difference, as a dictionary entry for the Brazilian word (copy direction from
+ * Fernanda, 2026-11-30).
+ */
 export const craft = {
-  headline: 'Craft makes\nthe difference.',
-  body: [
-    'Good design is more than getting things to work. It’s knowing what to simplify, what deserves attention, and how to give an experience its own character.',
-    'From the first decision to the smallest interaction, craft is the care behind the work.',
-  ],
-  capricho: 'In Brazil, we call that care “capricho”.',
+  eyebrow: 'Craft makes the difference',
+  word: 'Capricho.',
+  grammar: 'Brazilian Portuguese · noun',
+  definition: 'The care we put into making something well.',
+  closing: 'From the first decision to the smallest interaction, I believe the details deserve attention.',
 };
 
 export const collaboration = {
   headline: 'Better work\nhappens together.',
+  body: ['I bring people into the process early, share unfinished work and make decisions together.'],
+  /** the three perspectives of the diagram (complementary, not exclusive ownership) */
+  circles: [
+    { role: 'Design', brings: 'User needs' },
+    { role: 'Product', brings: 'Business goals' },
+    { role: 'Engineering', brings: 'Technical feasibility' },
+  ],
+  centre: 'Shared responsibility',
+};
+/** About my work: how I approach brand identity projects (a short note after the process). */
+export const brandingApproach = {
+  headline: 'For brand identities, I start by listening.',
   body: [
-    'I work alongside product managers, engineers, stakeholders and other designers, and I like to bring them in early. Good decisions come from sharing context: the user’s problem, the business goal and the technical constraints, in the same conversation.',
-    'I write decisions down, show work before it’s finished and ask for feedback often. Engineers tell me what’s possible; I make sure the experience still holds together. Design isn’t a handoff, it’s a shared responsibility.',
+    'A brand project begins with the client’s own ideas. After the brief, I send a questionnaire about the business, what they expect, the ideas they already have and the references they like.',
+    'Then I research widely — direct and indirect competitors, and companies whose look is close to what the client described — and group the references by topic: logos, type, colour, symbols, illustration. The groups become a shared vocabulary. The client can point at what feels right, and we decide together.',
+    'From there I explore a few distinct directions, usually two or three, each with its idea, references and first variations, so we can compare before investing in one. The chosen direction is refined into the identity: the logo and its variations, and, depending on the project, type, colour, illustration, guidelines or a website.',
   ],
 };

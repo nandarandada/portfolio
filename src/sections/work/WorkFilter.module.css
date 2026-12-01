@@ -1,0 +1,18 @@
+/* Quiet pills on the dark intro: the active one fills in white */
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.option {
+  composes: tab from '../../components/primitives/Tabs.module.css';
+}
+
+
+
+.count {
+  font-size: var(--fs-small);
+  font-variant-numeric: tabular-nums;
+  opacity: 0.6;
+}

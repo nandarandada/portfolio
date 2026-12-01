@@ -33,6 +33,13 @@ type EditorialGridBackgroundProps = {
   hideBelow?: 'tablet' | 'desktop';
   /** Draw the lines in on load: verticals rise from the bottom while horizontals sweep across. */
   drawIn?: boolean;
+  /**
+   * A margin block: never wider than the whole cells that fit in the section's margin with the
+   * minimum gap to the text (`--margin-cells`), so it never reaches text and its squares stay whole.
+   */
+  fitMargin?: boolean;
+  /** Grid style 1: a side block exactly `--side-cells` wide (5 squares on desktop, 3 on tablet). */
+  side?: boolean;
   className?: string;
 };
 
@@ -55,6 +62,8 @@ export function EditorialGridBackground({
   fade,
   hideBelow,
   drawIn = false,
+  fitMargin = false,
+  side = false,
   className,
 }: EditorialGridBackgroundProps) {
   // A full-height region stops at its last complete row (see .fullHeight), so the grid
@@ -65,7 +74,13 @@ export function EditorialGridBackground({
     right: toLength(region.right),
     top: toLength(region.top),
     bottom: toLength(region.bottom),
-    width: toLength(region.width),
+    width: side
+      ? 'var(--side-cells)'
+      : fitMargin && region.width !== 'full'
+        ? `min(${toLength(region.width)}, var(--margin-cells))`
+        : fitMargin
+          ? 'var(--margin-cells)'
+          : toLength(region.width),
     height: fullHeight ? undefined : toLength(region.height),
     '--top': toLength(region.top ?? 0),
     opacity,
@@ -74,6 +89,7 @@ export function EditorialGridBackground({
   return (
     <div
       aria-hidden="true"
+      data-grid-full={fullHeight ? '' : undefined}
       className={[
         styles.grid,
         styles[variant],

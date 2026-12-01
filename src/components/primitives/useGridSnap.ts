@@ -9,9 +9,9 @@ export type SnapBox = { left: number; top: number; width: number; height: number
  *
  * Positions are measured with sub-pixel precision (getBoundingClientRect), minus any
  * translation on the element or its ancestors, so reveal transforms never skew the result. `minWidth` turns snapping off on
- * narrower viewports, where that section's grid is hidden.
+ * narrower viewports, where that section's grid is hidden; `maxWidth` turns it off from that width up.
  */
-export function useGridSnap(ref: RefObject<HTMLElement>, enabled: boolean, minWidth = 0): SnapBox | null {
+export function useGridSnap(ref: RefObject<HTMLElement>, enabled: boolean, minWidth = 0, maxWidth = Infinity): SnapBox | null {
   const [box, setBox] = useState<SnapBox | null>(null);
 
   useLayoutEffect(() => {
@@ -21,7 +21,7 @@ export function useGridSnap(ref: RefObject<HTMLElement>, enabled: boolean, minWi
     if (!section) return;
 
     const measure = () => {
-      if (window.innerWidth < minWidth) {
+      if (window.innerWidth < minWidth || window.innerWidth >= maxWidth) {
         setBox(null);
         return;
       }
@@ -100,7 +100,7 @@ export function useGridSnap(ref: RefObject<HTMLElement>, enabled: boolean, minWi
       window.removeEventListener('resize', schedule);
       section.removeEventListener('transitionend', schedule);
     };
-  }, [ref, enabled, minWidth]);
+  }, [ref, enabled, minWidth, maxWidth]);
 
   return enabled ? box : null;
 }

@@ -86,7 +86,9 @@ export function EditorialTextSection({
         {lines?.length ? (
           <Reveal as="ul" className={styles.lines}>
             {lines.map((line) => (
-              <li key={line}>{line}</li>
+              <li key={line} data-widows="allow">
+                {line}
+              </li>
             ))}
           </Reveal>
         ) : null}

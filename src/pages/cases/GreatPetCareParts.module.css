@@ -1,0 +1,690 @@
+/*
+ * Great Pet Care Account: the document frame (sitemaps and annotated wireframes from the design
+ * file) and the structure explorer. Colours come from the case theme.
+ */
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ── Document frame ─────────────────────────────────────────────────── */
+
+.doc {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+}
+
+/* the whole document, as a button that opens the viewer */
+.docOpen {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: clip;
+  border: 0;
+  border-radius: clamp(6px, 0.8vw, 10px);
+  background: var(--color-white);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12);
+  cursor: zoom-in;
+}
+
+.docOpen img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.docOpen:hover img {
+  transform: scale(1.015);
+}
+
+.docOpen:focus-visible {
+  outline: 2px solid var(--case-accent);
+  outline-offset: 3px;
+}
+
+.docOpenLabel {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: var(--case-base);
+  color: var(--color-white);
+  font-family: var(--font-ui);
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  box-shadow: 0 10px 24px -12px rgb(0 0 0 / 0.5);
+}
+
+.docDark .docOpen {
+  box-shadow: 0 30px 70px -40px rgb(0 0 0 / 0.6);
+}
+
+.docCaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: start;
+  gap: 10px 32px;
+  font-family: var(--font-ui);
+  font-size: var(--fs-caption);
+  line-height: 1.5;
+}
+
+.docCaptionText {
+  max-width: 30rem;
+  opacity: var(--opacity-soft);
+}
+
+/* a map's legend, with the document's own marks */
+.legendBlock {
+  display: grid;
+  gap: 4px;
+  justify-items: start;
+}
+
+.docLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.legendEntry {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--color-white);
+  color: var(--color-ink);
+  font-family: var(--font-ui);
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12);
+}
+
+.mark {
+  flex: none;
+  display: inline-block;
+}
+
+.mark_swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  background: currentColor;
+}
+
+.mark_circle {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.6px var(--color-ink);
+}
+
+.mark_box {
+  width: 18px;
+  height: 12px;
+  box-shadow: inset 0 0 0 1.6px currentColor;
+}
+
+.mark_line {
+  width: 20px;
+  height: 2px;
+  background: currentColor;
+}
+
+.legendNote {
+  font-family: var(--font-ui);
+  font-size: var(--fs-meta);
+  opacity: var(--opacity-soft);
+}
+
+/* ── Viewer ─────────────────────────────────────────────────────────── */
+
+.viewer {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #f3f3f1;
+  color: var(--color-ink);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+.viewer:not([open]) {
+  display: none;
+}
+
+.viewer::backdrop {
+  background: rgb(0 0 0 / 0.6);
+}
+
+.viewerBar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 24px;
+  padding: 14px clamp(14px, 3vw, 28px);
+  background: var(--color-white);
+  box-shadow: 0 1px 0 rgb(0 0 0 / 0.1);
+}
+
+.viewerTitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+}
+
+.viewerTitle > p {
+  font-family: var(--font-ui);
+  font-size: var(--fs-ui);
+  font-weight: 600;
+}
+
+.viewerTools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.viewerTools button {
+  min-width: 40px;
+  height: 40px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.06);
+  color: inherit;
+  font-family: var(--font-ui);
+  font-size: var(--fs-ui);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.viewerTools button:hover {
+  background: rgb(0 0 0 / 0.12);
+}
+
+.viewerTools button:focus-visible,
+.stage:focus-visible {
+  outline: 2px solid var(--case-base);
+  outline-offset: 2px;
+}
+
+.viewerTools .fitButton {
+  font-size: var(--fs-caption);
+}
+
+.viewerTools .closeButton {
+  margin-left: 8px;
+  background: var(--case-base);
+  color: var(--color-white);
+}
+
+.viewerTools .closeButton:hover {
+  background: var(--case-base);
+  opacity: 0.9;
+}
+
+.zoomValue {
+  min-width: 4.5ch;
+  font-family: var(--font-ui);
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.stage {
+  position: relative;
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+}
+
+.stage:active {
+  cursor: grabbing;
+}
+
+.stage img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none;
+  transform-origin: 0 0;
+  background: var(--color-white);
+  box-shadow: 0 10px 40px -20px rgb(0 0 0 / 0.35);
+  will-change: transform;
+}
+
+.loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-ui);
+  font-size: var(--fs-caption);
+  opacity: 0.6;
+}
+
+.stage img {
+  transition: opacity 0.3s ease;
+}
+
+.viewerHint {
+  padding: 10px clamp(14px, 3vw, 28px);
+  font-family: var(--font-ui);
+  font-size: var(--fs-meta);
+  opacity: 0.65;
+}
+
+@media (max-width: 599px) {
+  .docOpenLabel {
+    right: 8px;
+    bottom: 8px;
+    padding: 7px 11px;
+    font-size: var(--fs-meta);
+  }
+
+  .viewerTitle > p {
+    font-size: var(--fs-small);
+  }
+}
+
+/* ── Structure explorer ─────────────────────────────────────────────── */
+
+.explorer {
+  --ex-ink: var(--color-ink);
+  --ex-soft: rgb(31 31 31 / 0.62);
+  --ex-rule: rgb(31 31 31 / 0.14);
+  --ex-green: var(--case-base);
+  --ex-lit: var(--case-accent);
+  display: grid;
+  gap: clamp(18px, 2.4vw, 28px);
+  color: var(--ex-ink);
+  font-family: var(--font-ui);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 18px 32px;
+}
+
+.toggle {
+  /* the buttons use the shared tab style (primitives/Tabs.module.css) */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tasks {
+  display: grid;
+  gap: 8px;
+}
+
+.controlLabel {
+  font-size: var(--fs-meta);
+  font-weight: 700;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--ex-soft);
+}
+
+.taskChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* what changed, read without interacting: four groups in the legend's own states */
+.summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px clamp(16px, 2.4vw, 32px);
+  padding-bottom: clamp(18px, 2.4vw, 28px);
+  border-bottom: 1px solid var(--ex-rule);
+}
+
+.summaryItem {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+}
+
+.summaryItem > p:last-child {
+  color: var(--ex-soft);
+}
+
+.summaryTitle {
+  justify-self: start;
+  padding: 2px 9px;
+  border-radius: 4px;
+  font-family: var(--font-ui);
+  font-size: var(--fs-meta);
+  font-weight: 700;
+}
+
+.sum_removed {
+  background: rgb(31 31 31 / 0.08);
+  color: var(--ex-ink);
+}
+
+.sum_added {
+  background: var(--ex-green);
+  color: var(--color-white);
+}
+
+.sum_moved {
+  outline: 1.5px dashed var(--ex-green);
+  outline-offset: -1.5px;
+  color: var(--ex-green);
+}
+
+/* where the followed task starts */
+.reached {
+  display: grid;
+  gap: 8px;
+  min-height: 2.5rem;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: 1.45;
+}
+
+.reachedOther,
+.reachedHint {
+  color: var(--ex-soft);
+}
+
+.reachedList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.reachedList li {
+  padding: 3px 10px;
+  border-radius: 4px;
+  background: var(--ex-lit);
+  font-family: var(--font-ui);
+  font-size: var(--fs-meta);
+  font-weight: 600;
+}
+
+/* inside a main page: its links, then the pages it holds */
+.group {
+  display: grid;
+  gap: 6px;
+}
+
+.groupLabel {
+  font-size: var(--fs-meta);
+  font-weight: 700;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--ex-soft);
+}
+
+/* the tab bar, as a row of tabs */
+.tabbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  padding-block: 14px;
+  border-block: 1px solid var(--ex-rule);
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  animation: fade 0.35s ease both;
+}
+
+.tabs li {
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: var(--ex-green);
+  color: var(--color-white);
+  font-size: var(--fs-caption);
+  font-weight: 600;
+}
+
+.tabNote {
+  font-size: var(--fs-meta);
+  color: var(--ex-soft);
+}
+
+/* the areas: one card per main page */
+.areas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+  gap: 12px;
+  align-items: start;
+  animation: fade 0.35s ease both;
+}
+
+.area {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  padding: 14px;
+  border-radius: 8px;
+  background: var(--color-white);
+  box-shadow: inset 0 0 0 1px var(--ex-rule);
+}
+
+.areaWide {
+  grid-column: span 2;
+}
+
+.areaName {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  font-family: var(--font-ui);
+  font-size: var(--fs-ui);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--ex-rule);
+}
+
+.items {
+  display: grid;
+  gap: 3px;
+}
+
+.item {
+  position: relative;
+  padding: 2px 6px 2px 16px;
+  border-radius: 4px;
+  font-size: var(--fs-small);
+  line-height: 1.35;
+}
+
+.item::before {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 0.62em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}
+
+.pages {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
+  gap: 8px;
+}
+
+.page {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  padding: 8px 10px;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1px var(--ex-rule);
+}
+
+.pageName {
+  font-size: var(--fs-caption);
+  font-weight: 700;
+}
+
+.page .item {
+  font-size: var(--fs-caption);
+}
+
+/* states, as in the suggestion's legend */
+.removed,
+.area.removed .areaName,
+.page.removed .pageName {
+  color: var(--ex-soft);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+.area.removed,
+.page.removed {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--ex-rule);
+  opacity: 0.75;
+}
+
+.added {
+  color: var(--ex-green);
+  font-weight: 700;
+}
+
+.added.item::before {
+  background: currentColor;
+}
+
+.area.added {
+  box-shadow: inset 0 0 0 2px var(--ex-green);
+}
+
+.moved {
+  font-weight: 600;
+  outline: 1.5px dashed var(--ex-green);
+  outline-offset: -1.5px;
+}
+
+/* following one task */
+.lit,
+.pageLit {
+  background: var(--ex-lit);
+  color: var(--ex-ink);
+  text-decoration: none;
+}
+
+.pageLit {
+  box-shadow: none;
+}
+
+.pageLit .item {
+  background: none;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px 24px;
+  font-size: var(--fs-meta);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+
+.legend li {
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.note {
+  color: var(--ex-soft);
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .areas,
+  .tabs {
+    animation: none;
+  }
+}
+
+@media (max-width: 899px) {
+  .summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 599px) {
+  .summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .areaWide {
+    grid-column: auto;
+  }
+
+  .controls {
+    align-items: start;
+  }
+
+  .toggle {
+    width: 100%;
+  }
+
+  .toggle button {
+    flex: 1;
+    padding-inline: 10px;
+  }
+}

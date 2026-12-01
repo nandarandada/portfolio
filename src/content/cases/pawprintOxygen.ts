@@ -28,6 +28,7 @@ export const project = {
   title: 'Pawprint Oxygen',
   meta: [
     { label: 'Client', value: 'Pawprint Oxygen, through Oowlish' },
+    { label: 'Country', value: 'USA' },
     { label: 'Period', value: '2021–2022' },
   ] satisfies CaseMetaItem[],
   disciplines: ['Product Design', 'UX/UI', 'E-commerce'],
@@ -157,6 +158,8 @@ export type CaseComparison = {
   question: string;
   finding: string;
   options: [CaseMedia, CaseMedia];
+  /** The images carry their own screen frame (transparent around it): no page frame added. */
+  ownFrame?: boolean;
 };
 
 export const testing = {
@@ -171,26 +174,25 @@ export const testing = {
       title: 'Product selection',
       question: 'How should people choose mask size, flow rate and the number of canisters?',
       finding: 'The second option was preferred: participants could identify and select the product options more quickly.',
+      ownFrame: true,
       options: [
         {
           id: 'PO-08',
           title: 'Product selection, option 1',
           type: 'image',
-          src: undefined as string | undefined,
-          alt: 'Option 1: product page wireframe with the options listed one after another.',
-          aspectRatio: '738 / 537',
-          recommendation: 'Wireframe “Desktop - 8” from the user tests (the first selection option).',
-          tip: 'Original page, “User tests”, first pair. Show the whole frame.',
+          src: `${dir}/select-a.webp`,
+          alt: 'Option 1: The Pet Starter Pack product page, with mask size, flow rate and number of canisters each chosen from a row of buttons below the description, then the price and Add to cart.',
+          aspectRatio: '1477 / 1075',
+          objectFit: 'contain',
         },
         {
           id: 'PO-09',
           title: 'Product selection, option 2',
           type: 'image',
-          src: undefined as string | undefined,
-          alt: 'Option 2, preferred: product page wireframe with mask size, flow rate and canisters as compact selectors beside the price.',
-          aspectRatio: '738 / 537',
-          recommendation: 'Wireframe “Desktop - 9” from the user tests (marked “Winner option”).',
-          tip: 'Original page, “User tests”, first pair. Show the whole frame.',
+          src: `${dir}/select-b.webp`,
+          alt: 'Option 2, preferred: the same product page with mask size, flow rate and canisters as three compact drop-downs, each with its guide link, above the price and Add to cart.',
+          aspectRatio: '1477 / 1075',
+          objectFit: 'contain',
         },
       ],
     },
@@ -198,24 +200,25 @@ export const testing = {
       title: 'Product information',
       question: 'How should the guide, how-it-works, FAQs and reviews sit on the product page?',
       finding: 'The second option was easier to navigate: the first hid part of the content when its sections expanded.',
+      ownFrame: true,
       options: [
         {
           id: 'PO-10',
           title: 'Product information, option 1',
           type: 'image',
-          src: undefined as string | undefined,
-          alt: 'Option 1: product information in expanding sections.',
-          aspectRatio: '754 / 640',
-          recommendation: 'Wireframe “5 Product Detail - Quick Guide” (the first information option).',
-          tip: 'Original page, “User tests”, second pair. Show the whole frame.',
+          src: `${dir}/info-a.webp`,
+          alt: 'Option 1: product information in expanding sections. Quick Guide is open, explaining the three parts of the Pet Starter Pack beside a product photo; How it works, FAQs and Reviews are closed below it.',
+          aspectRatio: '1509 / 1281',
+          objectFit: 'contain',
         },
         {
           id: 'PO-11',
           title: 'Product information, option 2',
           type: 'image',
-          src: `${dir}/info-b.jpg`,
-          alt: 'Option 2, preferred: product information in tabs (Quick Guide, How it works, FAQs, Reviews), with the parts of the kit explained beside a product photo.',
-          aspectRatio: '754 / 489',
+          src: `${dir}/info-b.webp`,
+          alt: 'Option 2, preferred: product information in tabs (Quick Guide, How it works, FAQs, Reviews), with the three parts of the kit explained beside a product photo.',
+          aspectRatio: '1509 / 979',
+          objectFit: 'contain',
         },
       ],
     },
@@ -336,7 +339,20 @@ export const delivery = {
   heading: 'A foundation for the first release.',
   body: [
     'The work brought together research, information architecture, wireframes, interface design, testing and a visual style guide to support the first version of the experience.',
-    'Pawprint Oxygen was an Oowlish client, and the project is also part of the portfolio of Oowlish and my colleagues there. It was documented before the final online release, so it includes no post-launch analytics; the live site has evolved since.',
   ],
+};
+
+/* ── Credits: the shared closing block (the facts from the hero and the delivery) ── */
+
+export const credits = {
+  label: 'Credits',
+  statement: 'Pawprint Oxygen was an Oowlish client, and the project is also part of the portfolio of Oowlish and my colleagues there. It was documented before the final online release, so it includes no post-launch analytics; the live site has evolved since.',
+  items: [
+    { label: 'Client', value: 'Pawprint Oxygen' },
+    { label: 'With', value: 'Oowlish' },
+    { label: 'My role', value: 'Product design' },
+    { label: 'Period', value: '2021–2022' },
+  ] satisfies CaseMetaItem[],
+  logos: [{ name: 'Oowlish', src: '/work/great-pet-living/oowlish.svg', ratio: '328.2 / 65.6', mono: true }],
   next: { label: 'Back to all work', href: '/work' },
 };

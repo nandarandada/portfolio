@@ -39,6 +39,9 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 2px;
+  /* the gap between the halves shows the surface, never the grid behind it */
+  background: var(--surface-bg);
+  background-blend-mode: var(--surface-blend, normal);
 }
 
 .half {
@@ -74,5 +77,29 @@
 
   .comparison .media {
     aspect-ratio: var(--half-ratio) !important;
+  }
+}
+
+/* ── Highlight on hover (whole card is the link): the media leans in ── */
+.mediaWrap {
+  position: relative;
+  overflow: clip;
+}
+
+.mediaWrap > * {
+  transition: transform 700ms var(--ease-out);
+}
+
+.card:hover .mediaWrap > * {
+  transform: scale(1.025);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mediaWrap > * {
+    transition: none;
+  }
+
+  .card:hover .mediaWrap > * {
+    transform: none;
   }
 }

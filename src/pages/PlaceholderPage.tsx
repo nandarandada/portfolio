@@ -4,6 +4,7 @@ import { DisplayHeading, BodyText } from '../components/primitives/Typography';
 import { TextLink } from '../components/primitives/TextLink';
 import { usePageTitle } from './usePageTitle';
 import styles from './PlaceholderPage.module.css';
+import { t } from '../i18n/translate';
 
 /** Route-level stand-in for pages that are not implemented yet. */
 export function PlaceholderPage({ title, note }: { title: string; note?: string }) {
@@ -15,7 +16,7 @@ export function PlaceholderPage({ title, note }: { title: string; note?: string 
           {title}
         </DisplayHeading>
         <BodyText className={styles.note}>
-          {note ?? 'This page is in progress.'} <TextLink href="/about">Read about Frosa</TextLink>
+          {note ?? t('This page is in progress.')} <TextLink href="/about">{t("Read about Frosa")}</TextLink>
         </BodyText>
       </Container>
     </Section>

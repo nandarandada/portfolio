@@ -60,6 +60,7 @@ export const project = {
   title: 'Great Pet Living',
   meta: [
     { label: 'Client', value: 'Great Pet Care, through Oowlish' },
+    { label: 'Country', value: 'USA' },
     { label: 'Year', value: '2022' },
     { label: 'Role', value: 'UI design, as part of the Oowlish team' },
   ] satisfies CaseMetaItem[],

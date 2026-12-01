@@ -1,24 +1,24 @@
 /*
- * 1280px: headline 72px (between the compact 40px and the poster 96px), measure 13 cells
+ * 1280px: headline 72px (between the compact 40px and the poster 96px), measure 17 cells
  * (≈790px), starting one cell inside the content column. Statement 48px below on the same
  * left edge, 18px sans, measure ≈ 320px. Red grid block on the far right as counterweight.
  */
 .inner {
-  padding-top: calc(var(--cell) * 4);
+  padding-top: calc(var(--cell) * 5);
   /* +41px keeps the approved hero height now that the statement has no drop cap */
-  padding-bottom: calc(var(--cell) * 3 + 41px);
+  padding-bottom: calc(var(--cell) * 4 + 41px);
   padding-left: calc(var(--gutter) + var(--cell));
 }
 
 .headline {
-  max-width: calc(var(--cell) * 13);
+  max-width: calc(var(--cell) * 17);
   font-size: clamp(2.25rem, 1.2rem + 4.2vw, 4.5rem);
   line-height: 1.1;
   text-wrap: balance;
 }
 
 .statement {
-  max-width: min(20rem, calc(var(--cell) * 6));
+  max-width: min(20rem, calc(var(--cell) * 8));
   margin-top: 48px;
 }
 

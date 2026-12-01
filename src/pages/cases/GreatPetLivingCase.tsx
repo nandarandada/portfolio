@@ -6,16 +6,17 @@ import {
   type CSSProperties,
   type KeyboardEvent,
   type PointerEvent as ReactPointerEvent,
-  type ReactNode,
 } from 'react';
 import { usePageTitle } from '../usePageTitle';
+import { Zoomable } from '../../components/case/CaseMedia';
 import { Container } from '../../components/primitives/Container';
 import { BodyText, DisplayHeading, EditorialHeading } from '../../components/primitives/Typography';
 import { TextLink } from '../../components/primitives/TextLink';
 import { Reveal } from '../../motion/Reveal';
 import { useInView, useReducedMotion } from '../../motion/useInView';
-import { CaseSection, CaseTheme } from '../../components/case/CaseLayout';
+import { CaseGridLines, CaseIntro, CaseSection, CaseTheme } from '../../components/case/CaseLayout';
 import { CaseCredits } from '../../components/case/CaseCredits';
+import { CaseBleed, ScrollDrift } from '../../components/case/CaseMotion';
 import {
   credits,
   screensNote,
@@ -36,6 +37,7 @@ import {
 } from '../../content/cases/greatPetLiving';
 import caseStyles from '../../components/case/Case.module.css';
 import styles from './GreatPetLivingCase.module.css';
+import { t } from '../../i18n/translate';
 
 const cx = (...names: Array<string | false | undefined>) => names.filter(Boolean).join(' ');
 
@@ -78,6 +80,9 @@ export function GreatPetLivingCase() {
               <Shot media={project.mobile} priority className={cx(styles.phone, styles.heroMobile)} />
             </div>
           </div>
+          {/* the hero's right-edge grid block (as on Arctic Arena), anchored to the section's foot so it
+              never reaches the cream stage; the blue line is softened on the green */}
+          <CaseGridLines region={{ right: 0, bottom: 4, width: 3, height: 15 }} hideBelow="desktop" />
           <Container>
             {/* the title block in the same centred hero column as the other cases */}
             <div className={cx(caseStyles.column, caseStyles.columnWide, caseStyles.heroColumn, styles.heroText)}>
@@ -91,7 +96,7 @@ export function GreatPetLivingCase() {
                 ))}
               </Reveal>
               <Reveal delay={300}>
-                <ul className={caseStyles.disciplines} aria-label="Disciplines">
+                <ul className={caseStyles.disciplines} aria-label={t("Disciplines")}>
                   {project.disciplines.map((discipline) => (
                     <li key={discipline}>{discipline}</li>
                   ))}
@@ -100,14 +105,15 @@ export function GreatPetLivingCase() {
               <Reveal delay={400} className={styles.live}>
                 <TextLink href={project.link.href} className={styles.liveLink}>
                   {project.link.label} <span aria-hidden="true">↗</span>
-                  <span className={styles.srOnly}> (opens in a new tab)</span>
+                  <span className={styles.srOnly}>{' '}{t("(opens in a new tab)")}</span>
                 </TextLink>
                 <span className={styles.caption}>{project.linkNote}</span>
               </Reveal>
             </div>
-            <div className={cx(styles.text, styles.lead)}>
-              <EditorialHeading text={project.headline} className={styles.headline} />
-              <Reveal className={styles.measure}>
+            {/* the lead: Living's light-blue headline over the set-in body, in the shared column */}
+            <div className={cx(caseStyles.column, styles.lead)}>
+              <EditorialHeading text={project.headline} className={cx(caseStyles.columnHeading, styles.headline)} />
+              <Reveal className={caseStyles.columnBody}>
                 <BodyText dropCap>{project.body}</BodyText>
               </Reveal>
             </div>
@@ -116,22 +122,28 @@ export function GreatPetLivingCase() {
 
         {/* 02 — The starting point: the question, the goals, then the template, scrolling */}
         <CaseSection tone="paper" labelledBy="gl-start">
+          {/* the white chapter: Arctic Arena's asymmetric margin pair, kept beside the text */}
+          <CaseGridLines region={{ left: 0, top: 0, width: 3, height: 10 }} hideBelow="desktop" />
+          <CaseGridLines region={{ left: 0, top: 10, width: 3, height: 5 }} strength="faint" hideBelow="desktop" />
+          <CaseGridLines region={{ right: 0, top: 2, width: 4, height: 14 }} strength="faint" hideBelow="desktop" />
+          <CaseGridLines region={{ right: 0, top: 5, width: 2, height: 7 }} hideBelow="desktop" />
           <Container className={styles.stack}>
-            <div className={cx(styles.text, styles.split)}>
-              <Intro id="gl-start" label={start.label} heading={start.heading} body={start.body} />
-              <Reveal as="dl" delay={150} className={styles.goals}>
+            <CaseIntro id="gl-start" label={start.label} heading={start.heading} body={start.body}>
+              <dl className={styles.goals}>
                 {start.goals.map((goal) => (
                   <div key={goal.title} className={styles.goal}>
                     <dt>{goal.title}</dt>
                     <dd>{goal.text}</dd>
                   </div>
                 ))}
-              </Reveal>
-            </div>
+              </dl>
+            </CaseIntro>
             <figure className={cx(styles.col, styles.figure)}>
               <div className={styles.pair}>
                 <ScrollShot media={start.desktop} ratio="1600 / 1100" className={styles.screen} />
-                <ScrollShot media={start.mobile} ratio="720 / 1560" className={styles.phone} />
+                <ScrollDrift amount={40}>
+                  <ScrollShot media={start.mobile} ratio="720 / 1560" className={styles.phone} />
+                </ScrollDrift>
               </div>
               <figcaption className={styles.caption}>{start.caption}</figcaption>
             </figure>
@@ -139,32 +151,39 @@ export function GreatPetLivingCase() {
         </CaseSection>
 
         {/* 03 — Finding the visual language: the versions, each with its whole home page and references */}
-        <CaseSection tone="paper" labelledBy="gl-tries" className={styles.paperTexture}>
+        {/* textured paper: no side grids, only one small grid detail at full strength */}
+        <CaseSection tone="paper" labelledBy="gl-tries" margins={false} className={styles.paperTexture}>
+          <CaseGridLines region={{ right: 0, top: 2, width: 2, height: 3 }} hideBelow="desktop" />
           <Container className={styles.stack}>
-            <div className={styles.text}>
-              <Intro id="gl-tries" label={explorations.label} heading={explorations.heading} body={explorations.body} />
-            </div>
+            <CaseIntro id="gl-tries" label={explorations.label} heading={explorations.heading} body={explorations.body} />
             <ExplorationSwitcher steps={explorations.steps} />
           </Container>
         </CaseSection>
 
         {/* 04 — Design details: enlarged crops of the approved design, then the style guide */}
         <CaseSection tone="base" labelledBy="gl-details">
+          {/* one block beside the chapter opening, as on Arctic Arena's dark chapter */}
+          <CaseGridLines region={{ left: 0, top: 3, width: 3, height: 8 }} hideBelow="desktop" />
           <Container className={styles.stack}>
-            <div className={styles.text}>
-              <Intro id="gl-details" label={details.label} heading={details.heading} body={details.body} />
-            </div>
+            <CaseIntro id="gl-details" label={details.label} heading={details.heading} body={details.body} />
             <DetailExplorer items={details.items} />
             <StyleGuide />
           </Container>
         </CaseSection>
 
+        {/* the four category collages I made, edge to edge */}
+        <CaseBleed
+          media={details.items.find((item) => item.key === 'categories')?.evidence ?? []}
+          fit
+          caption={t("The four category collages, edge to edge: Entertainment, Pet Travel, At Home and Inspiration.")}
+          className={styles.band}
+        />
+
         {/* 05 — The final experience: the home page beyond the hero, and the article up close */}
-        <CaseSection tone="paper" labelledBy="gl-final" className={styles.paperTexture}>
+        <CaseSection tone="paper" labelledBy="gl-final" margins={false} className={styles.paperTexture}>
+          <CaseGridLines region={{ left: 0, top: 3, width: 2, height: 3 }} hideBelow="desktop" />
           <Container className={styles.stack}>
-            <div className={styles.text}>
-              <Intro id="gl-final" label={final.label} heading={final.heading} body={final.body} />
-            </div>
+            <CaseIntro id="gl-final" label={final.label} heading={final.heading} body={final.body} />
 
             <section className={cx(styles.col, styles.finalPage)} aria-labelledby="gl-home">
               <div className={cx(styles.text, styles.finalHead)}>
@@ -175,7 +194,9 @@ export function GreatPetLivingCase() {
               </div>
               <div className={styles.pair}>
                 <ScrollShot media={final.home.desktop} ratio="1600 / 1100" className={styles.screen} />
-                <ScrollShot media={final.home.mobile} ratio="400 / 866" className={styles.phone} />
+                <ScrollDrift amount={40}>
+                  <ScrollShot media={final.home.mobile} ratio="400 / 866" className={styles.phone} />
+                </ScrollDrift>
               </div>
             </section>
 
@@ -188,7 +209,9 @@ export function GreatPetLivingCase() {
               </div>
               <div className={styles.pair}>
                 <ScrollShot media={final.article.desktop} ratio="1600 / 1100" className={styles.screen} />
-                <ScrollShot media={final.article.mobile} ratio="540 / 1170" className={styles.phone} />
+                <ScrollDrift amount={40}>
+                  <ScrollShot media={final.article.mobile} ratio="540 / 1170" className={styles.phone} />
+                </ScrollDrift>
               </div>
               <div className={styles.articleCrops}>
                 {final.article.crops.map((media, i) => (
@@ -229,36 +252,18 @@ export function GreatPetLivingCase() {
   );
 }
 
-/** A chapter opening in the page's single column: label, heading, then the body, all aligned left. */
-function Intro({ id, label, heading, body, children }: { id: string; label: string; heading: string; body: string[]; children?: ReactNode }) {
-  return (
-    <header className={styles.intro}>
-      <p className={styles.sectionLabel}>{label}</p>
-      <EditorialHeading id={id} text={heading} className={styles.introHeading} />
-      <Reveal className={styles.measure}>
-        {body.map((paragraph, i) => (
-          <BodyText key={paragraph} dropCap={i === 0}>
-            {paragraph}
-          </BodyText>
-        ))}
-        {children}
-      </Reveal>
-    </header>
-  );
-}
-
 /**
  * An authentic screen or crop. Its space is reserved from its intrinsic size, but nothing is
  * drawn — no frame, no shadow — until the image has loaded; then it fades in.
  */
-function Shot({ media, className, priority = false }: { media: ShotMedia; className?: string; priority?: boolean }) {
+function Shot({ media, className, priority = false, zoom = !priority }: { media: ShotMedia; className?: string; priority?: boolean; zoom?: boolean }) {
   const ref = useRef<HTMLImageElement>(null);
   const [loaded, setLoaded] = useState(false);
   useEffect(() => {
     const img = ref.current;
     if (img?.complete && img.naturalWidth) setLoaded(true);
   }, []);
-  return (
+  const img = (
     <img
       ref={ref}
       className={cx(styles.shot, loaded && styles.loaded, className)}
@@ -272,6 +277,8 @@ function Shot({ media, className, priority = false }: { media: ShotMedia; classN
       onLoad={() => setLoaded(true)}
     />
   );
+  // screens open larger in the viewer; the hero and the loupe's base do not
+  return zoom ? <Zoomable media={media}>{img}</Zoomable> : img;
 }
 
 /**
@@ -399,7 +406,7 @@ function ScrollShot({ media, ratio, className, auto = true }: { media: ShotMedia
       style={{ '--ratio': ratio } as CSSProperties}
       tabIndex={0}
       role="region"
-      aria-label={`${media.title}, scrollable`}
+      aria-label={`${media.title}, ${t('scrollable')}`}
     >
       {media.smallSrc ? (
         <picture>
@@ -502,7 +509,7 @@ function ExplorationSwitcher({ steps }: { steps: Exploration[] }) {
   return (
     <div className={cx(styles.col, styles.switcher)}>
       <div className={styles.text}>
-        <Tabs {...tabs} base={base} label="Versions of the home page" names={steps.map((s) => s.tab)} numbered />
+        <Tabs {...tabs} base={base} label={t("Versions of the home page")} names={steps.map((s) => s.tab)} numbered />
       </div>
 
       <div role="tabpanel" id={`${base}-panel`} aria-labelledby={`${base}-tab-${active}`} className={styles.switcherBody}>
@@ -547,17 +554,14 @@ function ExplorationSwitcher({ steps }: { steps: Exploration[] }) {
               ref={rowRef}
               className={styles.referenceRow}
               tabIndex={rowScrolls ? 0 : undefined}
-              aria-label={rowScrolls ? `${step.references.label}, scrolls sideways` : step.references.label}
+              aria-label={rowScrolls ? `${step.references.label}, ${t('scrolls sideways')}` : step.references.label}
             >
               {step.references.items.map((media) => (
                 <li key={media.id} style={{ '--w': media.width, '--h': media.height } as CSSProperties}>
                   {media.height > media.width * 1.4 ? (
                     <ScrollShot media={media} ratio="3 / 2" auto={false} className={cx(styles.reference, styles.referenceTall)} />
                   ) : (
-                    <a href={media.src} target="_blank" rel="noreferrer" className={styles.referenceLink}>
-                      <Shot media={media} className={styles.reference} />
-                      <span className={styles.srOnly}> (opens full size in a new tab)</span>
-                    </a>
+                    <Shot media={media} className={styles.reference} />
                   )}
                   {media.caption && <span className={styles.caption}>{media.caption}</span>}
                 </li>
@@ -583,7 +587,7 @@ function DetailExplorer({ items }: { items: Detail[] }) {
   return (
     <div className={cx(styles.col, styles.details)}>
       <div className={cx(styles.text, styles.detailHead)}>
-        <Tabs {...tabs} base={base} label="Design details" names={items.map((d) => d.tab)} dark />
+        <Tabs {...tabs} base={base} label={t("Design details")} names={items.map((d) => d.tab)} dark />
         <p className={styles.measure}>{item.text}</p>
       </div>
       <div role="tabpanel" id={`${base}-panel`} aria-labelledby={`${base}-tab-${active}`} className={styles.detailPanel}>
@@ -673,7 +677,7 @@ function Loupe() {
         }}
         onKeyDown={onKeyDown}
       >
-        <Shot media={loupe.base} className={styles.loupeBase} />
+        <Shot media={loupe.base} zoom={false} className={styles.loupeBase} />
         {size.w > 0 && <div className={styles.lens} style={lensStyle} aria-hidden="true" />}
       </div>
       <figcaption className={styles.caption}>{loupe.caption}</figcaption>
@@ -720,11 +724,11 @@ function StyleGuide() {
 
       {/* type: the three families beside the scale, in one sheet */}
       <div className={cx(styles.sheetLive, styles.typeSheet)}>
-        <ul className={styles.faces} aria-label="Typefaces">
+        <ul className={styles.faces} aria-label={t("Typefaces")}>
           {system.faces.map((face) => (
             <li key={face.name} className={styles.face} style={{ fontFamily: face.family, fontWeight: face.weight }}>
               <span className={styles.faceGlyphs} aria-hidden="true">
-                Aa
+                {t("Aa")}
               </span>
               <span className={styles.faceName}>{face.name}</span>
               <span className={styles.faceRole}>{face.role}</span>
@@ -732,7 +736,7 @@ function StyleGuide() {
           ))}
         </ul>
         <div className={styles.typeScale}>
-          <ul className={styles.scale} aria-label="Heading sizes">
+          <ul className={styles.scale} aria-label={t("Heading sizes")}>
             {system.headings.map((h) => (
               <li key={h.label}>
                 <span
@@ -745,14 +749,14 @@ function StyleGuide() {
               </li>
             ))}
           </ul>
-          <ul className={cx(styles.scale, styles.scaleBodies)} aria-label="Body sizes">
+          <ul className={cx(styles.scale, styles.scaleBodies)} aria-label={t("Body sizes")}>
             {system.body.map((b) => (
               <li key={b.label}>
                 <span className={styles.scaleBody} style={{ fontSize: b.size }}>
                   {system.bodySample}
                 </span>
                 <span className={styles.scaleNote}>
-                  {b.label} · {b.size} px · Nunito Sans
+                  {b.label} · {b.size}{' '}{t("px · Nunito Sans")}
                 </span>
               </li>
             ))}
@@ -761,7 +765,7 @@ function StyleGuide() {
       </div>
 
       {/* colour: one continuous band, the identity colours widest, names beneath */}
-      <ul className={styles.palette} aria-label="Colour palette">
+      <ul className={styles.palette} aria-label={t("Colour palette")}>
         {system.palette.map((swatch, i) => (
           <li key={swatch.hex} tabIndex={0} className={cx(styles.swatch, i < 2 && styles.swatchKey)}>
             <span className={cx(styles.swatchColour, swatch.light && styles.swatchLight)} style={{ background: swatch.hex }} />

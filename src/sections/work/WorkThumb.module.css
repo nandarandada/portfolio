@@ -1,0 +1,416 @@
+/* The thumbnail fills the card's media slot (its height comes from the card) */
+.thumb {
+  position: relative;
+  overflow: clip;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+
+/* ── Brand: the Arctic Arena key art, cropped to the slot from its centre ── */
+.art {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.art > * {
+  width: max(100%, calc(100cqh * 1200 / 594));
+  flex: none;
+}
+
+.thumb {
+  container-type: size;
+}
+
+/* ── Brand: one animated logo (the SVG carries its own motion) ── */
+.logo {
+  width: min(72%, 560px);
+  height: auto;
+  max-height: 60%;
+  object-fit: contain;
+}
+
+/* the inline SVG takes the logo box's width; its own aria label is replaced by the wrapper's */
+.logoInline {
+  max-height: none;
+}
+
+.logoInline svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ── Brand: several logos, each easing in over the last ── */
+.sequence {
+  position: absolute;
+  inset: 0;
+}
+
+.frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.04);
+  transition:
+    opacity 900ms var(--ease-out),
+    transform 2600ms var(--ease-out);
+}
+
+.sequence[data-fit='contain'] .frame {
+  inset: 12%;
+  width: 76%;
+  height: 76%;
+  object-fit: contain;
+}
+
+/* one logo at a time: the old one fades out completely before the next fades in, so
+   transparent logos never show through each other */
+.frame {
+  transition:
+    opacity 450ms var(--ease-out),
+    transform 2600ms var(--ease-out);
+}
+
+.frame[data-active] {
+  z-index: 1;
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity 650ms var(--ease-out) 450ms,
+    transform 2600ms var(--ease-out) 450ms;
+}
+
+/* ── UX: a page scrolling in a browser window or a phone ── */
+.browser {
+  position: absolute;
+  inset: 8% 7% 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px 10px 0 0;
+  overflow: clip;
+  background: var(--color-white);
+  box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.6);
+}
+
+.chrome {
+  flex: none;
+  display: flex;
+  gap: 6px;
+  padding: 9px 12px;
+  background: #ececec;
+}
+
+.chrome span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #c9c9c9;
+}
+
+.phone {
+  position: absolute;
+  top: 7%;
+  bottom: 0;
+  left: 50%;
+  width: min(46%, 300px);
+  translate: -50% 0;
+  display: flex;
+  border: 6px solid #0b0b0b;
+  border-bottom: 0;
+  border-radius: 28px 28px 0 0;
+  overflow: clip;
+  background: var(--color-white);
+  box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.6);
+}
+
+.viewport {
+  position: relative;
+  flex: 1;
+  /* a flex item would otherwise grow to the full page height, leaving nothing to scroll */
+  min-height: 0;
+  overflow: clip;
+}
+
+.page {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .page[data-running] {
+    animation: read var(--scroll-time) ease-in-out var(--scroll-delay, 1.2s) infinite alternate;
+  }
+
+  /* ── UX: a wide app screen, panned slowly ── */
+  .pan {
+    animation: pan 18s ease-in-out infinite alternate;
+    animation-play-state: paused;
+  }
+
+  .thumb[data-on] .pan {
+    animation-play-state: running;
+  }
+}
+
+.pan {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 0% 0%;
+  transform-origin: 30% 20%;
+}
+
+/* hold at the top, read down, hold at the bottom (alternate brings it back) */
+@keyframes read {
+  0%,
+  8% {
+    transform: translateY(0);
+  }
+  92%,
+  100% {
+    transform: translateY(var(--travel));
+  }
+}
+
+@keyframes pan {
+  from {
+    object-position: 0% 0%;
+    transform: scale(1.02);
+  }
+  to {
+    object-position: 100% 100%;
+    transform: scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame {
+    transition: none;
+  }
+}
+
+/* ── UX: the project's own graphic pieces, drifting around the page ── */
+.element {
+  position: absolute;
+  z-index: 2;
+  height: auto;
+  rotate: var(--tilt, 0deg);
+  pointer-events: none;
+}
+
+.element[data-behind] {
+  z-index: 0;
+}
+
+/* pieces listed as `behind` render before the page, so they sit under it */
+.browser,
+.phone {
+  z-index: 1;
+}
+
+.elementCard {
+  border-radius: 8px;
+  box-shadow: 0 18px 40px -18px rgb(0 0 0 / 0.55);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .thumb[data-on] .element[data-motion='float'] {
+    animation: float 6s ease-in-out var(--delay) infinite alternate;
+  }
+
+  .thumb[data-on] .element[data-motion='drift'] {
+    animation: drift 9s ease-in-out var(--delay) infinite alternate;
+  }
+
+  .thumb[data-on] .element[data-motion='draw'] {
+    animation:
+      draw 1.6s var(--ease-out) var(--delay) both,
+      sway 10s ease-in-out calc(var(--delay) + 1.6s) infinite alternate;
+  }
+
+  /* an inline line graphic traces itself along its own path instead of being wiped in */
+  .thumb[data-on] .drawn[data-motion='draw'] {
+    animation: sway 10s ease-in-out calc(var(--delay) + 1.6s) infinite alternate;
+  }
+
+  .drawn path {
+    stroke-dasharray: 1 2;
+    stroke-dashoffset: 1.02;
+  }
+
+  .thumb[data-on] .drawn path {
+    animation: trace 1.8s var(--ease-out) var(--delay) both;
+  }
+
+  /* a second line in the same graphic follows the first */
+  .thumb[data-on] .drawn path:nth-of-type(2) {
+    animation-delay: calc(var(--delay) + 0.6s);
+  }
+}
+
+.drawn {
+  display: block;
+}
+
+.drawn svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+@keyframes trace {
+  from {
+    stroke-dashoffset: 1.02;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes float {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 0 -7%;
+  }
+}
+
+@keyframes drift {
+  from {
+    translate: 0 0;
+    rotate: calc(var(--tilt, 0deg) - 6deg);
+  }
+  to {
+    translate: 12% -10%;
+    rotate: calc(var(--tilt, 0deg) + 6deg);
+  }
+}
+
+@keyframes draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes sway {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 3% 4%;
+  }
+}
+
+/* ── A self-animating SVG scene (Rån Sea Salts: the goddess floats, seaweed sways, bubbles rise) ── */
+.scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  /* the whole scene, never cropped: it rests on the tile's floor, the same teal fills above */
+  object-fit: contain;
+  object-position: 50% 100%;
+}
+
+/* framed: the chosen part of the artwork fills the tile's width, resting on its floor */
+.sceneFramed {
+  position: absolute;
+  bottom: 0;
+  max-width: none;
+  height: auto;
+}
+
+/* ── A wide slot (the FROSA film on Home): every logo and artwork shows whole, never cropped ── */
+.thumb[data-wide] .art > * {
+  width: 100%;
+}
+
+/* slower in the film, still one logo at a time: the old one fades out, then the next fades in */
+.thumb[data-wide] .sequence .frame {
+  transition:
+    opacity 700ms ease-in-out,
+    transform 4000ms var(--ease-out);
+  inset: 8%;
+  width: 84%;
+  height: 84%;
+  object-fit: contain;
+}
+
+.thumb[data-wide] .scene {
+  inset: 4% 0 0;
+  height: 96%;
+}
+
+.thumb[data-wide] .sequence .frame[data-active] {
+  transition:
+    opacity 1000ms ease-in-out 700ms,
+    transform 4000ms var(--ease-out) 700ms;
+}
+
+/* in the film the page's graphic pieces keep drawing in and out, and floating, while it scrolls */
+@media (prefers-reduced-motion: no-preference) {
+  .thumb[data-wide][data-on] .element[data-motion='draw'] {
+    animation:
+      draw 2.4s ease-in-out var(--delay) infinite alternate,
+      float 3.2s ease-in-out var(--delay) infinite alternate;
+  }
+
+  .thumb[data-wide][data-on] .drawn[data-motion='draw'] {
+    animation: float 3.2s ease-in-out var(--delay) infinite alternate;
+  }
+
+  .thumb[data-wide][data-on] .drawn path {
+    animation: trace 2.4s ease-in-out var(--delay) infinite alternate;
+  }
+}
+
+/* a logo whole in a box of its own shape (wide slot), centred, with room around it */
+.thumb[data-wide] .sequence .frameBox {
+  inset: auto;
+  top: 50%;
+  left: 50%;
+  width: min(84cqw, calc(84cqh * var(--ratio)));
+  height: auto;
+  aspect-ratio: var(--ratio);
+  translate: -50% -50%;
+}
+
+.frameBox > img:first-child {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.overlay {
+  position: absolute;
+  height: auto;
+}
+
+/* the Content Vida emblem settles in beside the head, as on its case page header */
+@media (prefers-reduced-motion: no-preference) {
+  .frameBox[data-active] .overlay {
+    animation: settle 1.4s var(--ease-out) 0.9s both;
+  }
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: rotate(-24deg);
+  }
+}

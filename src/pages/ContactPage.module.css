@@ -1,13 +1,13 @@
 .inner {
   display: grid;
-  grid-template-columns: calc(var(--cell) * 11 - var(--container-offset)) minmax(0, 1fr);
+  grid-template-columns: calc(var(--cell) * 15 - var(--container-offset)) minmax(0, 1fr);
   grid-template-areas:
     'intro card'
     'topics card';
   column-gap: var(--cell);
   row-gap: 96px;
-  padding-top: calc(var(--cell) * 4);
-  padding-bottom: calc(var(--cell) * 3);
+  padding-top: calc(var(--cell) * 5);
+  padding-bottom: calc(var(--cell) * 4);
 }
 
 .intro {
@@ -37,7 +37,7 @@
 .email {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(1.25rem, 0.95rem + 0.9vw, 1.625rem);
+  font-size: var(--fs-step);
   line-height: 1.2;
 }
 
@@ -47,11 +47,6 @@
   font-family: var(--font-ui);
   font-weight: 500;
   font-size: var(--fs-ui);
-}
-
-.location {
-  font-size: var(--fs-small);
-  opacity: 0.75;
 }
 
 .topics {
@@ -65,12 +60,14 @@
 }
 
 .topicList {
-  display: grid;
-  gap: 6px;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: var(--fs-statement);
-  line-height: 1.2;
+  /* the same topic row as the disciplines under a case title: one wrapping line, wide gaps */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35em 1.4em;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--tracking-body);
 }
 
 @media (max-width: 1023px) {

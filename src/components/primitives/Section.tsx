@@ -1,4 +1,4 @@
-import { forwardRef, useRef, type ComponentPropsWithoutRef, type CSSProperties, type ElementType, type ReactNode } from 'react';
+import { forwardRef, useLayoutEffect, useRef, type ComponentPropsWithoutRef, type CSSProperties, type ElementType, type ReactNode } from 'react';
 import { useGridSnap } from './useGridSnap';
 import styles from './Section.module.css';
 
@@ -32,9 +32,16 @@ export const Section = forwardRef<HTMLElement, SectionProps>(function Section(
   { as: Tag = 'section', tone, texture = true, spacing = 'regular', className, children, ...rest },
   ref,
 ) {
+  const local = useRef<HTMLElement | null>(null);
+  const setRefs = (node: HTMLElement | null) => {
+    local.current = node;
+    if (typeof ref === 'function') ref(node);
+    else if (ref) ref.current = node;
+  };
+  useWholeCellHeight(local);
   return (
     <Tag
-      ref={ref}
+      ref={setRefs}
       data-tone={tone}
       className={[styles.section, styles[tone], !texture && styles.flat, styles[`space-${spacing}`], className].filter(Boolean).join(' ')}
       {...rest}
@@ -43,6 +50,53 @@ export const Section = forwardRef<HTMLElement, SectionProps>(function Section(
     </Tag>
   );
 });
+
+/**
+ * A section whose grid runs its full height ends in whole squares, so a section that is not a
+ * whole number of cells tall left a strip with no grid at its foot (it read as a bug). This
+ * rounds the section's height to the nearest whole cell by adjusting its bottom padding (by at
+ * most half a cell either way), so the grid always reaches the section's bottom edge.
+ * Only sections holding a full-height grid are touched.
+ */
+function useWholeCellHeight(ref: { current: HTMLElement | null }) {
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    let frame = 0;
+    const measure = () => {
+      frame = 0;
+      const grids = [...el.querySelectorAll<HTMLElement>('[data-grid-full]')].filter((g) => g.closest('[data-tone]') === el && g.offsetParent !== null);
+      el.style.paddingBottom = '';
+      if (grids.length === 0) return;
+      const cols = Number(getComputedStyle(el).getPropertyValue('--grid-cols')) || 21;
+      const cell = el.clientWidth / cols;
+      if (!(cell > 0)) return;
+      const cs = getComputedStyle(el);
+      const base = parseFloat(cs.paddingBottom) || 0;
+      // the grid is drawn inside the borders (padding box): that is the height to make whole
+      const height = el.getBoundingClientRect().height - (parseFloat(cs.borderTopWidth) || 0) - (parseFloat(cs.borderBottomWidth) || 0);
+      const target = Math.max(Math.round(height / cell), 1) * cell;
+      let delta = target - height;
+      // never let the bottom padding shrink below half of what the design asks for
+      if (base + delta < base / 2) delta += cell;
+      if (Math.abs(delta) > 0.25) el.style.paddingBottom = `${base + delta}px`;
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(measure);
+    };
+    measure();
+    // the content box only: changing the padding does not trigger it again
+    const ro = new ResizeObserver(schedule);
+    ro.observe(el);
+    window.addEventListener('resize', schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      ro.disconnect();
+      window.removeEventListener('resize', schedule);
+      el.style.paddingBottom = '';
+    };
+  }, [ref]);
+}
 
 type SurfaceProps = {
   className?: string;

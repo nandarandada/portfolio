@@ -5,7 +5,7 @@
 /* Bands stack with two empty grid rows between them */
 .stack {
   display: grid;
-  row-gap: calc(var(--cell) * 2);
+  row-gap: calc(var(--cell) * 3);
 }
 
 .band {

@@ -11,9 +11,9 @@
 .seal {
   position: absolute;
   z-index: 2;
-  left: calc(var(--cell) * 15.6);
-  top: calc(var(--cell) * 7.8);
-  width: calc(var(--cell) * 4.35);
+  left: calc(var(--cell) * 20.8);
+  top: calc(var(--cell) * 10.4);
+  width: calc(var(--cell) * 5.8);
   transform: rotate(var(--turn, 0deg));
 }
 
@@ -32,8 +32,8 @@
 .workHeading {
   display: flex;
   align-items: center;
-  height: calc(var(--cell) * 2);
-  padding-left: calc(var(--cell) * 2);
+  height: calc(var(--cell) * 3);
+  padding-left: calc(var(--cell) * 3);
 }
 
 /* The heading's white box starts on the images' grid line; the title is inset 16px, like the
@@ -55,15 +55,15 @@
   justify-content: flex-end;
   align-items: center;
   height: var(--cell);
-  padding-right: calc(var(--cell) * 2);
+  padding-right: calc(var(--cell) * 3);
   font-family: var(--font-ui);
   font-weight: 500;
   font-size: var(--fs-body);
   letter-spacing: var(--tracking-body);
 }
 
-/* Practice overview: statement across columns 3–8 (up to the image), image across columns 9–19,
-   seven rows tall; the statement's top aligns one row below the image's top */
+/* Practice overview: statement across columns 4–11 (up to the image), image across columns 12–25,
+   nine rows tall; the statement's top aligns one row below the image's top */
 .overview {
   display: grid;
   grid-template-columns: repeat(var(--grid-cols), var(--cell));
@@ -71,15 +71,15 @@
 }
 
 .overviewText {
-  grid-column: 3 / span 6;
-  grid-row: 2 / span 5;
+  grid-column: 4 / span 8;
+  grid-row: 2 / span 7;
   align-self: start;
   display: grid;
   gap: 24px;
   /* generous breathing room: the snapped panel takes an extra grid row above and below,
      and bleeds left; it still ends exactly where the image begins */
-  padding: calc(var(--cell) * 0.75) 0 calc(var(--cell) * 0.75) 12px;
-  margin: calc(var(--cell) * -0.75) 0 calc(var(--cell) * -0.75) -12px;
+  padding: var(--cell) 0 var(--cell) 12px;
+  margin: calc(var(--cell) * -1) 0 calc(var(--cell) * -1) -12px;
 }
 
 .overviewBody {
@@ -87,12 +87,12 @@
 }
 
 .overviewMedia {
-  grid-column: 9 / span 11;
-  grid-row: 1 / span 7;
+  grid-column: 12 / span 14;
+  grid-row: 1 / span 9;
 }
 
 .overviewFrame {
-  height: calc(var(--cell) * 7);
+  height: calc(var(--cell) * 9);
   aspect-ratio: auto !important;
 }
 
@@ -134,5 +134,355 @@
   .overviewFrame {
     height: auto;
     aspect-ratio: 672 / 427 !important;
+  }
+
+  .overviewFrame.mosaic {
+    aspect-ratio: 4 / 3 !important;
+  }
+}
+
+/* Alignment rule (all pages): one centred column — heading on the heading measure, text on the
+   narrow measure, both centred on the page axis and left-aligned. Phones: both on the gutter. */
+@media (min-width: 1024px) {
+  .overviewText {
+    grid-column: 7 / span 16;
+    grid-row: 2 / span 6;
+    justify-items: center;
+    padding: var(--cell) 0;
+    margin: calc(var(--cell) * -1) 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .overviewText > h2 {
+    justify-self: start;
+    align-self: auto;
+    width: auto;
+    margin-left: var(--heading-start);
+    max-width: min(var(--measure-heading), calc(100% - var(--heading-start)));
+  }
+
+  .overviewText > div {
+    width: 100%;
+    max-width: var(--measure-narrow);
+  }
+
+  /* the photo mosaic, larger: 20 of 28 columns, centred, 13 rows tall; it starts under the
+     text panel, so the panel sits a little over the top of the photos */
+  .overviewMedia {
+    grid-column: 5 / span 20;
+    grid-row: 10 / span 13;
+  }
+
+  .overviewMedia .overviewFrame {
+    height: calc(var(--cell) * 13);
+  }
+}
+
+@media (min-width: 600px) and (max-width: 1023px) {
+  .overviewText {
+    align-self: center;
+    width: 100%;
+    max-width: none;
+    justify-items: center;
+  }
+
+  .overviewText > h2 {
+    justify-self: start;
+    align-self: auto;
+    width: auto;
+    margin-left: var(--heading-start);
+    max-width: min(var(--measure-heading), calc(100% - var(--heading-start)));
+  }
+
+  .overviewText > div {
+    width: 100%;
+    max-width: var(--measure-narrow);
+  }
+}
+
+/* "From thinking to making": four documentary photos as one mosaic, in their own colours —
+   the talk large on the left, the conference selfie top right, badge and sketch below it */
+.mosaic {
+  display: grid;
+  grid-template-columns: 1.15fr 0.5fr 0.5fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 4px;
+  overflow: clip;
+  background: var(--surface-bg, #fff);
+}
+
+.mosaic img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+}
+
+.mosaic0 {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+}
+
+.mosaic1 {
+  grid-column: 2 / span 2;
+  grid-row: 1;
+}
+
+.mosaic2 {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.mosaic3 {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+/* Under the photos: how the work moves, as a paragraph and the cycle diagram, on one white
+   panel (the paragraph in the narrow column, centred, like every body text) */
+.overviewProcess {
+  display: grid;
+  gap: clamp(32px, calc(var(--cell) * 1), 48px);
+  padding: var(--cell) 0;
+}
+
+.processText {
+  justify-self: center;
+  width: 100%;
+  max-width: var(--measure-narrow);
+}
+
+@media (min-width: 1024px) {
+  /* rows 1–22 stay grid cells (text and photos); the process row takes its content's height */
+  .overview {
+    grid-template-rows: repeat(22, var(--cell)) auto;
+  }
+
+  /* wider than the photos above, so the cycle can be drawn at full size */
+  .overviewProcess {
+    grid-column: 3 / span 24;
+    grid-row: 23;
+    align-self: start;
+    padding: var(--cell) calc(var(--cell) * 1);
+  }
+}
+
+@media (max-width: 1023px) {
+  .overviewProcess {
+    padding: 32px var(--gutter);
+  }
+}
+
+/* ── The project cycle: six steps, joined, with a return arrow from the last to "Build" ── */
+.cycle {
+  position: relative;
+  margin: 0;
+  display: grid;
+  gap: 20px;
+}
+
+.cycleLabel {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: var(--fs-small);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-red);
+}
+
+.cycleSteps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0 12px;
+}
+
+/* the rule joining the steps, through the centres of the numbers */
+.cycleSteps::before {
+  content: '';
+  position: absolute;
+  top: 14px;
+  left: calc(100% / 12);
+  right: calc(100% / 12);
+  height: 1.5px;
+  background: var(--color-red);
+}
+
+.cycleStep {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.cycleDot {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-bottom: 4px;
+  border: 1.5px solid var(--color-red);
+  border-radius: 50%;
+  background: var(--color-white);
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: var(--fs-small);
+  color: var(--color-red);
+}
+
+.cycleTitle {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: var(--fs-body);
+  line-height: 1.25;
+}
+
+.cycleText {
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  line-height: 1.4;
+  opacity: var(--opacity-soft);
+}
+
+/* The loop drawing (tablet and up). Its parts are SVG classes, styled here. */
+.cycleArt {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.cycleArt :global(.cycle-line) {
+  fill: none;
+  stroke: var(--color-red);
+  stroke-width: 2;
+}
+
+.cycleArt :global(.cycle-return) {
+  stroke-dasharray: 7 6;
+}
+
+.cycleArt :global(.cycle-arrow-head) {
+  fill: var(--color-red);
+}
+
+.cycleArt :global(.cycle-node) {
+  fill: var(--color-white);
+  stroke: var(--color-red);
+  stroke-width: 2;
+}
+
+/* the way in is outlined lighter than the loop itself */
+.cycleArt :global(.cycle-node-entry) {
+  stroke-dasharray: 3 5;
+}
+
+.cycleArt :global(.cycle-node-title) {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 18px;
+  fill: var(--color-ink);
+}
+
+.cycleArt :global(.cycle-node-sub) {
+  font-family: var(--font-body);
+  font-size: 13px;
+  fill: var(--color-ink);
+  fill-opacity: 0.7;
+}
+
+.cycleArt :global(.cycle-centre) {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 24px;
+  fill: var(--color-red);
+  line-height: 1.3;
+}
+
+.cycleArt :global(.cycle-runner) {
+  fill: var(--color-red);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cycleArt :global(.cycle-runner) {
+    display: none;
+  }
+}
+
+.cycleArt :global(.cycle-centre-mark) {
+  font-family: var(--font-ui);
+  font-weight: 400;
+  font-size: 34px;
+}
+
+
+/* from tablet up the drawing shows; the list and the loop line stay for screen readers only */
+@media (min-width: 600px) {
+  .cycleSteps,
+  .cycleLoop {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* Phones: the steps as a column, the rule down the left; the return as a line of text */
+@media (max-width: 599px) {
+  .cycleSteps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .cycleSteps::before {
+    top: 15px;
+    bottom: 15px;
+    left: 14px;
+    right: auto;
+    width: 1.5px;
+    height: auto;
+  }
+
+  .cycleStep {
+    grid-template-columns: 30px minmax(0, 1fr);
+    justify-items: start;
+    column-gap: 14px;
+    row-gap: 2px;
+    text-align: left;
+  }
+
+  .cycleDot {
+    grid-row: 1 / span 2;
+    margin: 0;
+  }
+
+  .cycleLoop {
+    margin: 0;
+    padding: 0 0 0 44px;
+    font-family: var(--font-ui);
+    font-weight: 500;
+    font-size: var(--fs-small);
+    color: var(--color-red);
+  }
+
+  .cycleLoop::before {
+    content: '↺ ';
+  }
+
+  .cycleArt {
+    display: none;
+  }
+}
+
+/* phones: the paragraph on the same left edge as the diagram */
+@media (max-width: 599px) {
+  .processText {
+    justify-self: start;
+    max-width: 22rem;
   }
 }

@@ -1,0 +1,147 @@
+/* One wide band on the textured ink: the picture in the middle, the three steps beneath */
+.band {
+  display: grid;
+  gap: clamp(20px, 3vw, 32px);
+  padding-block: clamp(40px, 6vw, 72px) clamp(28px, 4vw, 44px);
+}
+
+.stage {
+  position: relative;
+  height: clamp(280px, 40vw, 520px);
+}
+
+/* every picture sits centred, whole, as large as the stage allows */
+.card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin: 0;
+  height: 100%;
+  max-width: calc(100% - 2 * var(--gutter));
+  translate: -50% -50%;
+  border-radius: 6px;
+  overflow: clip;
+  box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.8);
+  opacity: 0;
+  scale: 0.97;
+  transition:
+    opacity 700ms var(--ease-out),
+    scale 1400ms var(--ease-out);
+}
+
+/* the design & development screens (step 04) are a wide, low picture: sized by the band's width, whole */
+.card[data-step='3'] {
+  height: auto;
+  width: min(calc(100% - 2 * var(--gutter)), 1240px);
+}
+
+.card[data-active] {
+  z-index: 1;
+  opacity: 1;
+  scale: 1;
+  transition:
+    opacity 900ms var(--ease-out) 250ms,
+    scale 3600ms var(--ease-out) 250ms;
+}
+
+.card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* the steps: a quiet row of three, the current one in white with a red number */
+.steps {
+  display: flex;
+  justify-content: center;
+  gap: clamp(8px, 2vw, 24px);
+  padding-inline: var(--gutter);
+}
+
+.step {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 8px 6px;
+  border: 0;
+  background: none;
+  color: rgb(255 255 255 / 0.55);
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: var(--fs-ui);
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.step:hover,
+.step[aria-pressed='true'] {
+  color: var(--color-white);
+}
+
+/* the time left on the current step, as a thin red line under it */
+.step {
+  position: relative;
+}
+
+.progress {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 0;
+  height: 2px;
+  background: var(--color-red);
+  transform-origin: left;
+  animation: progress linear both;
+}
+
+@keyframes progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.stepNumber {
+  font-size: var(--fs-small);
+  color: var(--color-red);
+}
+
+.step:focus-visible {
+  outline: 2px solid var(--color-red);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card[data-active] {
+    transition: none;
+    scale: 1;
+  }
+}
+
+/* phones: every picture as wide as the column, its height from its own shape; the steps wrap */
+@media (max-width: 599px) {
+  .stage {
+    height: 78vw;
+  }
+
+  .card,
+  .card[data-step='3'] {
+    height: auto;
+    width: calc(100% - 2 * var(--gutter));
+    max-height: 100%;
+  }
+
+  .steps {
+    flex-wrap: wrap;
+    gap: 2px 14px;
+  }
+
+  .step {
+    padding: 6px 2px;
+    font-size: var(--fs-small);
+  }
+}

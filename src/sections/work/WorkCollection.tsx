@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react';
+import { useLayoutEffect, useRef, type ReactNode } from 'react';
+import { useCellSnap } from '../../components/compositions/useCellSnap';
 import { GridSection } from '../../components/compositions/GridSection';
 import type { Project } from '../../content/projects';
 import { WorkCard, type CardSlot } from './WorkCard';
@@ -8,10 +9,10 @@ import styles from './WorkCollection.module.css';
  * The editorial rhythm of the Work collection. Projects are laid out band by band, in
  * curated order, and the sequence repeats every six projects:
  *
- *   feature  — one project, oversized media with the caption beside it
- *   pair     — two projects, tall left / wide right, the right one dropped three rows
- *   pause    — one project on a dark band, wide media: a visual breath
- *   pair     — mirrored: wide left (dropped) / tall right
+ *   feature  — one project, almost edge to edge, caption below
+ *   pair     — two projects, half the page each: tall left / shorter right, dropped five rows
+ *   pause    — one project on a dark band, almost edge to edge: a visual breath
+ *   pair     — mirrored: shorter left (dropped) / tall right
  *
  * Every band is its own grid row-group, so cards can never overlap, whatever the count.
  * On the second cycle the feature is mirrored. A pair with a single project left becomes
@@ -21,23 +22,24 @@ import styles from './WorkCollection.module.css';
 type BandKind = 'feature' | 'pair' | 'pause' | 'pairMirrored';
 const RHYTHM: BandKind[] = ['feature', 'pair', 'pause', 'pairMirrored'];
 
+/* Large, image-led tiles (2026-11-27: "bigger impact"): features and pauses run almost edge to
+   edge, pairs take half the page each. Captions sit below, so the image keeps the whole width.
+   Columns are on the 28-column grid; one column of margin stays at each side. */
 const featureSlot = (mirrored: boolean): CardSlot =>
-  mirrored
-    ? { col: 7, span: 12, rows: 8, caption: 'side', captionCol: 2, captionSpan: 4 }
-    : { col: 2, span: 13, rows: 8, caption: 'side', captionCol: 15, captionSpan: 5 };
+  mirrored ? { col: 2, span: 25, rows: 14, caption: 'below' } : { col: 1, span: 25, rows: 14, caption: 'below' };
 
 const pairSlots: Record<'pair' | 'pairMirrored', [CardSlot, CardSlot]> = {
   pair: [
-    { col: 2, span: 7, rows: 9, caption: 'below' },
-    { col: 11, span: 8, rows: 6, offset: 3, caption: 'below' },
+    { col: 1, span: 13, rows: 16, caption: 'below' },
+    { col: 15, span: 12, rows: 12, offset: 5, caption: 'below' },
   ],
   pairMirrored: [
-    { col: 2, span: 8, rows: 6, offset: 3, caption: 'below' },
-    { col: 12, span: 7, rows: 9, caption: 'below' },
+    { col: 1, span: 12, rows: 12, offset: 5, caption: 'below' },
+    { col: 14, span: 13, rows: 16, caption: 'below' },
   ],
 };
 
-const pauseSlot: CardSlot = { col: 2, span: 17, rows: 8, caption: 'below' };
+const pauseSlot: CardSlot = { col: 1, span: 26, rows: 14, caption: 'below' };
 
 type Band = { kind: BandKind; projects: Project[]; slots: CardSlot[] };
 
@@ -70,12 +72,24 @@ export function buildBands(projects: Project[]): Band[] {
 }
 
 function BandGrid({ band, onDark = false }: { band: Band; onDark?: boolean }) {
+  // A band's height rounds up to whole grid cells (captions have their own natural height),
+  // so the next band starts on a grid line and its images never cut a square.
+  const section = useRef<HTMLElement | null>(null);
+  const wrap = useRef<HTMLDivElement | null>(null);
+  const list = useRef<HTMLUListElement | null>(null);
+  useLayoutEffect(() => {
+    section.current = wrap.current?.closest<HTMLElement>('[data-tone]') ?? null;
+  }, []);
+  useCellSnap(section, wrap, list, { minWidth: 1024 });
+
   return (
-    <ul className={styles.band} data-kind={band.kind}>
-      {band.projects.map((project, j) => (
-        <WorkCard key={project.slug} project={project} slot={band.slots[j]} onDark={onDark} />
-      ))}
-    </ul>
+    <div ref={wrap}>
+      <ul ref={list} className={styles.band} data-kind={band.kind}>
+        {band.projects.map((project, j) => (
+          <WorkCard key={project.slug} project={project} slot={band.slots[j]} onDark={onDark} />
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -101,9 +115,10 @@ export function WorkCollection({ projects, label }: { projects: Project[]; label
         key="opening"
         tone="dark"
         label={label}
-        rowsAbove={2}
-        rowsBelow={3}
-        grids={[{ region: { right: 0, top: 2, width: 2, height: 6 }, hideBelow: 'desktop' }]}
+        rowsAbove={3}
+        rowsBelow={4}
+        // left margin: the first feature's caption sits on the right, its image starts on the left
+        grids={[{ region: { left: 0, top: 3, width: 3, height: 8 }, hideBelow: 'desktop', fitMargin: true }]}
       >
         <div className={styles.stack}>
           {opening.map((band, k) => (
@@ -118,7 +133,7 @@ export function WorkCollection({ projects, label }: { projects: Project[]; label
     if (!light.length) return;
     const group = light;
     chunks.push(
-      <GridSection key={`light-${chunks.length}`} label={label} rowsAbove={3} rowsBelow={3}>
+      <GridSection key={`light-${chunks.length}`} label={label} rowsAbove={4} rowsBelow={4}>
         <div className={styles.stack}>
           {group.map((band, k) => (
             <BandGrid key={k} band={band} />
@@ -137,9 +152,9 @@ export function WorkCollection({ projects, label }: { projects: Project[]; label
           key={`pause-${k}`}
           tone="dark"
           label={label}
-          rowsAbove={3}
-          rowsBelow={3}
-          grids={[{ region: { right: 0, top: 2, width: 2, height: 6 }, hideBelow: 'desktop' }]}
+          rowsAbove={4}
+          rowsBelow={4}
+          grids={[{ region: { right: 0, top: 3, width: 3, height: 8 }, hideBelow: 'desktop', fitMargin: true }]}
         >
           <BandGrid band={band} onDark />
         </GridSection>,

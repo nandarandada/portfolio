@@ -1,0 +1,147 @@
+/* ── The symbol's construction ───────────────────────────────────────── */
+
+.construction {
+  width: min(100%, 720px);
+  margin-inline: auto;
+}
+
+.construction svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.guides circle,
+.guides line {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.7);
+  stroke-width: 0.06;
+  stroke-dasharray: 0.32 0.26;
+}
+
+.guides line {
+  stroke: rgb(255 255 255 / 0.25);
+}
+
+.symbol path {
+  fill: #625df5;
+  opacity: 0.85;
+}
+
+.caps circle {
+  fill: rgb(98 93 245 / 0.35);
+  stroke: rgb(255 255 255 / 0.85);
+  stroke-width: 0.05;
+  stroke-dasharray: 0.22 0.18;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .guides circle,
+  .guides line,
+  .symbol path,
+  .caps circle {
+    /* rotate and scale about the symbol's centre (17.725, 17.59); view-box origins count from the
+       viewBox's corner at (-3.5, -3.5) */
+    transform-box: view-box;
+    transform-origin: 21.225px 21.09px;
+    transition:
+      opacity 0.9s ease,
+      transform 1.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .construction:not([data-inview='true']) .guides circle {
+    opacity: 0;
+    transform: rotate(-40deg) scale(0.92);
+  }
+
+  .construction:not([data-inview='true']) .guides line,
+  .construction:not([data-inview='true']) .caps circle {
+    opacity: 0;
+  }
+
+  .construction:not([data-inview='true']) .symbol path {
+    opacity: 0;
+    transform: rotate(60deg);
+  }
+
+  .guides circle {
+    transition-delay: calc(var(--i) * 90ms);
+  }
+
+  .symbol path {
+    transition-delay: calc(700ms + var(--i) * 110ms);
+  }
+
+  .caps circle {
+    transition-delay: calc(1500ms + var(--i) * 50ms);
+  }
+}
+
+/* ── People + Technology ─────────────────────────────────────────────── */
+
+.venn,
+.types {
+  width: min(100%, 720px);
+  margin-inline: auto;
+}
+
+.venn :global(svg),
+.types :global(svg) {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .venn :global(.pt-people),
+  .venn :global(.pt-tech) {
+    transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .venn :global(.pt-lens) {
+    transition: opacity 0.6s ease 0.9s;
+  }
+
+  .venn:not([data-inview='true']) :global(.pt-people) {
+    transform: translateX(-60px);
+  }
+
+  .venn:not([data-inview='true']) :global(.pt-tech) {
+    transform: translateX(60px);
+  }
+
+  .venn:not([data-inview='true']) :global(.pt-lens) {
+    opacity: 0;
+  }
+
+  /* People, Company, Industry: the lines draw, then each symbol settles */
+  .types :global(.ty-lines) {
+    transition: clip-path 1.6s ease;
+    clip-path: inset(0 0 0 0);
+  }
+
+  .types:not([data-inview='true']) :global(.ty-lines) {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  .types :global(.ty-node) {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition:
+      opacity 0.7s ease,
+      transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .types :global(.n2) {
+    transition-delay: 0.25s;
+  }
+
+  .types :global(.n3) {
+    transition-delay: 0.5s;
+  }
+
+  .types:not([data-inview='true']) :global(.ty-node) {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.6);
+  }
+}

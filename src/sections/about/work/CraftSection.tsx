@@ -1,37 +1,37 @@
 import { Section } from '../../../components/primitives/Section';
 import { Container } from '../../../components/primitives/Container';
-import { EditorialHeading } from '../../../components/primitives/Typography';
 import { Reveal } from '../../../motion/Reveal';
 import { useInView } from '../../../motion/useInView';
 import { craft } from '../../../content/about';
+import { Expertise } from './AreasSection';
 import styles from './CraftSection.module.css';
 
 /**
- * Craft makes the difference: the chapter's editorial moment, on the red textured surface.
- * One centered composition: the heading, a narrow serif text column beneath it (left-aligned
- * for reading), then a fine line down to the italic capricho statement. The line draws once
- * in view and the statement fades in as it lands.
+ * Craft makes the difference, on the red textured surface, set as a dictionary entry: the
+ * Brazilian word large, its grammar and one-line definition in the narrow column, then a fine
+ * line down to the closing sentence. The line draws once in view and the sentence lands after it.
+ * The areas of expertise close the section: what the care is applied to.
  */
 export function CraftSection() {
-  // The fine line draws down from the text, then the capricho line appears beneath it
   const [closingRef, closingInView] = useInView<HTMLDivElement>({ threshold: 0.5 });
   return (
     <Section tone="red" spacing="spacious" aria-labelledby="craft-heading">
       <Container className={styles.inner}>
         <div className={styles.statement}>
-          <EditorialHeading id="craft-heading" text={craft.headline} className={styles.heading} />
-          <Reveal className={styles.text}>
-            {craft.body.map((paragraph) => (
-              <p key={paragraph} className={styles.paragraph}>
-                {paragraph}
-              </p>
-            ))}
+          <p className={styles.eyebrow}>{craft.eyebrow}</p>
+          <h2 id="craft-heading" className={styles.word} lang="pt-BR">
+            {craft.word}
+          </h2>
+          <Reveal className={styles.entry}>
+            <p className={styles.grammar}>{craft.grammar}</p>
+            <p className={styles.definition}>{craft.definition}</p>
           </Reveal>
         </div>
         <div ref={closingRef} className={styles.closing} data-inview={closingInView}>
           <span className={styles.rule} aria-hidden="true" />
-          <p className={styles.capricho}>{craft.capricho}</p>
+          <p className={styles.closingText}>{craft.closing}</p>
         </div>
+        <Expertise />
       </Container>
     </Section>
   );

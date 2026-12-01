@@ -1,0 +1,807 @@
+{
+ "0": [
+  "Reto",
+  "Desafio",
+  "Herausforderung"
+ ],
+ "1": [
+  "Un evento nuevo, para jugadores y socios.",
+  "Um evento novo, para jogadores e parceiros.",
+  "Ein neues Event, für Spieler und Partner."
+ ],
+ "2": [
+  "El cliente necesitaba una marca enérgica y una web para un evento que nadie había visto aún. El briefing pedía algo informal y moderno, arraigado en el Ártico, atractivo para jugadores jóvenes y lo bastante fuerte para el merchandising.",
+  "O cliente precisava de uma marca enérgica e de um site para um evento que ninguém tinha visto ainda. O briefing pedia algo informal e moderno, enraizado no Ártico, atraente para jogadores jovens e forte o bastante para produtos licenciados.",
+  "Der Kunde brauchte eine energiegeladene Marke und eine Website für ein Event, das noch niemand gesehen hatte. Das Briefing verlangte etwas Lockeres und Modernes, in der Arktis verwurzelt, ansprechend für junge Spieler und stark genug für Merchandise."
+ ],
+ "3": [
+  "La web iba a ser el hogar permanente de la marca y su comunidad: el evento, su historia, Svalbard, los canales, los patrocinadores, un blog y la tienda. El registro, las entradas y los horarios se planificaron para micrositios aparte, uno por edición, fuera de este proyecto.",
+  "O site seria a casa permanente da marca e da sua comunidade: o evento, sua história, Svalbard, os canais, os patrocinadores, um blog e a loja. Inscrições, ingressos e programação foram planejados para microsites separados, um por edição, fora deste projeto.",
+  "Die Website sollte das dauerhafte Zuhause der Marke und ihrer Community sein: das Event, seine Geschichte, Spitzbergen, die Kanäle, die Sponsoren, ein Blog und der Shop. Anmeldung, Tickets und Zeitpläne waren für eigene Microsites geplant, eine pro Ausgabe, außerhalb dieses Projekts."
+ ],
+ "4": [
+  "Jugadores",
+  "Jogadores",
+  "Spieler"
+ ],
+ "5": [
+  "¿Qué es, cuándo es y dónde puedo seguirlo?",
+  "O que é, quando é e onde posso acompanhar?",
+  "Was ist es, wann ist es und wo kann ich es verfolgen?"
+ ],
+ "6": [
+  "Socios",
+  "Parceiros",
+  "Partner"
+ ],
+ "7": [
+  "¿Por qué participar y qué hace diferente a este evento?",
+  "Por que participar e o que torna este evento diferente?",
+  "Warum mitmachen, und was macht dieses Event anders?"
+ ],
+ "8": [
+  "Cada año",
+  "Todo ano",
+  "Jedes Jahr"
+ ],
+ "9": [
+  "Un evento anual: cada edición iba a tener su propio micrositio, mientras la web principal las reúne todas.",
+  "Um evento anual: cada edição teria seu próprio microsite, enquanto o site principal reúne todas.",
+  "Ein jährliches Event: Jede Ausgabe sollte eine eigene Microsite bekommen, während die Hauptseite alle versammelt."
+ ],
+ "10": [
+  "Del briefing del cliente",
+  "Do briefing do cliente",
+  "Aus dem Kundenbriefing"
+ ],
+ "11": [
+  "Magnético",
+  "Magnético",
+  "Magnetisch"
+ ],
+ "12": [
+  "Atrevido",
+  "Ousado",
+  "Mutig"
+ ],
+ "13": [
+  "Misterioso",
+  "Misterioso",
+  "Geheimnisvoll"
+ ],
+ "14": [
+  "Friki",
+  "Nerd",
+  "Nerdig"
+ ],
+ "15": [
+  "Majestuoso",
+  "Majestoso",
+  "Majestätisch"
+ ],
+ "16": [
+  "Inclusivo",
+  "Inclusivo",
+  "Inklusiv"
+ ],
+ "18": [
+  "Un paisaje de Svalbard en tonos morados: mar oscuro, montañas bajas y un cielo nublado.",
+  "Uma paisagem de Svalbard em tons de roxo: mar escuro, montanhas baixas e céu nublado.",
+  "Eine violett getönte Landschaft auf Spitzbergen: dunkles Meer, niedrige Berge und ein bewölkter Himmel."
+ ],
+ "19": [
+  "Montaña",
+  "Montanha",
+  "Berg"
+ ],
+ "20": [
+  "Una cumbre nevada en una bruma violeta.",
+  "Um pico nevado em uma névoa violeta.",
+  "Ein verschneiter Gipfel in violettem Dunst."
+ ],
+ "21": [
+  "Detrás de la experiencia",
+  "Por trás da experiência",
+  "Hinter dem Erlebnis"
+ ],
+ "22": [
+  "Caminos claros a través de una marca expresiva.",
+  "Caminhos claros em uma marca expressiva.",
+  "Klare Wege durch eine ausdrucksstarke Marke."
+ ],
+ "23": [
+  "Antes de las pantallas estudié webs de eventos, esports y videojuegos, y luego mapeé cada página y lo que buscaría cada público. Después vinieron los wireframes y el diseño final, documentado en Figma para desarrollo: el mapa del sitio y notas sobre cómo se comporta cada elemento.",
+  "Antes das telas, estudei sites de eventos, esports e games, e depois mapeei cada página e o que cada público procuraria. Em seguida vieram os wireframes e o design final, documentado no Figma para o desenvolvimento: o mapa do site e notas sobre como cada elemento se comporta.",
+  "Vor den Screens habe ich Event-, E-Sport- und Gaming-Websites studiert und dann jede Seite kartiert und was jede Zielgruppe suchen würde. Danach kamen Wireframes und das finale Design, in Figma für die Entwicklung dokumentiert: die Sitemap und Notizen zum Verhalten jedes Elements."
+ ],
+ "24": [
+  "Mapa del sitio",
+  "Mapa do site",
+  "Sitemap"
+ ],
+ "25": [
+  "Mapa del sitio: Inicio lleva a Evento, Sobre, Patrocinadores, Blog, E-commerce y Empresas, cada uno con sus subpáginas. E-commerce y Empresas están marcados como externos y se abren en una pestaña nueva.",
+  "Mapa do site: Início leva a Evento, Sobre, Patrocinadores, Blog, E-commerce e Empresas, cada um com suas subpáginas. E-commerce e Empresas estão marcados como externos, abrindo em uma nova aba.",
+  "Sitemap: Home führt zu Event, About, Sponsoren, Blog, E-Commerce und Business, jeweils mit Unterseiten. E-Commerce und Business sind als extern markiert und öffnen sich in einem neuen Tab."
+ ],
+ "26": [
+  "Mapa del sitio. La tienda y el área de empresas están marcadas para abrirse en una pestaña nueva.",
+  "Mapa do site. A loja e a área de empresas estão marcadas para abrir em uma nova aba.",
+  "Sitemap. Shop und Business-Bereich sind so markiert, dass sie sich in einem neuen Tab öffnen."
+ ],
+ "27": [
+  "Mapa del sitio de la web de Arctic Arena",
+  "Mapa do site do Arctic Arena",
+  "Sitemap der Website von Arctic Arena"
+ ],
+ "28": [
+  "Inicio",
+  "Início",
+  "Home"
+ ],
+ "29": [
+  "Recorrido principal",
+  "Percurso principal",
+  "Hauptpfad"
+ ],
+ "30": [
+  "Se abre en una pestaña nueva",
+  "Abre em uma nova aba",
+  "Öffnet in einem neuen Tab"
+ ],
+ "31": [
+  "El mapa del sitio, de la documentación para desarrollo. La tienda y el área de empresas se abren en una pestaña nueva, fuera del recorrido principal.",
+  "O mapa do site, da documentação para o desenvolvimento. A loja e a área de empresas abrem em uma nova aba, fora do percurso principal.",
+  "Die Sitemap aus der Dokumentation für die Entwicklung. Shop und Business-Bereich öffnen sich in einem neuen Tab, außerhalb des Hauptpfads."
+ ],
+ "32": [
+  "Evento",
+  "Evento",
+  "Event"
+ ],
+ "33": [
+  "Resumen",
+  "Resumo",
+  "Überblick"
+ ],
+ "34": [
+  "Resumen del evento",
+  "Resumo do evento",
+  "Event-Überblick"
+ ],
+ "35": [
+  "Logotipos de patrocinadores",
+  "Logotipos dos patrocinadores",
+  "Sponsorenlogos"
+ ],
+ "36": [
+  "Canales",
+  "Canais",
+  "Kanäle"
+ ],
+ "37": [
+  "Vídeos de Twitch",
+  "Vídeos da Twitch",
+  "Twitch-Videos"
+ ],
+ "38": [
+  "Enlaces a productos",
+  "Links de produtos",
+  "Produktlinks"
+ ],
+ "39": [
+  "Historia",
+  "História",
+  "Geschichte"
+ ],
+ "40": [
+  "Valores",
+  "Valores",
+  "Werte"
+ ],
+ "41": [
+  "Patrocinadores",
+  "Patrocinadores",
+  "Sponsoren"
+ ],
+ "42": [
+  "Lista",
+  "Lista",
+  "Liste"
+ ],
+ "43": [
+  "Sobre los patrocinadores",
+  "Sobre os patrocinadores",
+  "Über die Sponsoren"
+ ],
+ "45": [
+  "Noticias",
+  "Notícias",
+  "News"
+ ],
+ "46": [
+  "Lista de productos",
+  "Lista de produtos",
+  "Produktliste"
+ ],
+ "47": [
+  "Página de producto",
+  "Página de produto",
+  "Produktseite"
+ ],
+ "48": [
+  "Ayuda",
+  "Ajuda",
+  "Hilfe"
+ ],
+ "49": [
+  "Compra segura",
+  "Compra segura",
+  "Sicher einkaufen"
+ ],
+ "50": [
+  "Devolución en X días",
+  "Devolução em X dias",
+  "Rückgabe in X Tagen"
+ ],
+ "51": [
+  "Mi cuenta / Iniciar sesión",
+  "Minha conta / Entrar",
+  "Mein Konto / Anmelden"
+ ],
+ "52": [
+  "Seguir el pedido",
+  "Acompanhar pedido",
+  "Bestellung verfolgen"
+ ],
+ "53": [
+  "Empresas",
+  "Empresas",
+  "Business"
+ ],
+ "54": [
+  "Para socios",
+  "Para parceiros",
+  "Für Partner"
+ ],
+ "55": [
+  "Por qué participar",
+  "Por que participar",
+  "Warum mitmachen"
+ ],
+ "56": [
+  "Por qué es especial",
+  "Por que é especial",
+  "Was es besonders macht"
+ ],
+ "57": [
+  "Juegos",
+  "Jogos",
+  "Spiele"
+ ],
+ "58": [
+  "Contacto",
+  "Fale conosco",
+  "Kontakt"
+ ],
+ "59": [
+  "Dos públicos, dos caminos",
+  "Dois públicos, dois caminhos",
+  "Zwei Zielgruppen, zwei Wege"
+ ],
+ "60": [
+  "Jugadores y fans siguen el evento, los directos y las noticias. Las marcas interesadas en patrocinar tienen su propia área, abierta desde Join us: por qué participar, qué hace especial al evento y un contacto directo.",
+  "Gamers e fãs acompanham o evento, as transmissões e as notícias. As marcas interessadas em patrocínio têm sua própria área, aberta pelo Join us: por que participar, o que torna o evento especial e um contato direto.",
+  "Gamer und Fans verfolgen das Event, die Streams und die News. Marken, die sich für ein Sponsoring interessieren, bekommen einen eigenen Bereich, geöffnet über Join us: warum mitmachen, was das Event besonders macht und ein direkter Kontakt."
+ ],
+ "61": [
+  "Un solo lugar para todos los canales",
+  "Um só lugar para todos os canais",
+  "Ein Ort für alle Kanäle"
+ ],
+ "62": [
+  "El cliente veía la web como el índice de la presencia digital de Arctic Arena. La página de inicio reúne los directos de Twitch y todos los canales —Discord, Twitter, YouTube, Facebook e Instagram— para que los visitantes sigan el evento donde ya están.",
+  "O cliente via o site como o índice da presença digital do Arctic Arena. A página inicial reúne as transmissões ao vivo da Twitch e todos os canais — Discord, Twitter, YouTube, Facebook e Instagram — para que os visitantes acompanhem o evento onde já estão.",
+  "Der Kunde sah die Website als Verzeichnis der digitalen Präsenz von Arctic Arena. Die Startseite bündelt die Twitch-Livestreams und alle Kanäle – Discord, Twitter, YouTube, Facebook und Instagram –, damit Besucher das Event dort verfolgen, wo sie ohnehin sind."
+ ],
+ "63": [
+  "Preparada para cada edición",
+  "Pronto para cada edição",
+  "Für jede Ausgabe gebaut"
+ ],
+ "64": [
+  "La web permanente guarda una página por edición, con su año, sus juegos, equipos y ganadores, y la navegación lateral crece con ellas. El registro y las entradas quedaron para los micrositios anuales.",
+  "O site permanente guarda uma página por edição, marcada pelo ano, com seus jogos, equipes e vencedores, e a navegação lateral cresce junto. Inscrições e ingressos ficaram para os microsites anuais.",
+  "Die dauerhafte Website führt eine Seite pro Ausgabe, nach Jahr benannt, mit Spielen, Teams und Gewinnern, und die Seitennavigation wächst mit. Anmeldung und Tickets blieben den jährlichen Microsites überlassen."
+ ],
+ "65": [
+  "Diseñar para la noche polar",
+  "Desenhando para a noite polar",
+  "Gestalten für die Polarnacht"
+ ],
+ "66": [
+  "El cliente pidió una web oscura, inspirada en la noche polar y las auroras boreales, con color brillante sobre la oscuridad y menos ruido que las webs de videojuegos que no le gustaban. Las páginas responden con el morado profundo de la marca, imágenes de auroras, amarillo y rosa para las acciones, y bloques enmarcados y tranquilos bajo cada cabecera atrevida.",
+  "O cliente pediu um site escuro, inspirado na noite polar e na aurora boreal, com cor viva contra o escuro e menos poluição visual que os sites de games de que ele não gostava. As páginas respondem com o roxo profundo da marca, imagens de aurora, amarelo e rosa para as ações e blocos emoldurados e calmos sob cada topo ousado.",
+  "Der Kunde wünschte eine dunkle Website, inspiriert von der Polarnacht und den Nordlichtern, mit leuchtender Farbe auf Dunkel und weniger Unruhe als die Gaming-Websites, die ihm nicht gefielen. Die Seiten antworten mit dem tiefen Violett der Marke, Polarlichtbildern, Gelb und Rosa für Aktionen und ruhigen, gerahmten Blöcken unter jedem kräftigen Hero."
+ ],
+ "67": [
+  "Documentación",
+  "Documentação",
+  "Dokumentation"
+ ],
+ "68": [
+  "Grabación de pantalla de la documentación en Figma: el mapa del sitio y, después, secciones de página anotadas con notas de comportamiento.",
+  "Gravação de tela da documentação no Figma: o mapa do site e, depois, seções de página anotadas com notas de comportamento.",
+  "Bildschirmaufnahme der Figma-Dokumentation: zuerst die Sitemap, dann Seitenabschnitte mit Verhaltensnotizen."
+ ],
+ "69": [
+  "La documentación en Figma: primero la estructura y después el comportamiento de cada elemento.",
+  "A documentação no Figma: primeiro a estrutura, depois o comportamento de cada elemento.",
+  "Die Dokumentation in Figma: erst die Struktur, dann das Verhalten jedes Elements."
+ ],
+ "70": [
+  "Sistema de diseño",
+  "Design system",
+  "Designsystem"
+ ],
+ "71": [
+  "Las fuentes, los átomos, los formularios, los botones y la retícula se reunieron en un pequeño sistema de diseño, para construir las páginas de forma coherente.",
+  "Fontes, átomos, formulários, botões e o grid foram reunidos em um pequeno design system, para que as páginas fossem construídas de forma consistente.",
+  "Schriften, Atome, Formulare, Buttons und das Raster wurden in einem kleinen Designsystem gesammelt, damit die Seiten konsistent gebaut werden konnten."
+ ],
+ "72": [
+  "Grabación de pantalla del sistema de diseño en Figma: fuentes, iconos sociales, átomos, formularios, botones y retícula.",
+  "Gravação de tela do design system no Figma: fontes, ícones sociais, átomos, formulários, botões e grid.",
+  "Bildschirmaufnahme des Designsystems in Figma: Schriften, Social-Icons, Atome, Formulare, Buttons und Raster."
+ ],
+ "73": [
+  "El sistema de diseño en Figma.",
+  "O design system no Figma.",
+  "Das Designsystem in Figma."
+ ],
+ "74": [
+  "Explora la web",
+  "Explore o site",
+  "Die Website erkunden"
+ ],
+ "75": [
+  "Cada página, tal como se diseñó.",
+  "Cada página, como foi desenhada.",
+  "Jede Seite, wie gestaltet."
+ ],
+ "76": [
+  "Recorre las pantallas finales con el propio menú y los enlaces de la web, o elige una página de la lista. Cambia entre escritorio y móvil para ver cada página en ambos tamaños.",
+  "Navegue pelas telas finais com o próprio menu e os links do site, ou escolha uma página na lista. Alterne entre desktop e mobile para ver cada página nos dois tamanhos.",
+  "Bewegen Sie sich mit dem eigenen Menü und den Links der Website durch die finalen Screens oder wählen Sie eine Seite aus der Liste. Wechseln Sie zwischen Desktop und Mobil, um jede Seite in beiden Größen zu sehen."
+ ],
+ "77": [
+  "La web de Arctic Arena: pantallas finales, escritorio y móvil",
+  "O site do Arctic Arena: telas finais, desktop e mobile",
+  "Die Website von Arctic Arena: finale Screens, Desktop und mobil"
+ ],
+ "78": [
+  "Los logotipos de patrocinadores y equipos de estas pantallas son ejemplos ficticios creados para este portfolio, no socios del evento ni materiales del cliente. El diseño entregado usaba cajas de marcador de posición, y las imágenes de directos, noticias y tienda se añadieron a partir de las ilustraciones del propio proyecto. Las fotos de personas están difuminadas.",
+  "Os logotipos de patrocinadores e equipes nestas telas são exemplos fictícios feitos para este portfólio, não parceiros do evento nem materiais do cliente. O design entregue usava caixas provisórias, e as imagens de transmissões, notícias e loja foram adicionadas a partir das artes do próprio projeto. As fotos de pessoas estão desfocadas.",
+  "Die Sponsoren- und Teamlogos in diesen Screens sind für dieses Portfolio erfundene Beispiele, keine Partner des Events und keine Kundenmaterialien. Das gelieferte Design nutzte Platzhalterboxen; die Bilder für Streams, News und Shop wurden aus dem eigenen Artwork des Projekts ergänzt. Fotos von Personen sind unscharf gemacht."
+ ],
+ "79": [
+  "Se desarrollaron la identidad de marca y la experiencia digital, y una primera versión de la web se implementó en parte.",
+  "A identidade de marca e a experiência digital foram desenvolvidas, e uma primeira versão do site foi implementada em parte.",
+  "Markenidentität und digitales Erlebnis wurden entwickelt, und eine erste Version der Website wurde teilweise umgesetzt."
+ ],
+ "80": [
+  "Construir la identidad",
+  "Construindo a identidade",
+  "Die Identität aufbauen"
+ ],
+ "81": [
+  "Dos A, un emblema.",
+  "Dois As, um emblema.",
+  "Zwei A, ein Emblem."
+ ],
+ "82": [
+  "El briefing apuntaba al valknut, un símbolo nórdico de triángulos entrelazados, y pedía dos A entrelazadas. El emblema final dibuja ambas como una sola marca geométrica.",
+  "O briefing apontava para o valknut, um símbolo nórdico de triângulos entrelaçados, e pedia dois As entrelaçados. O emblema final desenha os dois como uma só marca geométrica.",
+  "Das Briefing verwies auf den Valknut, ein nordisches Symbol aus verschlungenen Dreiecken, und wünschte zwei verschlungene A. Das finale Emblem zeichnet beide als ein geometrisches Zeichen."
+ ],
+ "83": [
+  "Tras un estudio de marcas de esports y videojuegos, presenté tres conceptos. El elegido, el emblema dentro de un anillo de puntos como una aurora, se entregó como una guía de marca completa.",
+  "Depois de um estudo de marcas de esports e games, apresentei três conceitos. O escolhido, o emblema dentro de um anel de pontos como uma aurora, foi entregue como um guia de marca completo.",
+  "Nach einer Studie zu E-Sport- und Gaming-Marken präsentierte ich drei Konzepte. Das gewählte – das Emblem in einem Punktring wie ein Polarlicht – wurde als vollständiges Markenhandbuch übergeben."
+ ],
+ "84": [
+  "Emblema",
+  "Emblema",
+  "Emblem"
+ ],
+ "85": [
+  "El emblema de Arctic Arena: dos triángulos en forma de A entrelazados en amarillo cálido, entre pequeñas estrellas.",
+  "O emblema do Arctic Arena: dois triângulos em forma de A entrelaçados em amarelo quente, entre pequenas estrelas.",
+  "Das Arctic-Arena-Emblem: zwei verschlungene A-förmige Dreiecke in warmem Gelb zwischen kleinen Sternen."
+ ],
+ "86": [
+  "Concepto del emblema",
+  "Conceito do emblema",
+  "Emblem-Konzept"
+ ],
+ "87": [
+  "Página de la guía de marca: el emblema construido con la A de Arctic y la A de Arena, entrelazadas, más las montañas de Svalbard.",
+  "Página do guia de marca: o emblema construído com o A de Arctic e o A de Arena, entrelaçados, mais as montanhas de Svalbard.",
+  "Seite aus dem Markenhandbuch: das Emblem aus dem A von Arctic und dem A von Arena, verschlungen, dazu die Berge Spitzbergens."
+ ],
+ "88": [
+  "De la guía de marca: Arctic + Arena + Svalbard.",
+  "Do guia de marca: Arctic + Arena + Svalbard.",
+  "Aus dem Markenhandbuch: Arctic + Arena + Spitzbergen."
+ ],
+ "89": [
+  "Logotipo horizontal",
+  "Logotipo horizontal",
+  "Horizontales Logo"
+ ],
+ "90": [
+  "El logotipo horizontal de Arctic Arena en amarillo cálido, con el emblema junto al logotipo, entre pequeñas estrellas.",
+  "O logotipo horizontal do Arctic Arena em amarelo quente, com o emblema ao lado do logotipo, entre pequenas estrelas.",
+  "Das horizontale Arctic-Arena-Logo in warmem Gelb, Emblem neben dem Schriftzug, zwischen kleinen Sternen."
+ ],
+ "91": [
+  "Logotipo con anillo de puntos",
+  "Logotipo com anel de pontos",
+  "Logo mit Punktring"
+ ],
+ "92": [
+  "Logotipo de Arctic Arena en amarillo, enmarcado por un anillo de puntos rosas y dorados.",
+  "Logotipo do Arctic Arena em amarelo, emoldurado por um anel de pontos rosa e dourados.",
+  "Arctic-Arena-Logo in Gelb, gerahmt von einem Ring aus rosa und goldenen Punkten."
+ ],
+ "93": [
+  "Principal",
+  "Principal",
+  "Primär"
+ ],
+ "94": [
+  "Logotipo, blanco",
+  "Logotipo, branco",
+  "Logo, weiß"
+ ],
+ "95": [
+  "Logotipo de Arctic Arena en blanco dentro del anillo de puntos.",
+  "Logotipo do Arctic Arena em branco dentro do anel de pontos.",
+  "Arctic-Arena-Logo in Weiß im Punktring."
+ ],
+ "96": [
+  "Logotipo para fondos claros",
+  "Logotipo para fundos claros",
+  "Logo für helle Hintergründe"
+ ],
+ "97": [
+  "Logotipo de Arctic Arena en morado oscuro dentro del anillo de puntos, sobre un fondo claro.",
+  "Logotipo do Arctic Arena em roxo-escuro dentro do anel de pontos, sobre um fundo claro.",
+  "Arctic-Arena-Logo in dunklem Violett im Punktring, auf hellem Hintergrund."
+ ],
+ "98": [
+  "Sobre claro",
+  "Sobre claro",
+  "Auf hell"
+ ],
+ "99": [
+  "Logotipo sin el anillo",
+  "Logotipo sem o anel",
+  "Logo ohne Ring"
+ ],
+ "100": [
+  "Logotipo de Arctic Arena en amarillo, con el emblema sobre el logotipo, sin el anillo.",
+  "Logotipo do Arctic Arena em amarelo, com o emblema acima do logotipo, sem o anel.",
+  "Arctic-Arena-Logo in Gelb, Emblem über dem Schriftzug, ohne Ring."
+ ],
+ "101": [
+  "Sin el anillo",
+  "Sem o anel",
+  "Ohne Ring"
+ ],
+ "102": [
+  "Color",
+  "Cor",
+  "Farbe"
+ ],
+ "103": [
+  "Morados profundos para la noche; amarillos, naranja y rosas para la tipografía y el anillo de puntos.",
+  "Roxos profundos para a noite; amarelos, laranja e rosas para a tipografia e o anel de pontos.",
+  "Tiefe Violetttöne für die Nacht; Gelb, Orange und Rosa für die Schrift und den Punktring."
+ ],
+ "118": [
+  "Secundario",
+  "Secundária",
+  "Sekundär"
+ ],
+ "123": [
+  "Voz",
+  "Voz",
+  "Stimme"
+ ],
+ "124": [
+  "Funcional",
+  "Funcional",
+  "Funktional"
+ ],
+ "125": [
+  "Informal",
+  "Informal",
+  "Locker"
+ ],
+ "126": [
+  "Cómo le hablaríamos a la comunidad de los esports. Jerga que la mayoría de usuarios de internet entendería.",
+  "Como falaríamos com a comunidade de esports. Gírias que a maioria dos usuários da internet entenderia.",
+  "Wie wir mit der Sport-Community sprechen würden. Slang, den die meisten Internetnutzer verstehen."
+ ],
+ "127": [
+  "Publicaciones en redes sociales, Reddit, Twitch",
+  "Posts em redes sociais, Reddit, Twitch",
+  "Social-Media-Posts, Reddit, Twitch"
+ ],
+ "128": [
+  "Neutral",
+  "Neutro",
+  "Neutral"
+ ],
+ "129": [
+  "El camino más corto posible. Firme, valiente, grandioso.",
+  "O caminho mais curto possível. Firme, corajoso, grandioso.",
+  "Der kürzestmögliche Weg. Bestimmt, mutig, grandios."
+ ],
+ "131": [
+  "Emocional",
+  "Emocional",
+  "Emotional"
+ ],
+ "132": [
+  "Festivo",
+  "Comemorativo",
+  "Feierlich"
+ ],
+ "133": [
+  "La marca de un evento de esports: la comunicación es siempre conmemorativa.",
+  "A marca de um evento de esports: a comunicação é sempre comemorativa.",
+  "Die Marke eines E-Sport-Events: Die Kommunikation ist immer feierlich."
+ ],
+ "135": [
+  "Organizativo",
+  "Organizacional",
+  "Organisatorisch"
+ ],
+ "136": [
+  "Organizado e inclusivo, con la seguridad de la confianza y la pertenencia.",
+  "Organizado e inclusivo, com a segurança da confiança e do pertencimento.",
+  "Organisiert und inklusiv, mit der Sicherheit von Vertrauen und Zugehörigkeit."
+ ],
+ "138": [
+  "Todo el mundo está invitado. Neutral, haciendo que cada participante se sienta cómodo.",
+  "Todos estão convidados. Neutro, deixando cada participante à vontade.",
+  "Alle sind eingeladen. Neutral, und doch so, dass sich alle Teilnehmenden wohlfühlen."
+ ],
+ "139": [
+  "Textura de marca",
+  "Textura da marca",
+  "Markentextur"
+ ],
+ "140": [
+  "La textura de Arctic Arena: triángulos entrelazados dibujados con finas líneas doradas y rosas sobre azul marino.",
+  "A textura do Arctic Arena: triângulos entrelaçados desenhados em linhas finas douradas e rosa sobre azul-marinho.",
+  "Die Arctic-Arena-Textur: verschlungene Dreiecke in dünnen goldenen und rosa Linien auf Marineblau."
+ ],
+ "141": [
+  "Aurora",
+  "Aurora",
+  "Polarlicht"
+ ],
+ "142": [
+  "Bandas de aurora rosa y violeta sobre un cielo oscuro y estrellado.",
+  "Faixas de aurora rosa e violeta em um céu escuro e estrelado.",
+  "Rosa und violette Polarlichtbänder an einem dunklen Sternenhimmel."
+ ],
+ "143": [
+  "Icono de app",
+  "Ícone do app",
+  "App-Icon"
+ ],
+ "144": [
+  "Icono de app: el emblema amarillo sobre un cuadrado redondeado morado oscuro con pequeñas estrellas.",
+  "Ícone do app: o emblema amarelo sobre um quadrado arredondado roxo-escuro com pequenas estrelas.",
+  "App-Icon: das gelbe Emblem auf einem dunkelvioletten abgerundeten Quadrat mit kleinen Sternen."
+ ],
+ "145": [
+  "Portada para redes",
+  "Capa para redes",
+  "Social-Media-Cover"
+ ],
+ "146": [
+  "Portada para redes sociales: el logotipo de Arctic Arena y el anillo de puntos sobre un fondo morado estrellado.",
+  "Capa para redes sociais: o logotipo do Arctic Arena e o anel de pontos sobre um fundo roxo estrelado.",
+  "Social-Media-Cover: das Arctic-Arena-Logo und der Punktring auf violettem Sternenhintergrund."
+ ],
+ "147": [
+  "La marca en uso",
+  "A marca em uso",
+  "Die Marke im Einsatz"
+ ],
+ "148": [
+  "El emblema de Arctic Arena y el anillo de puntos en el pecho de una chaqueta negra y rosa.",
+  "O emblema do Arctic Arena e o anel de pontos no peito de uma jaqueta preta e rosa.",
+  "Das Arctic-Arena-Emblem und der Punktring auf der Brust einer schwarz-rosa Jacke."
+ ],
+ "149": [
+  "El emblema en una chaqueta.",
+  "O emblema em uma jaqueta.",
+  "Das Emblem auf einer Jacke."
+ ],
+ "150": [
+  "El estudio: referencias agrupadas por tema",
+  "O estudo: referências agrupadas por tema",
+  "Die Studie: Referenzen nach Themen gruppiert"
+ ],
+ "151": [
+  "Otras marcas, agrupadas en el Estudio inicial para que el cliente pudiera decir qué estilos encajaban. No es mi trabajo.",
+  "Outras marcas, agrupadas no Estudo inicial para que o cliente pudesse dizer quais estilos combinavam. Não é meu trabalho.",
+  "Andere Marken, in der Initial Study gruppiert, damit der Kunde sagen konnte, welche Stile passen. Nicht meine Arbeit."
+ ],
+ "152": [
+  "Campeonatos",
+  "Campeonatos",
+  "Meisterschaften"
+ ],
+ "153": [
+  "Diapositiva del Estudio inicial: logotipos de campeonatos, con sus similitudes, diferencias y colores principales.",
+  "Slide do Estudo inicial: logotipos de campeonatos, com suas semelhanças, diferenças e cores principais.",
+  "Folie der Initial Study: Logos von Meisterschaften mit Gemeinsamkeiten, Unterschieden und Hauptfarben."
+ ],
+ "154": [
+  "Equipos de esports",
+  "Equipes de esports",
+  "E-Sport-Teams"
+ ],
+ "155": [
+  "Equipos oficiales de esports",
+  "Equipes oficiais de esports",
+  "Offizielle E-Sport-Teams"
+ ],
+ "156": [
+  "Diapositiva del Estudio inicial: logotipos de equipos oficiales de esports — diseño plano, símbolo tradicional y nombre.",
+  "Slide do Estudo inicial: logotipos de equipes oficiais de esports — design flat, símbolo tradicional e nome.",
+  "Folie der Initial Study: Logos offizieller E-Sport-Teams – Flat Design, traditionelles Symbol und Name."
+ ],
+ "157": [
+  "Estilos comunes",
+  "Estilos em comum",
+  "Gemeinsame Stile"
+ ],
+ "158": [
+  "Diapositiva del Estudio inicial: los estilos comunes entre las referencias — escudos, letras del nombre usadas como símbolos, títulos destacados.",
+  "Slide do Estudo inicial: os estilos em comum entre as referências — brasões, letras do nome usadas como símbolos, títulos em destaque.",
+  "Folie der Initial Study: die gemeinsamen Stile der Referenzen – Wappen, Buchstaben des Namens als Symbole, hervorgehobene Titel."
+ ],
+ "159": [
+  "Tres conceptos",
+  "Três conceitos",
+  "Drei Konzepte"
+ ],
+ "160": [
+  "Se eligió el primer concepto, que se convirtió en el emblema de abajo.",
+  "O primeiro conceito foi escolhido e virou o emblema abaixo.",
+  "Das erste Konzept wurde gewählt und wurde zum Emblem unten."
+ ],
+ "161": [
+  "Concepto 1 · elegido",
+  "Conceito 1 · escolhido",
+  "Konzept 1 · gewählt"
+ ],
+ "162": [
+  "Primer concepto",
+  "Primeiro conceito",
+  "Erstes Konzept"
+ ],
+ "163": [
+  "Primer concepto: dos A como un emblema de montaña con “Arctic Arena”, dentro de un anillo de puntos rosas y amarillos como una aurora.",
+  "Primeiro conceito: dois As como um emblema de montanha com “Arctic Arena”, dentro de um anel de pontos rosa e amarelos como uma aurora.",
+  "Erstes Konzept: zwei A als Bergemblem mit „Arctic Arena“, in einem Ring aus rosa und gelben Punkten wie ein Polarlicht."
+ ],
+ "164": [
+  "Concepto 2",
+  "Conceito 2",
+  "Konzept 2"
+ ],
+ "165": [
+  "Segundo concepto",
+  "Segundo conceito",
+  "Zweites Konzept"
+ ],
+ "166": [
+  "Segundo concepto: dos A superpuestas en un degradado de aurora sobre “Arctic Arena”.",
+  "Segundo conceito: dois As sobrepostos em um degradê de aurora acima de “Arctic Arena”.",
+  "Zweites Konzept: zwei überlappende A in einem Polarlicht-Verlauf über „Arctic Arena“."
+ ],
+ "167": [
+  "Concepto 3",
+  "Conceito 3",
+  "Konzept 3"
+ ],
+ "168": [
+  "Tercer concepto",
+  "Terceiro conceito",
+  "Drittes Konzept"
+ ],
+ "169": [
+  "Tercer concepto: una A con forma de casa en un degradado de rosa a naranja junto a “Arctic Arena”.",
+  "Terceiro conceito: um A em forma de casa em um degradê de rosa a laranja ao lado de “Arctic Arena”.",
+  "Drittes Konzept: ein hausförmiges A in einem Verlauf von Rosa zu Orange neben „Arctic Arena“."
+ ],
+ "170": [
+  "El logotipo de Arctic Arena: construcción, colores y opacidad, de la guía de marca",
+  "O logotipo do Arctic Arena: construção, cores e opacidade, do guia de marca",
+  "Das Arctic-Arena-Logo: Konstruktion, Farben und Deckkraft, aus dem Markenhandbuch"
+ ],
+ "171": [
+  "Logotipo",
+  "Logotipo",
+  "Logo"
+ ],
+ "172": [
+  "El logotipo de Arctic Arena: el emblema y el logotipo en amarillo cálido dentro de un anillo de puntos rosas y dorados.",
+  "O logotipo do Arctic Arena: o emblema e o logotipo em amarelo quente dentro de um anel de pontos rosa e dourados.",
+  "Das Arctic-Arena-Logo: Emblem und Schriftzug in warmem Gelb in einem Ring aus rosa und goldenen Punkten."
+ ],
+ "173": [
+  "Construcción",
+  "Construção",
+  "Konstruktion"
+ ],
+ "174": [
+  "Guía de marca, construcción: el logotipo dibujado en contorno sobre una retícula, con sus proporciones medidas en múltiplos de X, el tamaño mínimo posible.",
+  "Guia de marca, construção: o logotipo desenhado em contorno sobre um grid, com as proporções medidas em múltiplos de X, o menor tamanho possível.",
+  "Markenhandbuch, Konstruktion: das Logo als Kontur auf einem Raster, seine Proportionen in Vielfachen von X gemessen, der kleinstmöglichen Größe."
+ ],
+ "175": [
+  "Guía de marca, colores: los cinco colores de los puntos, del amarillo #FFD260 al rosa oscuro #E01974, y los amarillos principal y de detalle de la tipografía, #FFDD85 y #D2A530.",
+  "Guia de marca, cores: as cinco cores dos pontos, do amarelo #FFD260 ao rosa-escuro #E01974, e os amarelos principal e de detalhe da tipografia, #FFDD85 e #D2A530.",
+  "Markenhandbuch, Farben: die fünf Punktfarben von Gelb #FFD260 bis Dunkelrosa #E01974 sowie das Haupt- und das Detailgelb der Schrift, #FFDD85 und #D2A530."
+ ],
+ "176": [
+  "Opacidad",
+  "Opacidade",
+  "Deckkraft"
+ ],
+ "177": [
+  "Guía de marca, opacidad: el anillo de puntos desvaneciéndose en pasos del 100 % al 10 %.",
+  "Guia de marca, opacidade: o anel de pontos esmaecendo em passos de 100% a 10%.",
+  "Markenhandbuch, Deckkraft: der Punktring blendet in Stufen von 100 % auf 10 % aus."
+ ],
+ "178": [
+  "Arctic Arena era un nuevo evento de videojuegos planificado en Svalbard, Noruega: un evento anual en noviembre, bajo el oscuro cielo polar. Trabajando junto a otra persona freelance, lideré la identidad de marca y el diseño UX/UI de su web.",
+  "O Arctic Arena era um novo evento de games planejado para Svalbard, na Noruega: um evento anual em novembro, sob o céu polar escuro. Em parceria com outra pessoa freelancer, liderei a identidade de marca e o design UX/UI do site.",
+  "Arctic Arena war ein neues Gaming-Event, geplant auf Spitzbergen, Norwegen: ein jährliches Event im November unter dem dunklen Polarhimmel. In Partnerschaft mit einer weiteren freiberuflichen Person leitete ich die Markenidentität und das UX/UI-Design der Website."
+ ],
+ "179": [
+  "Tipo de proyecto",
+  "Tipo de projeto",
+  "Projektart"
+ ],
+ "180": [
+  "Identidad de marca",
+  "Identidade de marca",
+  "Markenidentität"
+ ],
+ "181": [
+  "Arquitectura de la información",
+  "Arquitetura da informação",
+  "Informationsarchitektur"
+ ],
+ "182": [
+  "Diseño de UI",
+  "Design de UI",
+  "UI-Design"
+ ],
+ "183": [
+  "Imagen principal",
+  "Arte principal",
+  "Key Art"
+ ]
+}

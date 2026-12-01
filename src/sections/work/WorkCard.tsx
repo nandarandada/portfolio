@@ -3,8 +3,10 @@ import { MediaPlaceholder } from '../../components/primitives/Media';
 import { TextLink } from '../../components/primitives/TextLink';
 import { ImageReveal } from '../../motion/ImageReveal';
 import { CardCaption } from '../../components/compositions/CardCaption';
+import { GridBackdrop } from '../../components/primitives/GridBackdrop';
 import { workTypeLabels, type Project } from '../../content/projects';
 import { workPage } from '../../content/work';
+import { WorkThumb } from './WorkThumb';
 import styles from './WorkCard.module.css';
 
 /** Where a card sits in its band, in grid cells (desktop, 21 columns). */
@@ -24,6 +26,13 @@ export type CardSlot = {
 
 /** The media a project chooses for the collection: before/after pair, interaction video, or cover. */
 function ProjectMedia({ project }: { project: Project }) {
+  if (project.thumb) {
+    return (
+      <div className={styles.media}>
+        <WorkThumb thumb={project.thumb} />
+      </div>
+    );
+  }
   if (project.comparison) {
     return (
       <div className={styles.comparison}>
@@ -51,15 +60,17 @@ export function WorkCard({ project, slot, onDark = false }: { project: Project; 
     '--rows': slot.rows,
     '--offset': slot.offset ?? 0,
     '--caption-col': (slot.captionCol ?? 0) + 1,
-    '--caption-span': slot.captionSpan ?? 4,
+    '--caption-span': slot.captionSpan ?? 5,
     '--ratio': `${slot.span} / ${slot.rows}`,
     '--half-ratio': `${slot.span / 2} / ${slot.rows}`,
   } as CSSProperties;
 
-  const meta = [workTypeLabels[project.workType], project.disciplines.join(', ')].filter(Boolean).join(' · ');
+  const meta = [project.period, workTypeLabels[project.workType], project.disciplines.join(', ')].filter(Boolean).join(' · ');
 
   return (
     <li className={[styles.card, styles[slot.caption], project.placeholder && styles.isPlaceholder].filter(Boolean).join(' ')} style={style}>
+      {/* below desktop the card stacks full width: a paper backdrop keeps the grid squares whole */}
+      {!onDark && <GridBackdrop below={1024} />}
       <ImageReveal className={styles.mediaWrap}>
         <ProjectMedia project={project} />
       </ImageReveal>

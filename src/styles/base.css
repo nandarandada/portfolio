@@ -22,6 +22,12 @@ body {
   overflow-x: clip;
 }
 
+/* Translated pages: a word longer than its box breaks rather than running out of it. Known long
+   words carry soft hyphens in the dictionaries (scripts/i18n/merge.py), so they break with a hyphen. */
+html:not([lang^='en']) body {
+  overflow-wrap: break-word;
+}
+
 h1,
 h2,
 h3,
@@ -32,6 +38,25 @@ ul,
 figure,
 blockquote {
   margin: 0;
+}
+
+/* no single word left alone on a line: headings are balanced, running text is wrapped "pretty" */
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+
+p,
+li,
+dd,
+dt,
+figcaption,
+blockquote,
+td,
+th {
+  text-wrap: pretty;
 }
 
 ol,

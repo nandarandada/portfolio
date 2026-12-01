@@ -4,7 +4,7 @@ import { Surface } from '../../components/primitives/Section';
 import { EditorialHeading } from '../../components/primitives/Typography';
 import { TextLink } from '../../components/primitives/TextLink';
 import { Reveal } from '../../motion/Reveal';
-import { projects, toProjectCards } from '../../content/projects';
+import { featuredProjects, toProjectCards } from '../../content/projects';
 import { selectedWork } from '../../content/home';
 import styles from './HomeSections.module.css';
 
@@ -14,13 +14,13 @@ import styles from './HomeSections.module.css';
  * grid, aligned with the first card; the link closes the grid on its right edge.
  */
 export function SelectedWork() {
-  const featured = projects.filter((project) => project.featured);
+  const featured = featuredProjects();
   return (
     <GridSection
       labelledBy="selected-work-heading"
       rowsAbove={1}
       rowsBelow={1}
-      grids={[{ region: { left: 0, top: 5, width: 2, height: 11 }, inkVerticals: true, hideBelow: 'desktop' }]}
+      grids={[{ region: { left: 0, top: 7, width: 3, height: 14 }, inkVerticals: true, hideBelow: 'desktop' }]}
     >
       <div className={styles.workHeading}>
         <Surface className={styles.workHeadingSurface} snap>

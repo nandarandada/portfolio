@@ -3,6 +3,9 @@ import type { MediaAsset } from '../primitives/Media';
 import { MediaPlaceholder } from '../primitives/Media';
 import { ImageReveal } from '../../motion/ImageReveal';
 import { CardCaption } from './CardCaption';
+import { GridBackdrop } from '../primitives/GridBackdrop';
+import type { WorkThumb as WorkThumbData } from '../../content/projects';
+import { WorkThumb } from '../../sections/work/WorkThumb';
 import styles from './ProjectGrid.module.css';
 
 /** Where a card sits on the desktop 21-column grid, in cells (Figma: Home and Work project grids). */
@@ -14,6 +17,8 @@ export type ProjectCardData = {
   category: string;
   description?: string;
   media: MediaAsset;
+  /** The project's animated thumbnail (same as on the Work page); the still cover otherwise. */
+  thumb?: WorkThumbData;
   placement: GridPlacement;
 };
 
@@ -29,14 +34,22 @@ export function ProjectGrid({ items, label }: { items: ProjectCardData[]; label:
         const { col, span, row, rows } = item.placement;
         const style = {
           gridColumn: `${col + 1} / span ${span}`,
-          gridRow: `${row + 1} / span ${rows + 2}`, // image rows + two caption rows
+          gridRow: `${row + 1} / span ${rows + 5}`, // image rows + room for the caption (title, discipline, summary)
           '--rows': rows,
           '--ratio': `${span} / ${rows}`,
         } as CSSProperties;
         return (
           <li key={item.href} className={styles.card} style={style}>
+            {/* below desktop the cards reflow off the grid: a paper backdrop keeps the squares whole */}
+            <GridBackdrop below={1024} />
             <ImageReveal delay={(i % 2) * 120}>
-              <MediaPlaceholder media={item.media} className={styles.media} />
+              {item.thumb ? (
+                <div className={styles.media}>
+                  <WorkThumb thumb={item.thumb} />
+                </div>
+              ) : (
+                <MediaPlaceholder media={item.media} className={styles.media} />
+              )}
             </ImageReveal>
             <CardCaption title={item.title} href={item.href} meta={item.category} summary={item.description} />
           </li>

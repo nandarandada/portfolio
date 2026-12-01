@@ -19,13 +19,13 @@
   --living-green: #004a3e;
   --living-ink: #2a2a2a;
   --tile: 224px 228px;
-  /* one width system for the whole page: never narrower than --gl-min, never wider than the max */
+  /* text follows the shared Frosa measures (FROSA_DESIGN_SYSTEM.md); screens get their own width */
   --gl-min: 280px;
-  --gl-max: 880px; /* screens and images */
-  --gl-text-max: 520px; /* every block of text, centred on the screen */
-  --gl-read: var(--measure-narrow); /* body paragraphs: the narrow editorial column (≈256px) */
-  --gl-label: 0.8125rem;
-  --gl-caption: 0.9375rem;
+  --gl-max: 880px; /* screens and images: a case-specific media width */
+  --gl-text-max: var(--measure-statement); /* sub-headings line up with the chapter headings (464px) */
+  --gl-read: var(--measure-narrow); /* body paragraphs: 256px */
+  --gl-label: var(--fs-meta);
+  --gl-caption: var(--fs-caption);
 }
 
 /* Living's paper: cream with the speckle tile (overrides the white editorial paper) */
@@ -46,7 +46,7 @@
   margin-inline: auto;
 }
 
-/* every block of text sits in one narrower column, centred on the screen, text aligned left */
+/* sub-headings inside a chapter sit on the shared heading column, centred, text aligned left */
 .text {
   width: clamp(var(--gl-min), 100%, var(--gl-text-max));
   margin-inline: auto;
@@ -54,7 +54,10 @@
 
 .stack {
   display: grid;
-  gap: clamp(56px, 7vw, 104px);
+  /* one column that never grows past the screen, whatever its content */
+  grid-template-columns: minmax(0, 1fr);
+  /* the shared chapter rhythm (Case.module.css .stack) */
+  gap: clamp(72px, 9vw, 144px);
 }
 
 .measure {
@@ -83,29 +86,10 @@
 }
 
 .title {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: var(--fs-step);
-  line-height: var(--lh-heading);
-}
-
-.sectionLabel {
   font-family: var(--font-ui);
-  font-size: var(--fs-body);
   font-weight: 600;
-  line-height: var(--lh-body);
-  letter-spacing: var(--tracking-body);
-}
-
-.intro {
-  display: grid;
-  justify-items: start;
-  gap: clamp(16px, 2vw, 24px);
-}
-
-.introHeading {
-  max-width: 20ch;
-  text-wrap: balance;
+  font-size: var(--fs-subtitle);
+  line-height: 1.3;
 }
 
 .figure {
@@ -251,15 +235,11 @@
 }
 
 .lead {
-  display: grid;
-  justify-items: start;
-  gap: clamp(20px, 2.6vw, 32px);
   margin-top: clamp(72px, 9vw, 128px);
 }
 
 /* coloured titles in Living's light blue */
 .headline {
-  max-width: 17ch;
   color: var(--living-blue);
   text-wrap: balance;
 }
@@ -284,16 +264,11 @@
 
 /* ── 02 The starting point ──────────────────────────────────────────── */
 
-.split {
-  display: grid;
-  gap: clamp(32px, 4vw, 48px);
-}
-
 .goals {
   display: grid;
   gap: 24px;
-  max-width: var(--gl-read);
-  margin: 0;
+  /* the same distance from the body as the audiences on Arctic Arena */
+  margin: clamp(56px, 7vw, 96px) 0 0;
   font-family: var(--font-body);
   font-size: var(--fs-body);
   line-height: var(--lh-body);
@@ -306,10 +281,10 @@
 }
 
 .goal dt {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: var(--fs-step);
-  line-height: var(--lh-heading);
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: var(--fs-subtitle);
+  line-height: 1.3;
 }
 
 .goal dd {
@@ -330,44 +305,16 @@
   gap: 8px;
   /* one row where the screen allows: the tabs may run past the narrow text column */
   width: max-content;
-  max-width: min(var(--gl-max), 100vw - 2 * var(--gutter));
+  /* they may run past the (centred) text column to the content column's right edge — never
+     further, so they stay clear of the side grid — and only wrap when even that is too narrow */
+  max-width: calc(100% + (min(var(--gl-max), 100vw - 2 * var(--gutter)) - 100%) / 2);
 }
 
 .tab {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 10px 18px;
-  border: 1px solid rgb(42 42 42 / 0.28);
-  border-radius: 999px;
-  background: rgb(255 255 255 / 0.6);
-  color: var(--living-ink);
-  font-family: var(--font-ui);
-  font-size: var(--gl-caption);
-  font-weight: 600;
-  letter-spacing: var(--tracking-body);
-  cursor: pointer;
-  transition:
-    background-color 0.2s ease,
-    color 0.2s ease,
-    border-color 0.2s ease;
+  composes: tab from '../../components/primitives/Tabs.module.css';
 }
 
-.tab:hover {
-  border-color: var(--case-base);
-}
 
-.tab[aria-selected='true'] {
-  border-color: var(--case-base);
-  background: var(--case-base);
-  color: #fff;
-}
-
-.tab:focus-visible {
-  outline: 2px solid var(--case-line);
-  outline-offset: 3px;
-}
 
 .tabNumber {
   font-family: var(--font-ui);
@@ -411,9 +358,9 @@
   display: inline-flex;
   align-items: baseline;
   gap: 8px;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.25rem;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: var(--fs-body);
   line-height: 1.2;
 }
 
@@ -472,10 +419,10 @@
 }
 
 .cardTitle {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: var(--fs-step);
-  line-height: var(--lh-heading);
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: var(--fs-subtitle);
+  line-height: 1.3;
 }
 
 .cardText {
@@ -574,24 +521,9 @@
   gap: clamp(20px, 2.4vw, 28px);
 }
 
-.tabsDark .tab {
-  border-color: rgb(255 255 255 / 0.3);
-  background: transparent;
+/* on the dark band the tabs are drawn in white; the shared tab style does the rest */
+.tabsDark {
   color: #fff;
-}
-
-.tabsDark .tab:hover {
-  border-color: #fff;
-}
-
-.tabsDark .tab[aria-selected='true'] {
-  border-color: var(--living-blue);
-  background: var(--living-blue);
-  color: var(--living-green);
-}
-
-.tabsDark .tab:focus-visible {
-  outline-color: var(--living-blue);
 }
 
 .detailPanel {
@@ -782,11 +714,17 @@
   gap: 12px;
 }
 
+/* the style guide's paragraph follows the chapter pattern: set in from its heading */
+.systemHead .measure {
+  justify-self: center;
+  width: 100%;
+}
+
 .systemLabel {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: var(--fs-statement);
-  line-height: var(--lh-display);
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: var(--fs-subtitle);
+  line-height: 1.3;
 }
 
 /* a white sheet, like the handover file, so Living's colours read as designed */
@@ -978,7 +916,7 @@
 }
 
 .chipName {
-  font-size: 1rem;
+  font-size: var(--fs-small);
   font-weight: 600;
   white-space: nowrap;
 }
@@ -1013,7 +951,7 @@
 
 .liveLabel {
   font-family: 'Nunito Sans', sans-serif;
-  font-size: 0.875rem;
+  font-size: var(--fs-caption);
   font-weight: 700;
   color: var(--living-ink);
 }
@@ -1088,6 +1026,12 @@
   background: #a0a0a0;
   color: #d4d4d4;
   cursor: not-allowed;
+}
+
+/* an edge-to-edge band between the chapters, on Living's cream */
+.band {
+  padding-bottom: clamp(20px, 3vw, 36px);
+  background: var(--living-cream) var(--speckle) 0 0 / var(--tile);
 }
 
 /* ── 05 The final experience ────────────────────────────────────────── */
@@ -1233,11 +1177,14 @@
   }
 
   .chipName {
-    font-size: 0.75rem;
+    font-size: var(--fs-meta);
+    /* small tiles: a two-word name (Cinza-escuro, Dunkelgrau) may take two lines */
+    white-space: normal;
+    line-height: 1.15;
   }
 
   .chipHex {
-    font-size: 0.6875rem;
+    font-size: var(--fs-meta);
   }
 
   .articleCrops {
@@ -1257,17 +1204,14 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .pair > .phone {
+  .pair > .phone,
+  .pair > :has(> .phone) {
     width: min(100%, 240px);
     justify-self: center;
   }
 
   .heroComposition {
     padding-right: 18%;
-  }
-
-  .tab {
-    padding: 8px 14px;
   }
 }
 

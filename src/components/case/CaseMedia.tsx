@@ -1,8 +1,10 @@
-import { useEffect, useRef, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { MapViewer } from '../../pages/cases/GreatPetCareParts';
 import { ImageReveal } from '../../motion/ImageReveal';
 import { useReducedMotion } from '../../motion/useInView';
 import type { CaseMedia } from '../../content/cases/types';
 import styles from './Case.module.css';
+import { t } from '../../i18n/translate';
 
 const cx = (...names: Array<string | false | undefined>) => names.filter(Boolean).join(' ');
 
@@ -25,7 +27,7 @@ export function CasePlaceholder({ media, ratio }: { media: CaseMedia; ratio?: st
         {media.recommendation && <p className={styles.placeholderText}>{media.recommendation}</p>}
         <p className={styles.placeholderMeta}>
           <span>
-            {kind} · Recommended {readableRatio(media.aspectRatio)}
+            {kind}{' '}{t("· Recommended")}{' '}{readableRatio(media.aspectRatio)}
           </span>
           {media.format && <span>{media.format}</span>}
           {media.tip && <span className={styles.placeholderTip}>{media.tip}</span>}
@@ -85,14 +87,84 @@ type CaseFigureProps = {
   reveal?: boolean;
   /** Load first (the hero): no lazy loading, high fetch priority. */
   priority?: boolean;
+  /** Click to open the image larger (on by default for screenshots; off for the hero and artwork). */
+  zoom?: boolean;
   className?: string;
 };
+
+/** The magnifier shown on an image that opens larger. */
+export function ZoomMark({ className }: { className?: string }) {
+  return (
+    <span className={cx(styles.zoomMark, className)} aria-hidden="true">
+      <svg viewBox="0 0 20 20" width="16" height="16">
+        <circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" strokeWidth="1.8" />
+        <path d="M12.5 12.5 17 17M8.5 6v5M6 8.5h5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      </svg>
+    </span>
+  );
+}
+
+/**
+ * Wraps any image (passed as the child) so a click opens it larger in the viewer, with the
+ * magnifier in the corner. For screenshots that are not drawn through CaseFigure.
+ */
+export function Zoomable({
+  media,
+  className,
+  children,
+}: {
+  media: { id: string; title?: string; src?: string; alt?: string };
+  className?: string;
+  children: ReactNode;
+}) {
+  const title = media.title ?? media.alt ?? 'Image';
+  const { opener, open, viewer } = useImageViewer({ ...media, title });
+  if (!media.src) return <>{children}</>;
+  return (
+    <>
+      <button ref={opener} type="button" className={cx(styles.zoomable, className)} onClick={open} aria-label={`${t('Open larger')}: ${title}`}>
+        {children}
+        <ZoomMark />
+      </button>
+      {viewer}
+    </>
+  );
+}
+
+/**
+ * Opens one image in the full-screen viewer (zoom and move around; the same viewer as the
+ * design-file maps). Its size is read from the loaded image, so the viewer zooms to real pixels.
+ */
+export function useImageViewer(media: { id: string; title: string; src?: string; alt?: string }, getImage?: () => HTMLImageElement | null) {
+  const [size, setSize] = useState<{ w: number; h: number } | null>(null);
+  const opener = useRef<HTMLButtonElement>(null);
+  const open = () => {
+    const img = getImage ? getImage() : opener.current?.querySelector('img');
+    const w = img?.naturalWidth || 1600;
+    const h = img?.naturalHeight || 1000;
+    setSize({ w, h });
+  };
+  const viewer =
+    size && media.src ? (
+      <MapViewer
+        doc={{ id: media.id, title: media.title, src: media.src, alt: media.alt ?? '', width: size.w, height: size.h, caption: '', full: { src: media.src, width: size.w, height: size.h } }}
+        loadingLabel="Loading the image…"
+        onClose={() => {
+          setSize(null);
+          window.setTimeout(() => opener.current?.focus({ preventScroll: true }), 0);
+        }}
+      />
+    ) : null;
+  return { opener, open, viewer };
+}
 
 /**
  * One media slot: the asset (image, artwork or video) with its caption, or the editorial
  * placeholder when the asset is still missing. Opens with the Frosa image reveal.
  */
-export function CaseFigure({ media, ratio, hideCaption = false, delay = 0, reveal = true, priority = false, className }: CaseFigureProps) {
+export function CaseFigure({ media, ratio, hideCaption = false, delay = 0, reveal = true, priority = false, zoom, className }: CaseFigureProps) {
+  const zoomable = (zoom ?? (!priority && !media.artwork)) && media.type !== 'video' && Boolean(media.src);
+  const { opener, open, viewer } = useImageViewer(media);
   const style = {
     '--ratio': ratio ?? media.aspectRatio,
     '--fit': media.objectFit ?? 'cover',
@@ -124,10 +196,20 @@ export function CaseFigure({ media, ratio, hideCaption = false, delay = 0, revea
     );
   }
 
+  const content = zoomable ? (
+    <button ref={opener} type="button" className={styles.zoomable} onClick={open} aria-label={`${t('Open larger')}: ${media.title}`}>
+      {frame}
+      <ZoomMark />
+    </button>
+  ) : (
+    frame
+  );
+
   return (
     <figure className={cx(styles.figure, className)} data-media-id={media.id}>
-      {reveal ? <ImageReveal delay={delay}>{frame}</ImageReveal> : frame}
+      {reveal ? <ImageReveal delay={delay}>{content}</ImageReveal> : content}
       {media.caption && !hideCaption && <figcaption className={styles.caption}>{media.caption}</figcaption>}
+      {viewer}
     </figure>
   );
 }
@@ -188,7 +270,14 @@ export function CaseScrollScreen({ media, ratio = '3 / 4' }: { media: CaseMedia;
           role={reduced ? 'region' : undefined}
           aria-label={reduced ? media.title : undefined}
         >
-          <img ref={imgRef} className={styles.scrollImage} src={media.src} alt={media.alt ?? ''} loading="lazy" decoding="async" />
+          {media.smallSrc ? (
+            <picture>
+              <source media="(max-width: 899px)" srcSet={media.smallSrc} />
+              <img ref={imgRef} className={styles.scrollImage} src={media.src} alt={media.alt ?? ''} loading="lazy" decoding="async" />
+            </picture>
+          ) : (
+            <img ref={imgRef} className={styles.scrollImage} src={media.src} alt={media.alt ?? ''} loading="lazy" decoding="async" />
+          )}
         </div>
       </ImageReveal>
       {media.caption && <figcaption className={styles.caption}>{media.caption}</figcaption>}

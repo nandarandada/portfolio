@@ -22,7 +22,12 @@
 }
 
 .metaPart {
+  /* short parts stay whole; a long list of disciplines may wrap in a narrow caption */
   white-space: nowrap;
+}
+
+.metaPart:last-child {
+  white-space: normal;
 }
 
 .note {

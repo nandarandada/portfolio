@@ -1,0 +1,1139 @@
+/*
+ * Guaw: compositions specific to this case. Type, colour tokens, motion, measures and the
+ * section rhythm come from the shared case system (Case.module.css, FROSA_DESIGN_SYSTEM.md).
+ */
+
+.page {
+}
+
+/* ── Screens ────────────────────────────────────────────────────────── */
+
+/* a desktop screen or crop: soft corners, a hairline and a lift */
+.screen > :first-child {
+  overflow: clip;
+  border-radius: clamp(6px, 0.8vw, 10px);
+  background: #fff;
+  box-shadow:
+    0 0 0 1px var(--rule),
+    0 30px 70px -40px rgb(0 0 0 / 0.55);
+}
+
+/* the same on white paper: a darker hairline so white screens keep their edge */
+.paperScreen > :first-child {
+  box-shadow:
+    0 0 0 1px rgb(24 24 24 / 0.12),
+    0 30px 70px -44px rgb(0 0 0 / 0.35);
+}
+
+/* a phone screen: the exports have no bezel, so the frame rounds them like the device */
+.phoneShot > :first-child {
+  overflow: clip;
+  border-radius: clamp(14px, 2.2vw, 26px);
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgb(24 24 24 / 0.14),
+    0 30px 60px -30px rgb(0 0 0 / 0.55);
+}
+
+.phoneShot :global(img) {
+  object-position: top;
+}
+
+/* phone-sized scroll windows */
+.phoneScroll > :first-child {
+  border-radius: clamp(14px, 2.2vw, 26px);
+}
+
+.optionLabel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-ui);
+  font-size: var(--fs-meta);
+  font-weight: 700;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--case-accent);
+}
+
+/* on paper, the yellow is too light for small text: the label turns ink */
+:global([data-tone='light']) .optionLabel,
+.block .optionLabel {
+  color: var(--color-ink);
+}
+
+.subheading,
+.optionTitle {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: var(--fs-subtitle);
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.optionText,
+.sideText p,
+.checkoutText p {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--tracking-body);
+  text-wrap: pretty;
+}
+
+.optionText {
+  opacity: var(--opacity-soft);
+}
+
+/* a short text beside its visual (approved paired-layout exception: up to 24rem) */
+.sideText {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  max-width: 24rem;
+}
+
+/* ── Hero: the product page on desktop, the phone in front ─────────── */
+
+.stage {
+  padding-top: clamp(112px, 11vw, 168px);
+  margin-bottom: clamp(72px, 9vw, 128px);
+}
+
+.heroScreens {
+  position: relative;
+  width: min(100% - 2 * var(--gutter), 1120px);
+  margin-inline: auto;
+  padding-right: clamp(40px, 9%, 120px);
+}
+
+.heroPhone {
+  position: absolute;
+  right: 0;
+  bottom: clamp(-72px, -6vw, -24px);
+  width: clamp(104px, 22%, 240px);
+}
+
+/* the lead follows the title directly, on its left edge, so the purpose reads first */
+/* the lead after the hero, as on Arctic Arena: headline in the project's accent */
+.lead {
+  margin-top: clamp(72px, 9vw, 128px);
+}
+
+.headline {
+  color: var(--case-accent);
+}
+
+/* ── 01 The store as it was ─────────────────────────────────────────── */
+
+.existing {
+  display: grid;
+  gap: 14px;
+  width: min(100%, 1040px);
+  margin: 0 auto;
+}
+
+
+/* ── 02 Sizes ───────────────────────────────────────────────────────── */
+
+.twoUp {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 4vw, 56px);
+  align-items: start;
+}
+
+.option {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+
+.option .optionTitle {
+  margin-top: 8px;
+}
+
+.option .optionText {
+  max-width: 26rem;
+}
+
+.beforeAfter,
+.cardRow,
+.banners {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+}
+
+/* ── 03 Guaw & Repeat explorer ─────────────────────────────────────── */
+
+.block {
+  padding: clamp(24px, 4vw, 56px) clamp(16px, 4vw, 56px);
+}
+
+.explorerSheet {
+  padding: clamp(20px, 4vw, 56px) clamp(16px, 4vw, 56px);
+}
+
+.explorer {
+  display: grid;
+  gap: clamp(24px, 3vw, 40px);
+  color: var(--color-ink);
+}
+
+.explorerPanel {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: start;
+}
+
+/* the drawn states, stacked; the chosen one fades in */
+.explorerStage {
+  position: relative;
+  display: grid;
+  width: min(100%, 448px);
+  justify-self: center;
+  aspect-ratio: 1120 / 1400;
+  overflow: clip;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgb(24 24 24 / 0.12),
+    0 30px 70px -44px rgb(0 0 0 / 0.35);
+}
+
+.explorerImage {
+  grid-area: 1 / 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.explorerImageActive {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .explorerImage {
+    transition: none;
+  }
+}
+
+.explorerSide {
+  display: grid;
+  align-content: start;
+  gap: clamp(16px, 2vw, 24px);
+  max-width: 30rem;
+}
+
+.explorerTitle {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: var(--fs-subtitle);
+  line-height: 1.3;
+}
+
+.explorerIntent,
+.explorerNote,
+.tradeOff {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--tracking-body);
+  text-wrap: pretty;
+}
+
+.explorerNote {
+  justify-self: stretch;
+  font-family: var(--font-ui);
+  font-size: var(--fs-caption);
+  line-height: 1.5;
+  opacity: var(--opacity-soft);
+}
+
+.controls {
+  display: grid;
+  gap: 14px;
+}
+
+.control {
+  display: grid;
+  gap: 8px;
+}
+
+.controlName {
+  font-family: var(--font-ui);
+  font-size: var(--fs-meta);
+  font-weight: 700;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  opacity: var(--opacity-soft);
+}
+
+/* drawn only with another value of the other control: still selectable, quieter */
+.controlValueElsewhere {
+  border-style: dashed;
+  color: rgb(24 24 24 / 0.6);
+}
+
+.traits {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid rgb(24 24 24 / 0.14);
+}
+
+.trait {
+  display: grid;
+  gap: 2px;
+  padding: 12px 12px 12px 0;
+  border-bottom: 1px solid rgb(24 24 24 / 0.14);
+  font-family: var(--font-ui);
+  letter-spacing: var(--tracking-body);
+}
+
+.trait dt {
+  font-size: var(--fs-meta);
+  font-weight: 700;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  opacity: var(--opacity-soft);
+}
+
+.trait dd {
+  margin: 0;
+  font-size: var(--fs-small);
+  line-height: 1.4;
+}
+
+.tradeOff {
+  display: grid;
+  gap: 4px;
+  padding-left: 16px;
+  border-left: 3px solid var(--case-accent);
+}
+
+.tradeOffLabel {
+  font-family: var(--font-ui);
+  font-size: var(--fs-meta);
+  font-weight: 700;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  opacity: var(--opacity-soft);
+}
+
+.explorerCaption {
+  margin-top: clamp(20px, 3vw, 32px);
+  color: var(--color-ink);
+}
+
+/* ── 04 Cart drawers ────────────────────────────────────────────────── */
+
+.drawersFigure {
+  display: grid;
+  gap: 14px;
+  width: min(100%, 680px);
+  margin: 0 auto;
+}
+
+.drawers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 3vw, 40px);
+  align-items: start;
+}
+
+.drawer {
+  display: grid;
+  gap: 12px;
+}
+
+.drawer:nth-child(2) {
+  margin-top: clamp(16px, 4vw, 56px);
+}
+
+.drawer:nth-child(3) {
+  margin-top: clamp(32px, 8vw, 112px);
+}
+
+.drawerTitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-ui);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: var(--tracking-body);
+}
+
+/* ── 05 Checkout ────────────────────────────────────────────────────── */
+
+.checkoutOption {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: start;
+}
+
+.checkoutText {
+  display: grid;
+  gap: 12px;
+  max-width: 24rem;
+}
+
+.checkoutText .tradeOff {
+  margin-top: 8px;
+}
+
+.checkoutText .optionLabel {
+  color: var(--color-ink);
+}
+
+.checkoutScreens {
+  display: grid;
+  gap: clamp(16px, 3vw, 32px);
+}
+
+/* ── 06 Across the shop ─────────────────────────────────────────────── */
+
+.rules {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-ui);
+  font-size: var(--fs-small);
+  line-height: 1.45;
+  letter-spacing: var(--tracking-body);
+}
+
+.rules li {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+}
+
+.rules li::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--case-accent);
+  transform: translateY(-1px);
+}
+
+.bannerPair {
+  display: grid;
+  gap: clamp(20px, 3vw, 36px);
+}
+
+.bannerPair > div {
+  display: grid;
+  gap: 12px;
+}
+
+.homes {
+  display: grid;
+  gap: 14px;
+  width: min(100%, 1120px);
+  margin: 0 auto;
+}
+
+.homesScreens,
+.finalScreens {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 2.4fr);
+  gap: clamp(20px, 4vw, 56px);
+  align-items: end;
+}
+
+.finalScreens {
+  width: min(100%, 1120px);
+  margin-inline: auto;
+}
+
+/* ── 07 The product page ────────────────────────────────────────────── */
+
+.sheets {
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+  margin: 0;
+}
+
+.sheetPair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 3vw, 40px);
+  width: min(100%, 520px);
+}
+
+.sheets .caption,
+.sheets figcaption {
+  justify-self: center;
+}
+
+/* ── Tablet ─────────────────────────────────────────────────────────── */
+
+@media (max-width: 1023px) {
+  .beforeAfter,
+  .banners,
+  .checkoutOption,
+  .explorerPanel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sideText,
+  .checkoutText {
+    max-width: 34rem;
+  }
+}
+
+/* ── Phones ─────────────────────────────────────────────────────────── */
+
+@media (max-width: 599px) {
+  .twoUp {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .traits {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .homesScreens,
+  .finalScreens {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* on phones the phone screen sits centred under its desktop page */
+  .homePhone,
+  .finalPhone {
+    justify-self: center;
+    width: 64%;
+    margin-bottom: 0;
+  }
+
+  .drawers {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+
+  .drawer {
+    width: min(100%, 320px);
+  }
+
+  .drawer:nth-child(2),
+  .drawer:nth-child(3) {
+    margin-top: 0;
+  }
+
+  .heroPhone {
+    width: 30%;
+  }
+}
+
+/* ── Explorer: pill tabs from the case system, controls above the screen ── */
+
+/* on white, the pill tabs read in ink; the active one keeps the yellow */
+.explorer :global([role='tab']),
+.controls button {
+  --tab: var(--case-accent);
+  color: var(--color-ink);
+}
+
+.optionTab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.controlValue {
+  min-height: 34px;
+  padding: 0 14px;
+  font-weight: 500;
+}
+
+.explorerMain {
+  display: grid;
+  gap: clamp(16px, 2vw, 24px);
+  align-content: start;
+  justify-items: center;
+}
+
+.explorerMain .controls {
+  justify-self: stretch;
+}
+
+/* ── Screens that open larger ───────────────────────────────────────── */
+
+.zoom {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  margin: 0;
+  min-width: 0;
+}
+
+.zoomButton {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: clip;
+  border: 0;
+  border-radius: clamp(6px, 0.8vw, 10px);
+  background: #fff;
+  cursor: zoom-in;
+  box-shadow:
+    0 0 0 1px rgb(24 24 24 / 0.14),
+    0 30px 70px -40px rgb(0 0 0 / 0.55);
+}
+
+.zoomButton:focus-visible {
+  outline: 2px solid var(--case-accent);
+  outline-offset: 4px;
+}
+
+.zoomImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.zoomLabel {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--case-base);
+  color: var(--color-white);
+  font-family: var(--font-ui);
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  box-shadow: 0 10px 24px -12px rgb(0 0 0 / 0.5);
+  opacity: 0.92;
+  transition: opacity 0.2s ease;
+}
+
+.zoomButton:hover .zoomLabel {
+  opacity: 1;
+}
+
+.phoneZoom .zoomButton {
+  border-radius: clamp(14px, 2.2vw, 22px);
+}
+
+/* ── Before / after with the differences listed ─────────────────────── */
+
+.differences {
+  display: grid;
+  gap: 10px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: diff;
+  font-family: var(--font-ui);
+  font-size: var(--fs-small);
+  line-height: 1.45;
+  letter-spacing: var(--tracking-body);
+}
+
+.differences li {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+  counter-increment: diff;
+}
+
+.differences li::before {
+  content: counter(diff);
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--case-accent);
+  color: var(--case-on-accent);
+  font-size: var(--fs-meta);
+  font-weight: 700;
+  transform: translateY(-1px);
+}
+
+.pairScreens {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 3vw, 40px);
+  align-items: start;
+  width: min(100%, 600px);
+  justify-self: center;
+}
+
+/* the before card is a little narrower in the original: both shown at one scale */
+.pairCards {
+  width: min(100%, 600px);
+  align-items: end;
+}
+
+.pairCaption {
+  grid-column: 1 / -1;
+  max-width: 28rem;
+  font-family: var(--font-ui);
+  font-size: var(--fs-caption);
+  line-height: 1.45;
+  letter-spacing: var(--tracking-body);
+  opacity: var(--opacity-muted);
+}
+
+/* the cart drawers open larger too */
+.screenZoom .zoomButton {
+  box-shadow:
+    0 0 0 1px var(--rule),
+    0 30px 70px -40px rgb(0 0 0 / 0.55);
+}
+
+/* banners: the artwork alone, no white frame */
+.banner > :first-child {
+  overflow: clip;
+  border-radius: clamp(4px, 0.6vw, 8px);
+  background: none;
+  box-shadow: 0 24px 60px -36px rgb(0 0 0 / 0.6);
+}
+
+/* ── Implemented tag ────────────────────────────────────────────────── */
+
+/* what went live: dark on paper and on the yellow tab, yellow on the dark chapters */
+.implementedTag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--case-base);
+  color: var(--case-accent);
+  font-family: var(--font-ui);
+  font-size: var(--fs-meta);
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+:global([data-tone='dark']) .optionLabel .implementedTag,
+:global([data-tone='dark']) .drawerTitle .implementedTag {
+  background: var(--case-accent);
+  color: var(--case-on-accent);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ── Explorer: the screen as the control ────────────────────────────── */
+
+.explorerHint {
+  justify-self: stretch;
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  font-family: var(--font-ui);
+  font-size: var(--fs-caption);
+  line-height: 1.45;
+  letter-spacing: var(--tracking-body);
+}
+
+.explorerHint::before {
+  content: '';
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--case-accent);
+  box-shadow: 0 0 0 2px var(--case-base);
+  transform: translateY(-1px);
+}
+
+/* the drawn checkbox or “más info”, made clickable: a soft yellow ring that breathes */
+.hotspot {
+  position: absolute;
+  z-index: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  box-shadow: 0 0 0 2px rgb(253 200 72 / 0.9);
+  cursor: pointer;
+  animation: hotspotPulse 2.2s ease-in-out infinite;
+}
+
+.hotspot:hover {
+  background: rgb(253 200 72 / 0.14);
+  animation: none;
+}
+
+.hotspot:focus-visible {
+  outline: 2px solid var(--case-base);
+  outline-offset: 3px;
+}
+
+@keyframes hotspotPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 2px rgb(253 200 72 / 0.9);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgb(253 200 72 / 0.35);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hotspot {
+    animation: none;
+  }
+}
+
+.explorerStage {
+  position: relative;
+}
+
+.variants {
+  justify-self: stretch;
+  display: grid;
+  gap: 8px;
+}
+
+.variantRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.variant {
+  display: grid;
+  gap: 6px;
+  width: 92px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+/* a crop of the panel area, where the variants differ */
+.variantThumb {
+  display: block;
+  height: 72px;
+  overflow: clip;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(24 24 24 / 0.16);
+  transition: box-shadow 0.2s ease;
+}
+
+.variantThumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 82%;
+}
+
+.variant:hover .variantThumb {
+  box-shadow: 0 0 0 1px rgb(24 24 24 / 0.5);
+}
+
+.variantOn .variantThumb,
+.variantOn:hover .variantThumb {
+  box-shadow:
+    0 0 0 2px var(--case-base),
+    0 0 0 5px var(--case-accent);
+}
+
+.variant:focus-visible {
+  outline: none;
+}
+
+.variant:focus-visible .variantThumb {
+  outline: 2px solid var(--case-base);
+  outline-offset: 6px;
+}
+
+.variantName {
+  font-family: var(--font-ui);
+  font-size: var(--fs-meta);
+  line-height: 1.3;
+  letter-spacing: var(--tracking-body);
+}
+
+.variantOn .variantName {
+  font-weight: 600;
+}
+
+/* ── Whole pages before / after, scrolling ─────────────────────────── */
+
+.scrollPage {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  min-width: 0;
+}
+
+.openLarger {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font-family: var(--font-ui);
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.openLarger:hover {
+  border-color: var(--case-accent);
+  background: var(--case-accent);
+  color: var(--case-on-accent);
+}
+
+.openLarger:focus-visible {
+  outline: 2px solid var(--case-accent);
+  outline-offset: 3px;
+}
+
+/* ── Chapter openings: the heading block sits on the page's centre axis ─── */
+
+/* The heading container shrinks to the heading (still ≤ 18ch) and centres on the page; the narrow
+   body keeps its own width and centres on the same axis. Text stays left-aligned. Guaw only. */
+.intro {
+  width: fit-content;
+  max-width: min(100%, var(--measure-statement));
+}
+
+/* From tablet up, the site-wide rule takes over: heading a short lead left of the body column */
+@media (min-width: 600px) {
+  .intro {
+    width: min(100%, var(--measure-statement));
+    max-width: none;
+  }
+}
+
+/* ── A chapter's outcome: implemented, and what it leaves out ───────── */
+
+.outcome {
+  display: grid;
+  gap: clamp(16px, 2vw, 24px);
+  width: min(100%, var(--measure-statement));
+  margin: 0 auto;
+  padding-top: clamp(20px, 2.4vw, 28px);
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--tracking-body);
+}
+
+.outcome > div {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+
+.outcome dd {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.outcomeLabel {
+  font-family: var(--font-ui);
+  font-size: var(--fs-meta);
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  opacity: var(--opacity-soft);
+}
+
+.outcome .implementedTag {
+  background: var(--case-accent);
+  color: var(--case-on-accent);
+}
+
+.outcomePaper {
+  position: relative;
+  z-index: 1;
+  padding: clamp(20px, 2.4vw, 28px) clamp(20px, 3vw, 32px);
+  border-top: 0;
+  background: var(--color-white);
+  color: var(--color-ink);
+  box-shadow: 0 0 0 1px rgb(24 24 24 / 0.1);
+}
+
+.outcomePaper .implementedTag {
+  background: var(--case-base);
+  color: var(--case-accent);
+}
+
+/* the decision inside the Guaw & Repeat explorer's side panel */
+.sideOutcome {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding-top: clamp(16px, 2vw, 24px);
+  border-top: 1px solid rgb(24 24 24 / 0.14);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--tracking-body);
+}
+
+.sideOutcome > div {
+  display: grid;
+  gap: 6px;
+}
+
+.sideOutcome dd {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.sideOutcome .implementedTag {
+  background: var(--case-base);
+  color: var(--case-accent);
+}
+
+/* the tag, then how the option got there */
+.outcomeHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+
+/* ── Closing: my role & delivery, what shipped ─────────────────────── */
+
+.closing {
+  display: grid;
+  gap: clamp(24px, 3vw, 40px);
+  width: min(100%, var(--measure-statement));
+  margin: 0 auto;
+  padding-top: clamp(32px, 4vw, 56px);
+  border-top: 1px solid var(--rule);
+}
+
+.closingLists {
+  display: grid;
+  gap: clamp(32px, 4vw, 56px);
+}
+
+.closingLists > div {
+  display: grid;
+  gap: 12px;
+}
+
+.closingHeading {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: var(--fs-subtitle);
+  line-height: 1.3;
+}
+
+.closingHeadingSoft {
+  opacity: var(--opacity-soft);
+}
+
+.closingList {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--tracking-body);
+}
+
+.closingList li {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+}
+
+.shippedList li::before {
+  content: '✓';
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--case-accent);
+  color: var(--case-on-accent);
+  font-family: var(--font-ui);
+  font-size: var(--fs-meta);
+  font-weight: 700;
+  transform: translateY(2px);
+}
+
+.exploredList li {
+  opacity: var(--opacity-soft);
+}
+
+.exploredList li::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  margin-left: 4px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+}
+
+.closingNote {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--tracking-body);
+  opacity: var(--opacity-muted);
+}
+
+.credits {
+  width: min(100%, 880px);
+  margin-inline: auto;
+}
+
+.credits > * {
+  width: 100%;
+}
+
+@media (max-width: 767px) {
+  .closingLists {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

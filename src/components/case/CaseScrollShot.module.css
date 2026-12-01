@@ -1,0 +1,90 @@
+.figure {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  min-width: 0;
+}
+
+/* the window: the design scrolls inside it, and a scroll that reaches its end stops there
+   instead of carrying on to the page */
+.frame {
+  aspect-ratio: var(--ratio);
+  min-height: 4px;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  border-radius: inherit; /* from .window, so a case can round the whole window (phones) */
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgb(13 13 13 / 0.1),
+    0 30px 70px -40px rgb(0 0 0 / 0.45);
+  opacity: 0;
+  translate: 0 12px;
+  transition:
+    opacity 0.6s var(--ease-out, ease),
+    translate 0.6s var(--ease-out, ease);
+  scrollbar-width: thin;
+}
+
+.frame.loaded {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.frame:focus-visible {
+  outline: 2px solid var(--case-line, currentColor);
+  outline-offset: 4px;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hint {
+  font-family: var(--font-ui);
+  font-size: var(--fs-caption);
+  letter-spacing: var(--tracking-body);
+  opacity: var(--opacity-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame {
+    transition: none;
+    translate: none;
+  }
+}
+
+/* the window holds the scrolling frame and, in its corner, the button that opens it larger */
+.window {
+  position: relative;
+  border-radius: clamp(6px, 0.8vw, 10px);
+}
+
+.zoomButton {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  width: 54px;
+  height: 54px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.zoomButton > span {
+  opacity: 0.9;
+}
+
+.zoomButton:hover > span,
+.zoomButton:focus-visible > span {
+  opacity: 1;
+}
+
+.zoomButton:focus-visible {
+  outline: 2px solid var(--case-accent, currentColor);
+  outline-offset: -6px;
+  border-radius: 50%;
+}

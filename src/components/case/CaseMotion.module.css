@@ -1,0 +1,214 @@
+/* ── ScrollDrift ─────────────────────────────────────────────────────── */
+
+.drift {
+  transform: translate3d(0, var(--drift, 0px), 0);
+  will-change: transform;
+}
+
+/* ── CaseBleed: an edge-to-edge band ─────────────────────────────────── */
+
+.bleed {
+  position: relative;
+  margin: 0;
+}
+
+.bleedTrack {
+  display: flex;
+  height: var(--h);
+  overflow: clip;
+}
+
+.bleedItem {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: clip;
+}
+
+.bleedImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--pos, center);
+  transform: scale(var(--zoom, 1));
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+/* a row: each image drifts up or down a little instead of zooming, barely cropped */
+.bleedRow .bleedImage {
+  transform: translate3d(0, calc(var(--shift, 0) * var(--i) * 1.5%), 0) scale(1.03);
+}
+
+.bleedCaption {
+  width: min(100% - 2 * var(--gutter), var(--container));
+  margin: 14px auto 0;
+  font-family: var(--font-ui);
+  font-size: var(--fs-caption);
+  line-height: 1.45;
+  letter-spacing: var(--tracking-body);
+  opacity: var(--opacity-muted);
+}
+
+/* ── CaseCompare: wipe between two options ───────────────────────────── */
+
+.compare {
+  margin: 0;
+}
+
+.compareFrame {
+  position: relative;
+  aspect-ratio: var(--ratio);
+  overflow: clip;
+  border-radius: clamp(6px, 0.8vw, 10px);
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.08),
+    0 30px 70px -40px rgb(0 0 0 / 0.45);
+}
+
+.compareImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.compareTop {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+}
+
+.compareHandle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--pos);
+  width: 2px;
+  margin-left: -1px;
+  background: var(--case-accent, #fff);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.2);
+  pointer-events: none;
+}
+
+.compareHandle::after {
+  content: '⟷';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: var(--case-accent, #fff);
+  color: var(--case-on-accent, #000);
+  font-size: 18px;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 6px 18px -6px rgb(0 0 0 / 0.4);
+}
+
+.compareTag {
+  position: absolute;
+  top: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.72);
+  color: #fff;
+  font-family: var(--font-ui);
+  font-size: var(--fs-meta);
+  font-weight: 700;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.compareTagLeft {
+  left: 12px;
+}
+
+.compareTagRight {
+  right: 12px;
+  background: var(--case-accent, #000);
+  color: var(--case-on-accent, #fff);
+}
+
+/* the native slider covers the frame: drag anywhere, or use the arrow keys */
+.compareRange {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.compareFrame:has(.compareRange:focus-visible) {
+  outline: 2px solid var(--case-accent, currentColor);
+  outline-offset: 4px;
+}
+
+/* ── CaseSwitch: tabs over one image ─────────────────────────────────── */
+
+.switch {
+  display: grid;
+  gap: 16px;
+}
+
+.switchTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.switchTab {
+  composes: tab from '../primitives/Tabs.module.css';
+}
+
+
+.switchTabActive {
+  composes: tabActive from '../primitives/Tabs.module.css';
+}
+
+
+.switchPanel {
+  aspect-ratio: var(--ratio);
+  overflow: clip;
+  border-radius: clamp(6px, 0.8vw, 10px);
+  background: #fff;
+}
+
+.switchZoom {
+  height: 100%;
+}
+
+.switchImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: switchIn 0.35s ease both;
+}
+
+@keyframes switchIn {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drift,
+  .bleedImage,
+  .bleedRow .bleedImage {
+    transform: none;
+  }
+
+  .switchImage {
+    animation: none;
+  }
+}

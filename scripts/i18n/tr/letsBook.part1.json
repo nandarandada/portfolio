@@ -1,0 +1,777 @@
+{
+ "9": [
+  "Dos camas individuales junto a una pared verde.",
+  "Duas camas de solteiro ao lado de uma parede verde.",
+  "Zwei Einzelbetten an einer grünen Wand."
+ ],
+ "12": [
+  "Toallas dobladas en forma de dos cisnes sobre una cama.",
+  "Toalhas dobradas em forma de dois cisnes sobre uma cama.",
+  "Zu zwei Schwänen gefaltete Handtücher auf einem Bett."
+ ],
+ "18": [
+  "Prototipo retrospectivo, construido en 2026 con código y herramientas de IA a partir de las reglas y pantallas originales. No es el motor en producción: las tarifas y los precios son los valores de ejemplo dibujados para una habitación, reutilizados para todas como indica el tablero.",
+  "Protótipo retrospectivo, construído em 2026 com código e ferramentas de IA a partir das regras e telas originais. Não é o motor em produção: as tarifas e os preços são os valores de exemplo desenhados para um quarto, reaproveitados em todos os quartos como o quadro especifica.",
+  "Retrospektiver Prototyp, 2026 mit Code und KI-Tools aus den ursprünglichen Regeln und Screens gebaut. Es ist nicht die produktive Engine: Raten und Preise sind die für ein Zimmer gezeichneten Beispielwerte, für jedes Zimmer wiederverwendet, wie es das Board vorgibt."
+ ],
+ "19": [
+  "Panorama competitivo",
+  "Panorama competitivo",
+  "Wettbewerbsumfeld"
+ ],
+ "20": [
+  "Seis motores, leídos como productos.",
+  "Seis motores, lidos como produtos.",
+  "Sechs Engines, als Produkte gelesen."
+ ],
+ "21": [
+  "Analicé seis motores de reserva página a página, de la página de inicio al carrito. Para cada uno anoté oportunidades, paridades y desventajas, escribí una breve lectura de su UX y su posicionamiento, resumí su estrategia en pocas palabras y listé las preguntas que planteaba para Letsbook.",
+  "Analisei seis motores de reserva página por página, da página inicial ao carrinho. Para cada um anotei oportunidades, paridades e desvantagens, escrevi uma leitura curta da sua UX e do seu posicionamento, resumi sua estratégia em poucas palavras e listei as perguntas que ele levantava para o Letsbook.",
+  "Ich analysierte sechs Buchungsengines Seite für Seite, von der Startseite bis zum Warenkorb. Zu jeder notierte ich Chancen, Gleichstand und Nachteile, schrieb eine kurze Einschätzung ihrer UX und Positionierung, fasste ihre Strategie in wenigen Worten zusammen und listete die Fragen, die sie für Letsbook aufwarf."
+ ],
+ "22": [
+  "Omnibees era el que más importaba. En mis palabras del tablero, era el motor con las estrategias más cercanas a Letsbook y, por tanto, el competidor principal y más sensible.",
+  "O Omnibees era o que mais importava. Nas minhas palavras no quadro, era o motor com as estratégias mais próximas do Letsbook e, por isso, o concorrente principal e mais sensível.",
+  "Omnibees zählte am meisten. In meinen Worten auf dem Board war es die Engine mit den Letsbook am nächsten liegenden Strategien und damit der wichtigste und sensibelste Wettbewerber."
+ ],
+ "23": [
+  "A pesar de tener muchas tarifas, eligió mostrar en la página lo mínimo necesario, evitando información repetida o descripciones muy detalladas. Creo que Letsbook seguía teniendo menos clics y una reserva más rápida, pero la mayor cantidad de información aumenta el tiempo de decisión del usuario y hace la elección más cansada.",
+  "Apesar de ter muitas tarifas, optou por mostrar o mínimo necessário na página, evitando informações repetidas ou descrições muito detalhadas. Acredito que o Letsbook ainda tinha menos cliques e uma reserva mais rápida, mas a maior quantidade de informação aumenta o tempo de decisão do usuário, tornando a escolha mais cansativa.",
+  "Obwohl es viele Raten hatte, zeigte es nur das Nötigste auf der Seite und vermied wiederholte Informationen oder sehr ausführliche Beschreibungen. Ich glaube, Letsbook hatte weiterhin weniger Klicks und eine schnellere Buchung, doch die größere Informationsmenge verlängert die Entscheidungszeit und macht die Wahl anstrengender."
+ ],
+ "24": [
+  "De mi análisis de Omnibees, traducido",
+  "Da minha análise do Omnibees, traduzida",
+  "Aus meiner Analyse von Omnibees, übersetzt"
+ ],
+ "25": [
+  "¿De verdad necesitan las tarifas tanto detalle y texto?",
+  "As tarifas precisam mesmo de tanto detalhe e texto?",
+  "Brauchen die Raten wirklich so viel Detail und Text?"
+ ],
+ "26": [
+  "Sin resultados, una llamada a la acción para ver las mismas fechas en otro hotel",
+  "Sem resultados, uma chamada para ver as mesmas datas em outro hotel",
+  "Ohne Ergebnisse ein Call-to-Action, dieselben Daten in einem anderen Hotel zu sehen"
+ ],
+ "27": [
+  "Una sección de hotel más corta, menos desplazamiento",
+  "Uma seção de hotel mais curta, menos rolagem",
+  "Ein kürzerer Hotelabschnitt, weniger Scrollen"
+ ],
+ "28": [
+  "Iconos para las principales ventajas e instalaciones del hotel",
+  "Ícones para as principais vantagens e estruturas do hotel",
+  "Icons für die wichtigsten Vorteile und Einrichtungen des Hotels"
+ ],
+ "29": [
+  "Un carrusel de fotos, sin abrir las fotos",
+  "Um carrossel de fotos, sem abrir as fotos",
+  "Ein Fotoslider, ohne die Fotos zu öffnen"
+ ],
+ "30": [
+  "Una puntuación de TripAdvisor",
+  "Uma nota do TripAdvisor",
+  "Eine TripAdvisor-Bewertung"
+ ],
+ "32": [
+  "Dinámico, vivo, atractivo, directo, orientado al ocio, ventajas económicas",
+  "Dinâmico, vivo, atraente, direto, voltado ao lazer, vantagens econômicas",
+  "Dynamisch, lebendig, attraktiv, direkt, freizeitorientiert, wirtschaftliche Vorteile"
+ ],
+ "33": [
+  "Tarifas resumidas con palabras clave; iconos de servicios; una sección de hotel más corta; un carrusel de fotos; ruta de navegación; garantía de mejor precio.",
+  "Tarifas resumidas com palavras-chave; ícones de comodidades; uma seção de hotel mais curta; um carrossel de fotos; breadcrumbs; garantia de melhor preço.",
+  "Raten mit Schlagworten zusammengefasst; Ausstattungs-Icons; ein kürzerer Hotelabschnitt; ein Fotoslider; Breadcrumbs; eine Bestpreisgarantie."
+ ],
+ "35": [
+  "Fijo, formal, analítico, limpio, fiable",
+  "Fixo, formal, analítico, limpo, confiável",
+  "Starr, förmlich, analytisch, aufgeräumt, vertrauenswürdig"
+ ],
+ "36": [
+  "Tarifas ocultas al principio; comparación de habitaciones; una política de reserva visible y resumida; filtros por precio, habitaciones y tarifas.",
+  "Tarifas ocultas no início; comparação de quartos; uma política de reserva visível e resumida; filtros por preço, quartos e tarifas.",
+  "Raten zunächst verborgen; Zimmervergleich; eine sichtbare, zusammengefasste Buchungsrichtlinie; Filter nach Preis, Zimmern und Raten."
+ ],
+ "37": [
+  "¿Podrían las tarifas pasar a una segunda vista? ¿Deberían ofrecerse extras en el momento de la compra?",
+  "As tarifas poderiam ir para uma segunda visão? Extras deveriam ser oferecidos no momento da compra?",
+  "Könnten die Raten in eine zweite Ansicht wandern? Sollten Extras im Moment des Kaufs angeboten werden?"
+ ],
+ "39": [
+  "— (en blanco en el tablero)",
+  "— (em branco no quadro)",
+  "— (auf dem Board leer gelassen)"
+ ],
+ "40": [
+  "Tarifas sin descripciones largas, con detalles al pasar el ratón; vídeo de la habitación; opciones de pago destacadas; una etiqueta de mejor precio; un resumen detallado.",
+  "Tarifas sem descrições longas, com detalhes no hover; vídeo do quarto; opções de pagamento destacadas; uma tag de melhor preço; um resumo detalhado.",
+  "Raten ohne lange Beschreibungen, Details beim Hovern; Zimmervideo; hervorgehobene Zahlungsoptionen; ein Bestpreis-Tag; eine ausführliche Zusammenfassung."
+ ],
+ "41": [
+  "¿Debería la información del hotel ir arriba o al final de la página? ¿Deberían los resúmenes ser más detallados?",
+  "As informações do hotel deveriam ficar no topo ou no fim da página? Os resumos deveriam ser mais detalhados?",
+  "Sollten die Hotelinformationen oben oder am Ende der Seite stehen? Sollten Zusammenfassungen ausführlicher sein?"
+ ],
+ "43": [
+  "Concentrado, sofisticado, agrupado",
+  "Concentrado, sofisticado, agrupado",
+  "Konzentriert, anspruchsvoll, gruppiert"
+ ],
+ "44": [
+  "Calendario, habitaciones y extras en una sola pantalla; tarifas en una segunda vista; etiquetas destacadas como “Best offer”.",
+  "Calendário, quartos e extras em uma só tela; tarifas em uma segunda visão; tags de destaque como “Best offer”.",
+  "Kalender, Zimmer und Extras auf einem Screen; Raten in einer zweiten Ansicht; Hervorhebungs-Tags wie „Best offer“."
+ ],
+ "45": [
+  "¿Es importante preguntar primero el número de habitaciones?",
+  "É importante perguntar primeiro o número de quartos?",
+  "Ist es wichtig, zuerst nach der Anzahl der Zimmer zu fragen?"
+ ],
+ "47": [
+  "Diverso, completo, resumido, limpio, organizado, conciso",
+  "Diverso, completo, resumido, limpo, organizado, sucinto",
+  "Vielfältig, vollständig, zusammengefasst, aufgeräumt, organisiert, prägnant"
+ ],
+ "48": [
+  "Entradas separadas para habitaciones, spa, restaurante y bonos regalo; una tabla de tarifas confusa y sin total para la estancia.",
+  "Entradas separadas para quartos, spa, restaurante e vale-presentes; uma tabela de tarifas confusa e sem total para a estadia.",
+  "Getrennte Einstiege für Zimmer, Spa, Restaurant und Gutscheine; eine verwirrende Ratentabelle ohne Gesamtsumme für den Aufenthalt."
+ ],
+ "49": [
+  "¿Deberían los distintos productos tener flujos propios y personalizados?",
+  "Produtos diferentes deveriam ter fluxos próprios e personalizados?",
+  "Sollten verschiedene Produkte eigene, personalisierte Flows haben?"
+ ],
+ "51": [
+  "Relajado, personal, disponible, sencillo, directo y comprometido",
+  "Descontraído, pessoal, disponível, simples, direto e comprometido",
+  "Entspannt, persönlich, erreichbar, einfach, direkt und engagiert"
+ ],
+ "52": [
+  "Su propio motor para un solo hotel: mascotas, compartir, habitaciones favoritas, un carrito para varias compras.",
+  "Seu próprio motor para um único hotel: pets, compartilhamento, quartos favoritos, um carrinho para várias compras.",
+  "Eine eigene Engine für ein einzelnes Hotel: Haustiere, Teilen, Lieblingszimmer, ein Warenkorb für mehrere Käufe."
+ ],
+ "53": [
+  "¿De verdad necesitamos todas las tarifas en la primera vista?",
+  "Precisamos mesmo de todas as tarifas na primeira visão?",
+  "Brauchen wir wirklich jede Rate in der ersten Ansicht?"
+ ],
+ "54": [
+  "El tablero del análisis competitivo",
+  "O quadro da análise competitiva",
+  "Das Board der Wettbewerbsanalyse"
+ ],
+ "55": [
+  "Seis columnas, Omnibees, SynXis, Hsystem, GuestCentric, NetAffinity y La Torre, cada una con una lectura de su UX y su posicionamiento, su estrategia en pocas palabras, hallazgos numerados y las preguntas que planteaba.",
+  "Seis colunas, Omnibees, SynXis, Hsystem, GuestCentric, NetAffinity e La Torre, cada uma com uma leitura da sua UX e do seu posicionamento, a estratégia em poucas palavras, achados numerados e as perguntas que levantava.",
+  "Sechs Spalten, Omnibees, SynXis, Hsystem, GuestCentric, NetAffinity und La Torre, jede mit einer Einschätzung von UX und Positionierung, ihrer Strategie in wenigen Worten, nummerierten Erkenntnissen und den Fragen, die sie aufwarf."
+ ],
+ "56": [
+  "El análisis competitivo completo, reproducido en inglés a partir del tablero original: la lectura de cada motor, sus oportunidades, paridades y desventajas por página, y sus preguntas. Los elementos recuadrados en el original están marcados; las pantallas anotadas están en el documento original.",
+  "A análise competitiva completa, reproduzida em inglês a partir do quadro original: a leitura de cada motor, suas oportunidades, paridades e desvantagens por página, e suas perguntas. Os itens destacados em caixa no original estão marcados; as telas anotadas estão no documento original.",
+  "Die vollständige Wettbewerbsanalyse, aus dem Original-Board ins Englische übertragen: die Einschätzung jeder Engine, ihre Chancen, Gleichstand und Nachteile pro Seite und ihre Fragen. Im Original eingerahmte Punkte sind markiert; die annotierten Screens stehen im Originaldokument."
+ ],
+ "58": [
+  "El análisis original en portugués, una página por motor: las pantallas anotadas, la lectura de cada motor, sus oportunidades, paridades y desventajas, y sus preguntas.",
+  "A análise original em português, uma página por motor: as telas anotadas, a leitura de cada motor, suas oportunidades, paridades e desvantagens, e suas perguntas.",
+  "Die ursprüngliche Analyse auf Portugiesisch, eine Seite pro Engine: die annotierten Screens, die Einschätzung jeder Engine, ihre Chancen, Gleichstand und Nachteile und ihre Fragen."
+ ],
+ "59": [
+  "La columna original de Omnibees: pantallas anotadas de su flujo de reserva en escritorio y móvil, y después el texto de UX y posicionamiento, su estrategia en palabras y sus oportunidades, paridades y desventajas, en portugués.",
+  "A coluna original do Omnibees: telas anotadas do fluxo de reserva no desktop e no mobile, depois o texto de UX e posicionamento, a estratégia em palavras e as oportunidades, paridades e desvantagens, em português.",
+  "Die ursprüngliche Omnibees-Spalte: annotierte Screens des Buchungsflows auf Desktop und mobil, dann der Text zu UX und Positionierung, die Strategie in Worten und ihre Chancen, Gleichstand und Nachteile, auf Portugiesisch."
+ ],
+ "60": [
+  "La columna original de SynXis: pantallas anotadas, la lectura de su UX y su posicionamiento, y sus hallazgos, en portugués.",
+  "A coluna original do SynXis: telas anotadas, a leitura da UX e do posicionamento, e os achados, em português.",
+  "Die ursprüngliche SynXis-Spalte: annotierte Screens, die Einschätzung von UX und Positionierung und die Erkenntnisse, auf Portugiesisch."
+ ],
+ "61": [
+  "La columna original de Hsystem: una larga página de habitación anotada y el carrito, la lectura de su UX y su posicionamiento, y sus hallazgos, en portugués.",
+  "A coluna original do Hsystem: uma longa página de quarto anotada e o carrinho, a leitura da UX e do posicionamento, e os achados, em português.",
+  "Die ursprüngliche Hsystem-Spalte: eine lange annotierte Zimmerseite und der Warenkorb, die Einschätzung von UX und Positionierung und die Erkenntnisse, auf Portugiesisch."
+ ],
+ "62": [
+  "La columna original de GuestCentric: pantallas anotadas, la lectura de su UX y su posicionamiento, y sus hallazgos, en portugués.",
+  "A coluna original do GuestCentric: telas anotadas, a leitura da UX e do posicionamento, e os achados, em português.",
+  "Die ursprüngliche GuestCentric-Spalte: annotierte Screens, die Einschätzung von UX und Positionierung und die Erkenntnisse, auf Portugiesisch."
+ ],
+ "63": [
+  "La columna original de NetAffinity: pantallas anotadas, la lectura de su UX y su posicionamiento, y sus hallazgos, en portugués.",
+  "A coluna original do NetAffinity: telas anotadas, a leitura da UX e do posicionamento, e os achados, em português.",
+  "Die ursprüngliche NetAffinity-Spalte: annotierte Screens, die Einschätzung von UX und Positionierung und die Erkenntnisse, auf Portugiesisch."
+ ],
+ "64": [
+  "La columna original de La Torre: pantallas anotadas, la lectura de su UX y su posicionamiento, y sus hallazgos, en portugués.",
+  "A coluna original do La Torre: telas anotadas, a leitura da UX e do posicionamento, e os achados, em português.",
+  "Die ursprüngliche La-Torre-Spalte: annotierte Screens, die Einschätzung von UX und Positionierung und die Erkenntnisse, auf Portugiesisch."
+ ],
+ "65": [
+  "Letsbook es un producto de Pmweb. Fui la diseñadora principal responsable, trabajando con Matheus Rothen, mi UX manager, con Customer Success y con un equipo de producto multidisciplinar.",
+  "O Letsbook é um produto da Pmweb. Fui a designer principal responsável por ele, trabalhando com Matheus Rothen (UX manager), com o Customer Success e com um time de produto multidisciplinar.",
+  "Letsbook ist ein Produkt von Pmweb. Ich war die hauptverantwortliche Designerin, gemeinsam mit Matheus Rothen (UX Manager), Customer Success und einem multidisziplinären Produktteam."
+ ],
+ "66": [
+  "UX manager",
+  "UX manager",
+  "UX-Manager"
+ ],
+ "67": [
+  "Web de Letsbook",
+  "Site do Letsbook",
+  "Letsbook-Website"
+ ],
+ "68": [
+  "El producto hoy, en Pmweb",
+  "O produto hoje, na Pmweb",
+  "Das Produkt heute, bei Pmweb"
+ ],
+ "69": [
+  "Matheus Rothen en LinkedIn",
+  "Matheus Rothen no LinkedIn",
+  "Matheus Rothen auf LinkedIn"
+ ],
+ "70": [
+  "Entender las decisiones de reserva",
+  "Entendendo as decisões de reserva",
+  "Buchungsentscheidungen verstehen"
+ ],
+ "71": [
+  "Lo que sopesan los viajeros antes de reservar.",
+  "O que os viajantes pesam antes de reservar.",
+  "Was Reisende vor der Buchung abwägen."
+ ],
+ "72": [
+  "Empecé con investigación secundaria: qué decían estudios de terceros sobre cómo elige la gente una estancia de ocio. El tablero agrupa diez factores de decisión y cuatro estudios, de 2012 a 2020. El último describe la pandemia: huéspedes reacios a reservar con mucha antelación, y la cancelación flexible y la limpieza convertidas en expectativas.",
+  "Comecei com pesquisa secundária: o que estudos de terceiros diziam sobre como as pessoas escolhem uma estadia de lazer. O quadro agrupa dez fatores de decisão e quatro estudos, de 2012 a 2020. O último descreve a pandemia: hóspedes receosos de reservar com muita antecedência, e cancelamento flexível e limpeza virando expectativas.",
+  "Ich begann mit Sekundärforschung: was Studien Dritter darüber sagen, wie Menschen einen Freizeitaufenthalt wählen. Das Board gruppiert zehn Entscheidungsfaktoren und vier Studien von 2012 bis 2020. Die letzte beschreibt die Pandemie: Gäste zögern, weit im Voraus zu buchen, flexible Stornierung und Sauberkeit werden zur Erwartung."
+ ],
+ "73": [
+  "Son hallazgos de terceros, fechados y con sus fuentes. Ninguno es una medición de Letsbook.",
+  "São achados de terceiros, datados e com suas fontes. Nenhum deles é uma medição do Letsbook.",
+  "Das sind datierte Erkenntnisse Dritter, mit ihren Quellen. Keine davon ist eine Messung von Letsbook."
+ ],
+ "74": [
+  "Precio",
+  "Preço",
+  "Preis"
+ ],
+ "75": [
+  "Promociones y fidelización",
+  "Promoções e fidelidade",
+  "Aktionen und Treue"
+ ],
+ "76": [
+  "Ubicación",
+  "Localização",
+  "Lage"
+ ],
+ "77": [
+  "Habitaciones",
+  "Quartos",
+  "Zimmer"
+ ],
+ "78": [
+  "Instalaciones",
+  "Estrutura",
+  "Einrichtungen"
+ ],
+ "79": [
+  "Extras innovadores",
+  "Extras inovadores",
+  "Innovative Extras"
+ ],
+ "80": [
+  "Posicionamiento de marca",
+  "Posicionamento de marca",
+  "Markenpositionierung"
+ ],
+ "81": [
+  "Opiniones de otros",
+  "Opinião dos outros",
+  "Meinungen anderer"
+ ],
+ "82": [
+  "Políticas flexibles",
+  "Políticas flexíveis",
+  "Flexible Richtlinien"
+ ],
+ "83": [
+  "Limpieza",
+  "Limpeza",
+  "Sauberkeit"
+ ],
+ "84": [
+  "CABI, turismo de ocio",
+  "CABI, turismo de lazer",
+  "CABI, Freizeittourismus"
+ ],
+ "85": [
+  "La ubicación sigue siendo el factor principal para elegir hotel; después, el precio y la experiencia previa.",
+  "A localização continua sendo o principal fator na escolha do hotel; depois, preço e experiência anterior.",
+  "Die Lage bleibt der Hauptfaktor bei der Hotelwahl; danach Preis und frühere Erfahrung."
+ ],
+ "86": [
+  "Artículo académico (Hippocampus)",
+  "Artigo acadêmico (Hippocampus)",
+  "Wissenschaftlicher Artikel (Hippocampus)"
+ ],
+ "87": [
+  "Los encuestados eligieron por la ubicación (31,5 %), una recomendación (28,8 %), el precio (25,3 %), una promoción (22 %) y las instalaciones (15,9 %).",
+  "Os entrevistados escolheram pela localização (31,5%), por uma indicação (28,8%), pelo preço (25,3%), por uma promoção (22%) e pela estrutura (15,9%).",
+  "Die Befragten wählten nach Lage (31,5 %), Empfehlung (28,8 %), Preis (25,3 %), Aktion (22 %) und Einrichtungen (15,9 %)."
+ ],
+ "88": [
+  "Blog de Hospedin",
+  "Blog do Hospedin",
+  "Hospedin-Blog"
+ ],
+ "89": [
+  "Booking.com: el 59 % de los viajeros brasileños eligen alojamientos “instagrameables”. Toluna: la ubicación y las vistas fueron lo más memorable de una estancia para el 33 %.",
+  "Booking.com: 59% dos viajantes brasileiros escolhem hospedagens “instagramáveis”. Toluna: localização e vista foram a parte mais memorável da estadia para 33%.",
+  "Booking.com: 59 % der brasilianischen Reisenden wählen „instagrammable“ Unterkünfte. Toluna: Lage und Aussicht waren für 33 % das Einprägsamste an einem Aufenthalt."
+ ],
+ "91": [
+  "Huéspedes reacios a reservar con mucha antelación, gastos de cancelación relajados en todo el sector, tranquilidad sobre limpieza y seguridad, ganas de nuevas experiencias.",
+  "Hóspedes receosos de reservar com muita antecedência, taxas de cancelamento flexibilizadas no setor, limpeza e segurança garantidas, vontade de novas experiências.",
+  "Gäste zögern, weit im Voraus zu buchen, Stornogebühren branchenweit gelockert, Sauberkeit und Sicherheit zugesichert, Lust auf neue Erlebnisse."
+ ],
+ "92": [
+  "Ocho perfiles de viajero, tomados de una guía publicada sobre tipos de huésped para alquileres vacacionales. Son perfiles secundarios, no personas validadas: su valor está en las preguntas que añadí a cada uno, sobre lo que el motor podría mostrar u ofrecer.",
+  "Oito perfis de viajante, tirados de um guia publicado sobre tipos de hóspede para aluguel de temporada. São perfis secundários, não personas validadas: o valor está nas perguntas que acrescentei a cada um, sobre o que o motor poderia mostrar ou oferecer.",
+  "Acht Reisendenprofile aus einem veröffentlichten Leitfaden zu Gästetypen für Ferienvermietungen. Es sind sekundäre Profile, keine validierten Personas: Ihr Wert liegt in den Fragen, die ich jedem hinzufügte, dazu, was die Engine zeigen oder anbieten könnte."
+ ],
+ "93": [
+  "Familias con niños pequeños",
+  "Famílias com crianças pequenas",
+  "Familien mit kleinen Kindern"
+ ],
+ "94": [
+  "Los padres investigan con cuidado, incluido lo que facilita el día a día en otra ciudad.",
+  "Os pais pesquisam com cuidado, inclusive o que facilita o dia a dia em outra cidade.",
+  "Eltern recherchieren sorgfältig, auch was den Alltag in einer anderen Stadt erleichtert."
+ ],
+ "95": [
+  "Incluir los servicios para bebés entre lo destacado del hotel.",
+  "Listar as comodidades para bebês entre os destaques do hotel.",
+  "Babyausstattung unter den Highlights des Hotels aufführen."
+ ],
+ "96": [
+  "Que las fotos de las habitaciones lleven notas como la protección de la piscina.",
+  "Deixar as fotos dos quartos trazerem notas como a proteção da piscina.",
+  "Zimmerfotos mit Hinweisen wie Poolschutz versehen."
+ ],
+ "97": [
+  "Destacar hoteles cuyo público son las familias.",
+  "Destacar hotéis cujo público são famílias.",
+  "Hotels hervorheben, deren Zielgruppe Familien sind."
+ ],
+ "98": [
+  "Viajeros de negocios",
+  "Viajantes a negócios",
+  "Geschäftsreisende"
+ ],
+ "99": [
+  "Cada vez más interesados en estancias de tipo alquiler.",
+  "Cada vez mais interessados em estadias no estilo aluguel.",
+  "Zunehmend an mietähnlichen Aufenthalten interessiert."
+ ],
+ "100": [
+  "Mochileros",
+  "Mochileiros",
+  "Backpacker"
+ ],
+ "101": [
+  "Buscan una buena relación calidad-precio.",
+  "Buscam um bom custo-benefício.",
+  "Suchen ein gutes Preis-Leistungs-Verhältnis."
+ ],
+ "102": [
+  "Grupos grandes",
+  "Grupos grandes",
+  "Große Gruppen"
+ ],
+ "103": [
+  "El espacio decide: un lugar privado, cómodo y económico.",
+  "O espaço decide: um lugar privado, confortável e econômico.",
+  "Der Platz entscheidet: ein privater, komfortabler und günstiger Ort."
+ ],
+ "104": [
+  "Dejar clara y bien visible la capacidad de cada habitación.",
+  "Deixar a capacidade de cada quarto clara e em destaque.",
+  "Die Kapazität jedes Zimmers klar und gut sichtbar machen."
+ ],
+ "105": [
+  "¿Debería poder elegirse la distribución de camas?",
+  "A disposição das camas deveria poder ser escolhida?",
+  "Sollte die Bettenaufteilung wählbar sein?"
+ ],
+ "106": [
+  "¿Mostrar el aparcamiento en los datos del hotel y dejar que los huéspedes reserven una plaza?",
+  "Mostrar o estacionamento nos dados do hotel e deixar os hóspedes pedirem uma vaga?",
+  "Parkplätze in den Hoteldetails zeigen und Gäste einen Platz anfragen lassen?"
+ ],
+ "107": [
+  "Parejas",
+  "Casais",
+  "Paare"
+ ],
+ "108": [
+  "A menudo celebran algo, un aniversario o una luna de miel.",
+  "Muitas vezes estão comemorando algo, um aniversário de casamento ou uma lua de mel.",
+  "Oft feiern sie etwas, einen Jahrestag oder die Flitterwochen."
+ ],
+ "109": [
+  "Dejar claros los detalles especiales del hotel; sugerir extras y experiencias.",
+  "Deixar claros os toques especiais do hotel; sugerir extras e experiências.",
+  "Die besonderen Extras des Hotels klar machen; Extras und Erlebnisse vorschlagen."
+ ],
+ "110": [
+  "Viajeros con mascotas",
+  "Viajantes com pets",
+  "Reisende mit Haustieren"
+ ],
+ "111": [
+  "Muchos no viajan sin ellas, y muchos sitios no admiten animales.",
+  "Muitos não viajam sem eles, e muitos lugares recusam animais.",
+  "Viele reisen nicht ohne sie, und viele Orte lehnen Tiere ab."
+ ],
+ "112": [
+  "Un espacio en los datos del hotel para sus normas sobre mascotas.",
+  "Um espaço nos dados do hotel para as regras sobre pets.",
+  "Ein Platz in den Hoteldetails für die Haustierregeln."
+ ],
+ "113": [
+  "¿Una casilla para indicar que viene una mascota, y cuántas?",
+  "Uma opção para dizer que vem um pet, e quantos?",
+  "Ein Häkchen, dass ein Haustier mitkommt, und wie viele?"
+ ],
+ "114": [
+  "Sugerir extras o experiencias para mascotas.",
+  "Sugerir extras ou experiências para pets.",
+  "Extras oder Erlebnisse für Haustiere vorschlagen."
+ ],
+ "115": [
+  "Huéspedes de lujo",
+  "Hóspedes de luxo",
+  "Luxusgäste"
+ ],
+ "116": [
+  "La máxima comodidad posible lejos de casa.",
+  "O máximo de conforto possível longe de casa.",
+  "So viel Komfort wie möglich fern von zu Hause."
+ ],
+ "117": [
+  "Mostrar distancias, ventajas y vistas privilegiadas.",
+  "Mostrar distâncias, vantagens e vistas privilegiadas.",
+  "Entfernungen, Vorteile und privilegierte Ausblicke zeigen."
+ ],
+ "118": [
+  "Fotos grandes, fáciles de recorrer.",
+  "Fotos grandes, fáceis de navegar.",
+  "Große Fotos, leicht zu durchblättern."
+ ],
+ "119": [
+  "Dejar claros los extras y las experiencias.",
+  "Deixar claros os extras e as experiências.",
+  "Extras und Erlebnisse klar machen."
+ ],
+ "120": [
+  "Personas mayores",
+  "Idosos",
+  "Senioren"
+ ],
+ "121": [
+  "Como todo el mundo: bien atendidos y gratamente sorprendidos.",
+  "Como todo mundo: bem cuidados e agradavelmente surpreendidos.",
+  "Wie alle anderen: gut umsorgt und angenehm überrascht."
+ ],
+ "122": [
+  "Mostrar la atención especial disponible.",
+  "Mostrar o cuidado especial disponível.",
+  "Die besondere Betreuung zeigen, die es gibt."
+ ],
+ "123": [
+  "¿Precios promocionales por edad?",
+  "Preços promocionais por idade?",
+  "Aktionspreise nach Alter?"
+ ],
+ "124": [
+  "El cuestionario",
+  "O questionário",
+  "Der Fragebogen"
+ ],
+ "125": [
+  "La fase 3 preguntó a los viajeros cómo había cambiado la pandemia su forma de viajar, con cada pregunta hecha dos veces: antes de la pandemia y ahora. La última ofrecía los mismos diez factores de la investigación. El cuestionario se realizó; sus respuestas ya no están disponibles, así que no se muestran resultados.",
+  "A fase 3 perguntou aos viajantes como a pandemia tinha mudado o jeito de viajar, com cada pergunta feita duas vezes: antes da pandemia e agora. A última oferecia os mesmos dez fatores da pesquisa. O questionário foi aplicado; as respostas não estão mais disponíveis, então nenhum resultado é mostrado.",
+  "Phase 3 fragte Reisende, wie die Pandemie ihr Reisen verändert hatte, jede Frage zweimal: vor der Pandemie und jetzt. Die letzte bot dieselben zehn Faktoren wie die Recherche. Der Fragebogen wurde durchgeführt; seine Antworten sind nicht mehr verfügbar, daher werden keine Ergebnisse gezeigt."
+ ],
+ "126": [
+  "¿Cuál era tu tipo de viaje más habitual antes de la pandemia? ¿Y ahora?",
+  "Qual era seu tipo de viagem mais comum antes da pandemia? E agora?",
+  "Welche Art von Reise machten Sie vor der Pandemie am häufigsten? Und jetzt?"
+ ],
+ "127": [
+  "¿Con quién solías viajar? ¿Y ahora?",
+  "Com quem você costumava viajar? E agora?",
+  "Mit wem sind Sie gewöhnlich gereist? Und jetzt?"
+ ],
+ "128": [
+  "¿Dónde solías alojarte? ¿Y ahora?",
+  "Onde você costumava se hospedar? E agora?",
+  "Wo haben Sie gewöhnlich übernachtet? Und jetzt?"
+ ],
+ "129": [
+  "¿Qué importaba más al elegir dónde alojarte? (elige hasta 3)",
+  "O que mais importava na hora de escolher onde se hospedar? (escolha até 3)",
+  "Was war bei der Wahl der Unterkunft am wichtigsten? (bis zu 3 wählen)"
+ ],
+ "130": [
+  "El tablero de investigación",
+  "O quadro de pesquisa",
+  "Das Research-Board"
+ ],
+ "131": [
+  "El tablero de investigación: “Phase 1 | Secondary data”, con diez factores de decisión a la izquierda y cuatro estudios, cada uno con sus factores ordenados en recuadros.",
+  "O quadro de pesquisa: “Phase 1 | Secondary data”, com dez fatores de decisão à esquerda e quatro estudos, cada um com seus fatores ranqueados em caixas.",
+  "Das Research-Board: „Phase 1 | Secondary data“, links zehn Entscheidungsfaktoren und vier Studien, jede mit ihren Faktoren in Kästen gerankt."
+ ],
+ "132": [
+  "El tablero de investigación, reproducido en inglés a partir del original: datos secundarios, los ocho perfiles con los consejos de la guía y mis notas, y el guion completo de la encuesta.",
+  "O quadro de pesquisa, reproduzido em inglês a partir do original: dados secundários, os oito perfis com os conselhos do guia e minhas notas, e o roteiro completo da pesquisa.",
+  "Das Research-Board, aus dem Original ins Englische übertragen: Sekundärdaten, die acht Profile mit den Ratschlägen des Leitfadens und meinen Notizen sowie das vollständige Umfrageskript."
+ ],
+ "134": [
+  "El tablero de investigación original en portugués, en tres páginas, con las fuentes de los estudios.",
+  "O quadro de pesquisa original em português, em três páginas, com as fontes dos estudos.",
+  "Das ursprüngliche Research-Board auf Portugiesisch, auf drei Seiten, mit den Quellen der Studien."
+ ],
+ "135": [
+  "Fase 1 · Datos secundarios",
+  "Fase 1 · Dados secundários",
+  "Phase 1 · Sekundärdaten"
+ ],
+ "136": [
+  "Los datos secundarios originales: diez factores de decisión y cuatro estudios, cada uno con su enlace de fuente y sus factores ordenados en recuadros, en portugués.",
+  "Os dados secundários originais: dez fatores de decisão e quatro estudos, cada um com o link da fonte e seus fatores ranqueados em caixas, em português.",
+  "Die ursprünglichen Sekundärdaten: zehn Entscheidungsfaktoren und vier Studien, jede mit Quellenlink und ihren Faktoren in Kästen gerankt, auf Portugiesisch."
+ ],
+ "137": [
+  "Fase 1 · Perfiles de compra",
+  "Fase 1 · Perfis de compra",
+  "Phase 1 · Kaufprofile"
+ ],
+ "138": [
+  "Los perfiles de compra originales: un perfil genérico y ocho perfiles de viajero, con los consejos de la guía y mis notas, en portugués.",
+  "Os perfis de compra originais: um perfil genérico e oito perfis de viajante, com os conselhos do guia e minhas notas, em português.",
+  "Die ursprünglichen Kaufprofile: ein generisches Profil und acht Reisendenprofile, mit den Ratschlägen des Leitfadens und meinen Notizen, auf Portugiesisch."
+ ],
+ "139": [
+  "Fase 3 · Guion de la encuesta",
+  "Fase 3 · Roteiro da pesquisa",
+  "Phase 3 · Umfrageskript"
+ ],
+ "140": [
+  "El guion original de la encuesta, pregunta a pregunta, en portugués.",
+  "O roteiro original da pesquisa, pergunta por pergunta, em português.",
+  "Das ursprüngliche Umfrageskript, Frage für Frage, auf Portugiesisch."
+ ],
+ "141": [
+  "Evolución continua del producto",
+  "Evolução contínua do produto",
+  "Kontinuierliche Produktentwicklung"
+ ],
+ "142": [
+  "Un motor, muchos hoteles, dos tipos de usuario.",
+  "Um motor, muitos hotéis, dois tipos de usuário.",
+  "Eine Engine, viele Hotels, zwei Arten von Nutzern."
+ ],
+ "143": [
+  "Letsbook funciona dentro de la propia web de cada hotel. El hotel es el cliente de Pmweb; sus huéspedes son quienes reservan. Cada cambio tenía que funcionar para ambos, y para hoteles que configuran sus habitaciones, tarifas y políticas a su manera.",
+  "O Letsbook funciona dentro do próprio site de cada hotel. O hotel é o cliente da Pmweb; os hóspedes são quem reserva. Toda mudança precisava funcionar para os dois, e para hotéis que configuram quartos, tarifas e políticas cada um do seu jeito.",
+  "Letsbook läuft in der eigenen Website jedes Hotels. Das Hotel ist Kunde von Pmweb; seine Gäste sind die, die buchen. Jede Änderung musste für beide funktionieren – und für Hotels, die Zimmer, Raten und Richtlinien auf ihre eigene Weise einrichten."
+ ],
+ "144": [
+  "El producto nunca estuvo terminado. Los hoteles pedían funciones, los motores de la competencia subían el listón y los hábitos de viaje cambiaron con la pandemia. De 2019 a 2021 fui la diseñadora principal responsable, con Matheus Rothen, mi UX manager, y un equipo de producto multidisciplinar.",
+  "O produto nunca ficou pronto. Os hotéis pediam funcionalidades, os motores concorrentes subiam o nível e os hábitos de viagem mudaram com a pandemia. De 2019 a 2021 fui a designer principal responsável por ele, com Matheus Rothen (UX manager) e um time de produto multidisciplinar.",
+  "Das Produkt war nie fertig. Hotelkunden wünschten Funktionen, konkurrierende Engines legten die Latte höher, und Reisegewohnheiten änderten sich mit der Pandemie. Von 2019 bis 2021 war ich die hauptverantwortliche Designerin, mit Matheus Rothen (UX Manager) und einem multidisziplinären Produktteam."
+ ],
+ "145": [
+  "Hoteles",
+  "Hotéis",
+  "Hotels"
+ ],
+ "146": [
+  "Los clientes del negocio. Sus comentarios y peticiones llegaban al equipo a través de Customer Success y del equipo comercial.",
+  "Os clientes do negócio. O feedback e os pedidos deles chegavam ao time pelo Customer Success e pelo time comercial.",
+  "Die Geschäftskunden. Ihr Feedback und ihre Wünsche erreichten das Team über Customer Success und den Vertrieb."
+ ],
+ "147": [
+  "Viajeros",
+  "Viajantes",
+  "Reisende"
+ ],
+ "148": [
+  "Quienes reservan. Lo que sopesan al elegir una estancia y lo que les pide la reserva.",
+  "Quem reserva. O que pesam ao escolher uma estadia e o que a reserva pede deles.",
+  "Die Menschen, die buchen. Was sie bei der Wahl eines Aufenthalts abwägen und was die Buchung von ihnen verlangt."
+ ],
+ "149": [
+  "Mercado",
+  "Mercado",
+  "Markt"
+ ],
+ "150": [
+  "Omnibees, el principal competidor, y los demás motores que los hoteles podían elegir en su lugar.",
+  "Omnibees, o principal concorrente, e os outros motores que os hotéis podiam escolher no lugar.",
+  "Omnibees, der Hauptwettbewerber, und die anderen Engines, die Hotels stattdessen wählen konnten."
+ ],
+ "151": [
+  "La selección de habitaciones tal como era",
+  "A seleção de quartos como era",
+  "Die Zimmerauswahl, wie sie war"
+ ],
+ "152": [
+  "La página anterior de selección de habitaciones: el resumen del hotel y, después, una tabla con columnas para tipo de habitación, condiciones, precio medio por noche y número de habitaciones, y un carrito gris vacío.",
+  "A página anterior de seleção de quartos: o resumo do hotel e, depois, uma tabela com colunas para tipo de quarto, condições, preço médio por noite e número de quartos, e um carrinho cinza vazio.",
+  "Die frühere Zimmerauswahlseite: die Hotelübersicht, dann eine Tabelle mit Spalten für Zimmertyp, Bedingungen, Durchschnittspreis pro Nacht und Anzahl der Zimmer, und ein leerer grauer Warenkorb."
+ ],
+ "153": [
+  "La selección de habitaciones tal como era: una tabla para habitaciones, condiciones y precios (variante A del tablero de test de 2020). Los hoteles de estos diseños son clientes de Letsbook, tal como aparecen en los archivos de diseño.",
+  "A seleção de quartos como era: uma tabela para quartos, condições e preços (variante A do quadro de teste de 2020). Os hotéis destes designs são clientes do Letsbook, como aparecem nos arquivos de design.",
+  "Die Zimmerauswahl, wie sie war: eine Tabelle für Zimmer, Bedingungen und Preise (Variante A des Test-Boards von 2020). Die Hotels in diesen Designs sind Letsbook-Kunden, wie in den Designdateien gezeichnet."
+ ],
+ "154": [
+  "Probar la selección de habitación y tarifa",
+  "Testando a seleção de quarto e tarifa",
+  "Zimmer- und Ratenauswahl testen"
+ ],
+ "155": [
+  "¿Cuánto debería decir una habitación de una vez?",
+  "Quanto um quarto deveria dizer de uma vez?",
+  "Wie viel sollte ein Zimmer auf einmal sagen?"
+ ],
+ "156": [
+  "Una habitación podía llevar una docena de tarifas: normal, con o sin cancelación, pagar ahora, pagar en el hotel, una parte ahora y otra después, ofertas exclusivas de una tarjeta o un dispositivo. El benchmark seguía preguntando cuánto necesita decir una tarifa; este test llevó una pregunta relacionada a los viajeros. Formulé la hipótesis y propuse el experimento; Matheus y yo analizamos juntos los resultados.",
+  "Um quarto podia ter uma dúzia de tarifas: normal, com ou sem cancelamento, pague agora, pague no hotel, parte agora e parte depois, ofertas exclusivas de um cartão ou de um dispositivo. O benchmark continuava perguntando quanto uma tarifa precisa dizer; este teste levou uma pergunta relacionada aos viajantes. Formulei a hipótese e propus o experimento; Matheus e eu analisamos os resultados juntos.",
+  "Ein Zimmer konnte ein Dutzend Raten tragen: normal, mit oder ohne Stornierung, jetzt zahlen, im Hotel zahlen, teils jetzt und teils später, Angebote exklusiv für eine Karte oder ein Gerät. Der Benchmark fragte immer wieder, wie viel eine Rate sagen muss; dieser Test stellte Reisenden eine verwandte Frage. Ich formulierte die Hypothese und schlug das Experiment vor; Matheus und ich werteten die Ergebnisse gemeinsam aus."
+ ],
+ "157": [
+  "Los usuarios interactuarán más con las fotos, menos con las tarifas y tardarán menos en elegir una habitación.",
+  "Os usuários vão interagir mais com as fotos, menos com as tarifas e levar menos tempo para escolher um quarto.",
+  "Nutzer werden mehr mit den Fotos interagieren, weniger mit den Raten und weniger Zeit für die Zimmerwahl brauchen."
+ ],
+ "158": [
+  "La página tal como era",
+  "A página como era",
+  "Die Seite, wie sie war"
+ ],
+ "159": [
+  "Una tabla para habitaciones, condiciones y precios.",
+  "Uma tabela para quartos, condições e preços.",
+  "Eine Tabelle für Zimmer, Bedingungen und Preise."
+ ],
+ "160": [
+  "Una tabla",
+  "Uma tabela",
+  "Eine Tabelle"
+ ],
+ "161": [
+  "Todas las tarifas, como filas de la tabla",
+  "Todas as tarifas, como linhas da tabela",
+  "Jede Rate als Tabellenzeile"
+ ],
+ "162": [
+  "Tiempo en la página",
+  "Tempo na página",
+  "Verweildauer auf der Seite"
+ ],
+ "163": [
+  "Variante A",
+  "Variante A",
+  "Variante A"
+ ],
+ "164": [
+  "Variante A: la tabla de habitaciones anterior.",
+  "Variante A: a tabela de quartos anterior.",
+  "Variante A: die frühere Zimmertabelle."
+ ],
+ "165": [
+  "Tarjetas de habitación, todas las tarifas abiertas",
+  "Cards de quarto, todas as tarifas abertas",
+  "Zimmerkarten, alle Raten offen"
+ ],
+ "166": [
+  "Cada habitación como una tarjeta con sus fotos y todas sus tarifas listadas debajo.",
+  "Cada quarto como um card com suas fotos e todas as tarifas listadas abaixo.",
+  "Jedes Zimmer als Karte mit seinen Fotos und allen Raten darunter."
+ ],
+ "167": [
+  "Una tarjeta por habitación",
+  "Um card por quarto",
+  "Eine Karte pro Zimmer"
+ ],
+ "168": [
+  "Todas las tarifas, abiertas",
+  "Todas as tarifas, abertas",
+  "Jede Rate offen"
+ ],
+ "169": [
+  "Aperturas de la descripción, aperturas de tarifa, tiempo en la página",
+  "Aberturas de descrição, aberturas de tarifa, tempo na página",
+  "Öffnen der Beschreibung, Öffnen der Rate, Verweildauer"
+ ],
+ "170": [
+  "Variante B",
+  "Variante B",
+  "Variante B"
+ ],
+ "171": [
+  "Variante B: tarjetas de habitación con todas las tarifas listadas bajo cada habitación, cada tarifa con sus condiciones, su precio y un selector Nº de quartos.",
+  "Variante B: cards de quarto com todas as tarifas listadas abaixo de cada quarto, cada tarifa com suas condições, preço e um seletor Nº de quartos.",
+  "Variante B: Zimmerkarten mit allen Raten unter jedem Zimmer, jede Rate mit Bedingungen, Preis und einem Nº-de-quartos-Wähler."
+ ],
+ "172": [
+  "Una tarifa sugerida por habitación",
+  "Uma tarifa sugerida por quarto",
+  "Eine vorgeschlagene Rate pro Zimmer"
+ ],
+ "173": [
+  "La tarifa normal más barata, marcada como sugerida; las demás tras un enlace “ver otras”.",
+  "A tarifa normal mais barata, marcada como sugerida; as outras atrás de um link “ver outras”.",
+  "Die günstigste reguläre Rate, als vorgeschlagen markiert; die anderen hinter einem Link „andere ansehen“."
+ ],
+ "174": [
+  "Una tarifa sugerida; las demás tras un enlace",
+  "Uma tarifa sugerida; as outras atrás de um link",
+  "Eine vorgeschlagene Rate; die anderen hinter einem Link"
+ ],
+ "175": [
+  "Aperturas de la descripción, tiempo en la página",
+  "Aberturas de descrição, tempo na página",
+  "Öffnen der Beschreibung, Verweildauer"
+ ],
+ "176": [
+  "Variante C",
+  "Variante C",
+  "Variante C"
+ ],
+ "177": [
+  "Variante C: tarjetas de habitación que muestran cada una una tarifa sugerida, con un enlace “Ver outras” y pestañas para las tarifas y los detalles de la habitación.",
+  "Variante C: cards de quarto mostrando cada um uma tarifa sugerida, com um link “Ver outras” e abas para tarifas e detalhes do quarto.",
+  "Variante C: Zimmerkarten mit je einer vorgeschlagenen Rate, einem Link „Ver outras“ und Tabs für Raten und Zimmerdetails."
+ ],
+ "178": [
+  "El tablero de test marca C como la opción ganadora, y los diseños finales de escritorio la siguen. El resultado en sí no está en el tablero; lo confirmo a partir del proyecto.",
+  "O quadro de teste marca C como a opção vencedora, e os designs finais de desktop seguem essa opção. O resultado em si não está no quadro; eu o confirmo a partir do projeto.",
+  "Das Test-Board markiert C als Gewinner, und die finalen Desktop-Designs folgen ihr. Das Ergebnis selbst steht nicht auf dem Board; ich bestätige es aus dem Projekt."
+ ],
+ "179": [
+  "B ganó el test, con más clics.",
+  "B venceu o teste, com mais cliques.",
+  "B gewann den Test, mit mehr Klicks."
+ ]
+}

@@ -1,27 +1,27 @@
 /**
- * Great Pet Care Account (2022): the pet-care account — on the web and in the iOS and Android
- * app — redesigned mobile first within the Oowlish team, for its client Great Pet Care. The
- * public Great Pet Care website is a separate case.
+ * Great Pet Care Account (2022): one product on the web and in the app, designed within the
+ * Oowlish team for its client Great Pet Care. This case tells the mobile app's redesign: the
+ * inherited Pawprint app, restructured so that pets, vets, records and reminders each have one
+ * clear place, with the web account as the reference model.
  *
- * Sources:
- * - The 2022 portfolio page (Figma "My website", node 557:52693; also ~/Downloads/Desktop - 88.pdf,
- *   from which the account screens are rendered): the year, the user stories and audiences, the
- *   two-step plan, the sitemap, the test method and tasks, the simple version, the screens before
- *   and after the test, and the desktop screens.
- * - The usability feedback document pasted on that page: participants' notes on task 1.
- * - The GPA-App Figma file (yeeM9XgAwhT3gh6EuPMN4v): the recolouring step, the per-screen change
- *   lists, the personas, the tech notes, and the real screenshots — the Pawprint app before, the
- *   Great Pet Care app as built.
- * - Public: the Google Play listing and account.greatpetcare.com.
- * No metrics: nothing here was measured, and the test scores are not presented.
+ * Sources (all in the user's Figma files, also exported as PDFs to ~/Downloads/Great app/):
+ * - GPA-App (yeeM9XgAwhT3gh6EuPMN4v), "STEP 2 – MAIN PAGES":
+ *   - Info architecture (353:514): "Paw Print app currant" (409:1150), "GPC Account currant"
+ *     (406:1106), the screen map (426:831), "Site map – suggestion" (415:2284), "analises" (14:1137).
+ *   - UI Comparation V1: "before and after" (23:2479), the per-page change lists and the
+ *     annotated wireframes.
+ *   - "STEP 3 – FLOWS IMPROVEMENTS": named only, as the next layer.
+ *   - "Images App Store" (431:843): the shipped screens.
+ * - GPA (kWUze1n4n0zsgRQo2ZzAco), the web account: the "Problem" block of its site map
+ *   (2009:62), quoted as context, and one post-test web screen. Its prototypes and test are web
+ *   work and are not presented as validation of the app.
  *
- * Kept out on purpose: screens showing personal details (names, email, phone), the medical
- * documents in the records viewer, and the public website's own design decisions.
- *
- * Media without `src` render as editorial placeholders with guidance for the missing asset.
+ * The shipped app screens are the final UI, and every change in the documents was approved and
+ * implemented (both confirmed by the user). Amy Moffatt was the project's design lead. No
+ * metrics: nothing was measured. The Vets screens are shown from the final design file because
+ * the store screenshots don't include them; the page says so.
  */
 import type { CaseMedia, CaseMetaItem, CaseSwatchGroup, CaseTheme } from './types';
-import type { CaseSitemapSection } from '../../components/case/CaseSitemap';
 
 const dir = '/work/great-pet-care';
 
@@ -44,6 +44,57 @@ const phone = (
   caption,
 });
 
+/** One entry of a map's own legend, drawn as it is in the document. */
+export type DocLegend = { label: string; mark: 'swatch' | 'circle' | 'box' | 'line' | 'text'; color?: string };
+
+/**
+ * A document from the design file (a sitemap, a screen map, annotated wireframes): shown whole in
+ * the page, and opened in a viewer to zoom and move around, from a larger render (`full`).
+ */
+export type CaseDoc = {
+  id: string;
+  title: string;
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  caption: string;
+  full: { src: string; width: number; height: number };
+  legend?: DocLegend[];
+  /** What the legend is: the document's own, or a reading of its notation. */
+  legendNote?: string;
+};
+
+const doc = (
+  id: string,
+  title: string,
+  file: string,
+  alt: string,
+  size: [number, number],
+  full: [number, number],
+  caption: string,
+  legend?: DocLegend[],
+  legendNote?: string,
+): CaseDoc => ({
+  id,
+  title,
+  src: `${dir}/${file}.webp`,
+  alt,
+  width: size[0],
+  height: size[1],
+  caption,
+  full: { src: `${dir}/${file}-full.webp`, width: full[0], height: full[1] },
+  legend,
+  legendNote,
+});
+
+/** The notation shared by the sitemaps, and the analysis's colour code. */
+const notation: DocLegend[] = [
+  { label: 'page', mark: 'box', color: '#B5651D' },
+  { label: 'action', mark: 'circle' },
+  { label: 'link to a flow or page', mark: 'line', color: '#7B8CC9' },
+];
+
 /** Great Pet Care's colours, sampled from the released screens and the app icon. */
 export const greatPetCareTheme: CaseTheme = {
   base: '#004D3D', // dark green: headers, buttons, the icon
@@ -59,62 +110,462 @@ export const project = {
   title: 'Great Pet Care Account',
   meta: [
     { label: 'Client', value: 'Great Pet Care, through Oowlish' },
+    { label: 'Country', value: 'USA' },
     { label: 'Period', value: '2022' },
     { label: 'Role', value: 'UX/UI design, as part of the Oowlish team' },
+    { label: 'Design lead', value: 'Amy Moffatt' },
   ] satisfies CaseMetaItem[],
-  disciplines: ['Product Design', 'UX/UI', 'Mobile first'],
+  disciplines: ['Mobile app redesign', 'Information architecture', 'Navigation', 'UX/UI'],
   links: [
     { label: 'account.greatpetcare.com', href: 'https://account.greatpetcare.com/app' },
     { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.pawprint.mobile&hl=en' },
   ],
-  linksNote: 'The account and the app have evolved since this first version.',
-  headline: 'From Pawprint to Great Pet Care.',
-  body: 'The account keeps a pet’s records, reminders and vets in one place, on the web and in the app. Inherited from Pawprint and grown feature by feature, it needed a clearer structure — so the team rebranded it, reorganized it into four areas and redesigned it mobile first, testing as we went.',
-  /** Three released app screens, shown as phones side by side. */
+  linksNote: 'The account and the app have evolved since this version.',
+  headline: 'Reorganising the pet care experience.',
+  body: 'Great Pet Care Account keeps a pet’s records, reminders and vets in one place, on the web and in an app. The app was inherited from Pawprint and had grown feature by feature. The redesign reorganised it: a real Home, pets and vets with pages of their own, records in one place, and fewer ways to reach the same task.',
+  /** Three shipped app screens, shown as phones side by side. */
   hero: [
-    phone('GA-01', 'Dashboard', 'dashboard.webp', 'The Great Pet Care app dashboard: “Welcome, Nick!”, four pets, shortcuts to manage medical records and add a reminder, and a saved vet.', [720, 1558]),
+    phone('GA-01', 'Home', 'dashboard.webp', 'The Great Pet Care app’s Home: “Welcome, Nick!”, four pets, Manage Medical Records and Add a Reminder, and a saved vet.', [720, 1558]),
     phone('GA-02', 'Manage Medical Records', 'records.webp', 'Manage Medical Records: tabs for records and vaccine history, an Upload Records button and a list of records with View and Share.', [720, 1558]),
     phone('GA-03', 'Current reminders', 'reminders.webp', 'Current Reminders: flea and tick medication, breakfast, dinner and a medical appointment, each with its next date and an on/off switch.', [720, 1600]),
   ],
 };
 
+/** 02 — The app as it was. */
 export const start = {
   label: 'The starting point',
-  heading: 'An app that belonged to another brand.',
+  heading: 'An app that grew one feature at a time.',
   body: [
-    'The account began as Pawprint’s pet medical-records app: a dashboard of quick links and a profile of tabs. As features were added — health journal, care notes, caretakers, recalls, deals — each got its own way in, and a structure never designed for mobile grew harder to use.',
+    'The app began as Pawprint, an app for a pet’s medical records. A health journal, care notes, caretakers, recalls and deals were added over time, and each one got its own way in.',
+    'The first step only changed the colours and type, component by component, and left every screen where it was. That made the next problem visible: the structure itself.',
   ],
   screens: [
-    phone('GA-04', 'Pawprint: welcome', 'pawprint-splash.webp', 'The original Pawprint app on its orange welcome screen: “The Official Pet Medical Record”, with Sign Up and Log In.', [591, 1280], 'The Pawprint app.'),
-    phone('GA-05', 'Pawprint: dashboard', 'pawprint-dashboard.webp', 'The Pawprint dashboard: my pets, an empty recent-activity section and a grid of six quick links, from requesting records to finding a dog walker.', [591, 1280], 'Dashboard: six quick links.'),
-    phone('GA-06', 'Pawprint: pet profile', 'pawprint-profile.webp', 'A Pawprint pet profile: a row of five tabs, a vaccination prompt and a panel of record cards.', [591, 1280], 'Profile: five tabs, prompts, cards.'),
-  ],
-  /** The two audiences and their user stories, from the original page. */
-  audiences: [
-    {
-      name: 'Pet owners',
-      text: 'In the USA, with one or more pets.',
-      story: 'As a pet owner, I want an app that helps me organize all aspects of the pet’s life so that I have everything in the same place.',
-    },
-    {
-      name: 'Veterinarians',
-      text: 'Clinic professionals.',
-      story: 'As a veterinarian, I want an easy way to send records so that I can offer this new option to clients.',
-    },
+    phone('GA-04', 'Pawprint: welcome', 'pawprint-splash.webp', 'The original Pawprint app on its orange welcome screen: “The Official Pet Medical Record”, with Sign Up and Log In.', [591, 1280], 'Previous app: Pawprint, as inherited.'),
+    phone('GA-05', 'Pawprint: dashboard', 'pawprint-dashboard.webp', 'The Pawprint dashboard, the second tab: my pets, an empty recent-activity section and a grid of six quick links. The tab bar reads Pets, Dashboard, Vets, Caretakers, More.', [591, 1280], 'Previous app: the dashboard, second tab.'),
+    phone('GA-08', 'Recoloured', 'recolour-dashboard.webp', 'The same dashboard in Great Pet Care green: the layout and the quick links are unchanged.', [720, 1600], 'First step: new colours, same structure.'),
   ],
 };
 
-export const rebrand = {
-  label: 'A new brand',
-  heading: 'New colours, the same app.',
+/** 03 — The diagnosis, quoted from the documentation in the design file. */
+export const diagnosis = {
+  label: 'What the analysis found',
+  heading: 'Many ways in, and the dashboard in second place.',
   body: [
-    'The first change kept every screen and swapped colours and type by component, not by screen: each kind of button, input, menu and title changed the same way, so the whole app moved at once.',
+    'Before redesigning any screen, the team mapped the whole app: every page and every link between pages. The notes written beside that map name three problems.',
   ],
-  /** One screen through the project. */
-  evolution: [
-    { step: 'Pawprint', media: phone('GA-07', 'Dashboard: Pawprint', 'pawprint-dashboard.webp', 'The Pawprint dashboard, in orange.', [591, 1280]) },
-    { step: 'New brand', media: phone('GA-08', 'Dashboard: recoloured', 'recolour-dashboard.webp', 'The same dashboard in Great Pet Care green: the layout is unchanged, with recent activity and quick links.', [720, 1600]) },
-    { step: 'Redesigned', media: phone('GA-09', 'Dashboard: redesigned', 'dashboard.webp', 'The redesigned dashboard: a greeting, the pets, two clear actions and a section for the saved vet.', [720, 1558]) },
+  findings: [
+    {
+      title: 'Several ways to the same place',
+      quote: 'The main pawprint’s information architecture problem is the multiple ways to go to the same place.',
+      text: 'A pet’s profile linked to every pet feature, then repeated the same links as tabs, then again as record cards.',
+    },
+    {
+      title: 'A dashboard in second place',
+      quote: 'Pawprint has a dashboard screen too, but it is not on the main page.',
+      text: 'It existed, but sat second in the tab bar, behind Pets, and repeated links people had already seen on the pet page.',
+    },
+    {
+      title: 'Tasks that ended somewhere else',
+      quote: 'When the user finishes a task, sometimes they are directed to a page that is not so intuitive or related to the task.',
+      text: 'The same happened when backing out of a flow, and there was no way to cancel one.',
+    },
+  ],
+  source: 'Quoted from the documentation beside the Pawprint sitemap.',
+  screenMap: doc(
+    'GA-40',
+    'The Pawprint app, screen by screen',
+    'screen-map',
+    'The Pawprint app’s screens laid out as a map, with coloured lines linking each screen to the others: the pet page, dashboard, vets, caretakers and more along the top, their pages below.',
+    [2600, 1252],
+    [5920, 2850],
+    'The app as it was: its main screens, with every link between them drawn in.',
+    [{ label: 'each line: a button and the screen it opens', mark: 'line', color: '#7B8CC9' }],
+    'Reading of the map; it has no legend of its own.',
+  ),
+};
+
+/** 04 — The web account as the reference model. Context, labelled as web. */
+export const reference = {
+  label: 'Web account reference',
+  heading: 'What the web account already had.',
+  body: [
+    'The same product had a web account, and its structure was documented beside the app’s. It worked one way: the dashboard is the starting point and links to everything, and the main pages repeat those links in the same order.',
+    'It also had a rule for the end of a task: take people to the page where the result now lives, so they learn where to find it again.',
+  ],
+  principlesLabel: 'Its site map started from three aims',
+  principles: [
+    { title: 'Make the experience simpler', text: '“Create a dashboard with hyperlinks”, “use a tab bar to fast access”, and “put the features less important on a page”.' },
+    { title: 'Bring the vet-record request forward', text: '“Add a card on the dashboard.”' },
+    { title: 'Focus on new users', text: '“Add the main features on the dashboard.”' },
+  ],
+  account: doc(
+    'GA-41',
+    'The web account’s structure',
+    'ia-account',
+    'The Great Pet Account information architecture: a dashboard at the top with links to add a pet, add a reminder, track weight, request a record, add a vet and add a recall alert; below it the pets, vets, records and reminders pages, the pet profile, and the step-by-step forms.',
+    [2434, 1610],
+    [4862, 3205],
+    'Web account reference: its structure, as documented for the app team.',
+    [
+      { label: 'action', mark: 'circle' },
+      { label: 'page', mark: 'box', color: '#1F4D3D' },
+      { label: 'pop-up', mark: 'box', color: '#B3B3B3' },
+    ],
+    'The map’s own legend.',
+  ),
+  webScreen: phone(
+    'GA-28',
+    'Web account dashboard',
+    'v1-dashboard.webp',
+    'The web account’s dashboard in its mobile layout: “Hi, Jordan”, my pets, reminders, my vet with saved clinics, records, and pet product recalls.',
+    [692, 3510],
+    'Web account reference: its dashboard, in the mobile layout.',
+  ),
+  note: 'That was the web account, shown here as context. Its structure became the reference for the app’s new map.',
+};
+
+/** One state in the structure explorer, as drawn in the "Site map – suggestion" legend. */
+export type IaState = 'kept' | 'removed' | 'added' | 'moved';
+export type IaTask = 'records' | 'reminders' | 'recalls';
+export type IaItem = { label: string; state?: IaState; task?: IaTask };
+export type IaPage = { label: string; state?: IaState; task?: IaTask; items?: IaItem[]; pages?: IaPage[] };
+
+/**
+ * The app's structure, before and after, transcribed from "Paw Print app currant" (before) and
+ * "Site map – suggestion" (after). Every label is the document's own. Pages and links the
+ * suggestion greys out are `removed`; blue ones are `added`; pink ones (moved from elsewhere)
+ * are `moved`. The tasks group the links that lead to the same place.
+ */
+export const structure = {
+  label: 'The central change',
+  heading: 'Restructuring the app.',
+  body: [
+    'The new structure took the web account as its reference. Its brief, written beside the new map: avoid big changes, and make the structure simpler by removing links and moving them to the main pages — pets, dashboard and vets.',
+    'Screens would be detailed later. This step was about the connections, with one question for every page: can it move inside another one?',
+  ],
+  brief: '“Can we move this section/page inside another one?”',
+  explorer: {
+    label: 'The app’s structure, before and after',
+    before: 'Pawprint, as it was',
+    after: 'The new structure, changes marked',
+    /** What changed, read from the suggestion's legend: shown above the map, in both views. */
+    summary: [
+      { state: 'removed', title: 'Main areas removed', text: 'Caretakers, and More with its featured-product, food-recall and insurance pages.' },
+      { state: 'removed', title: 'Shortcuts dropped', text: 'All ten links on the pet page. Most repeated the pages listed right below it.' },
+      { state: 'added', title: 'Added', text: 'A Pets page above each pet; removing a saved vet; shopping from your vet.' },
+      { state: 'moved', title: 'Moved', text: 'Pet insurance onto the dashboard; adding caretakers and a pet-details link onto the pet page.' },
+    ] satisfies Array<{ state: IaState; title: string; text: string }>,
+    linksLabel: 'Links',
+    pagesLabel: 'Pages inside',
+    reachedLabel: 'Starts from',
+    tasksLabel: 'Follow a task through the map',
+    tasks: [
+      { id: 'records', label: 'Medical records' },
+      { id: 'reminders', label: 'Reminders' },
+      { id: 'recalls', label: 'Food recall alerts' },
+    ] satisfies Array<{ id: IaTask; label: string }>,
+    legend: { removed: 'Removed', added: 'Added', moved: 'Moved here' },
+    note: 'Transcribed from the two sitemaps in the design file. Labels are the documents’ own.',
+    areas: [
+      {
+        label: 'Pets page',
+        state: 'added',
+        items: [{ label: 'all pets, then one pet', state: 'added' }],
+      },
+      {
+        label: 'Pet page',
+        items: [
+          { label: 'switch pet', state: 'removed' },
+          { label: 'see pet', state: 'removed' },
+          { label: 'request vaccination history', state: 'removed', task: 'records' },
+          { label: 'add a reminder', state: 'removed', task: 'reminders' },
+          { label: 'set up recall alerts', state: 'removed', task: 'recalls' },
+          { label: 'add care notes', state: 'removed' },
+          { label: 'update vaccination history', state: 'removed', task: 'records' },
+          { label: 'full medical records', state: 'removed', task: 'records' },
+          { label: 'upload document', state: 'removed', task: 'records' },
+          { label: 'share document', state: 'removed', task: 'records' },
+          { label: 'add caretakers', state: 'moved' },
+          { label: 'pet details', state: 'moved' },
+        ],
+        pages: [
+          { label: 'pet details', items: [{ label: 'edit profile' }] },
+          { label: 'health journal', items: [{ label: 'add event' }] },
+          { label: 'reminders', task: 'reminders', items: [{ label: 'add reminder' }] },
+          { label: 'care notes', items: [{ label: 'update' }, { label: 'add a medication' }] },
+          {
+            label: 'records',
+            task: 'records',
+            items: [{ label: 'vaccination history' }, { label: 'full medical records' }, { label: 'request history' }, { label: 'share records' }],
+          },
+          { label: 'recalls', task: 'recalls', items: [{ label: 'set up pet food recall alerts' }] },
+        ],
+      },
+      {
+        label: 'Dashboard',
+        items: [
+          { label: 'see pet' },
+          { label: 'request medical record', task: 'records' },
+          { label: 'add a reminder', task: 'reminders' },
+          { label: 'book a virtual vet' },
+          { label: 'find a dog walker' },
+          { label: 'add a photo', state: 'removed' },
+          { label: 'articles' },
+          { label: 'pet food recall', task: 'recalls' },
+          { label: 'pet insurance', state: 'moved' },
+        ],
+      },
+      {
+        label: 'Vets',
+        items: [
+          { label: 'add your vet' },
+          { label: 'request medical records', task: 'records' },
+          { label: 'remove vet', state: 'added' },
+          { label: 'shop my vet', state: 'added' },
+        ],
+      },
+      {
+        label: 'Caretakers',
+        state: 'removed',
+        items: [{ label: 'add caretakers', state: 'removed' }],
+        pages: [{ label: 'caretakers form', state: 'removed' }],
+      },
+      {
+        label: 'More',
+        state: 'removed',
+        pages: [
+          { label: 'featured product', state: 'removed' },
+          { label: 'pet food recall', state: 'removed', task: 'recalls', items: [{ label: 'set up pet recall', state: 'removed' }] },
+          { label: 'pet insurance', state: 'removed', items: [{ label: 'see a quote', state: 'removed' }, { label: 'add your current insurance details', state: 'removed' }] },
+        ],
+      },
+    ] satisfies IaPage[],
+    tabs: {
+      label: 'Tab bar',
+      before: ['Pets', 'Dashboard', 'Vets', 'Caretakers', 'More'],
+      after: ['Home', 'Pets', 'Vets', 'Education'],
+      beforeNote: 'Previous app',
+      afterNote: 'Implemented',
+    },
+  },
+  evidenceLabel: 'The documents behind the map',
+  evidenceHeading: 'The original sitemaps and analysis.',
+  evidenceBody: ['The explorer above is transcribed from these. Open any of them to zoom in and read every link and note.'],
+  evidence: [
+    doc(
+      'GA-42',
+      'Pawprint’s structure',
+      'ia-pawprint',
+      'The Pawprint app’s sitemap: pet page, dashboard, vets, caretakers and more along the top, each with its list of links; health journal, reminders, care notes, records and recalls below; and the step-by-step flows for medication, reminders, medical records, adding a vet, finding a dog walker, adding a photo, editing a pet and adding insurance.',
+      [2600, 2009],
+      [5643, 4338],
+      'Before: the Pawprint app, as documented.',
+      notation,
+      'The same notation as the account’s map.',
+    ),
+    doc(
+      'GA-43',
+      'The suggested structure',
+      'ia-suggestion',
+      'The suggested sitemap, with a legend for changed, added and removed: a new pets page above the pet page, whose links are mostly greyed out; the dashboard and vets kept; caretakers, more, featured product, the food-recall page and pet insurance greyed out.',
+      [2531, 1991],
+      [5047, 3966],
+      'After: the suggestion.',
+      [
+        { label: 'changed', mark: 'swatch', color: '#E9249A' },
+        { label: 'added', mark: 'swatch', color: '#31A5E7' },
+        { label: 'removed', mark: 'swatch', color: '#D6D6D6' },
+      ],
+      'The map’s own legend.',
+    ),
+    doc(
+      'GA-44',
+      'Screen by screen',
+      'analysis',
+      'Wireframes of the dashboard, pet, vets and education screens and of the pet profile’s four tabs, each with notes in red, orange and grey: what to remove, change and keep.',
+      [2473, 2325],
+      [4931, 4632],
+      'Then each main screen, annotated.',
+      [
+        { label: 'Remove', mark: 'text', color: '#C62D2D' },
+        { label: 'Change', mark: 'text', color: '#E8961E' },
+        { label: 'Keep', mark: 'text', color: '#8A8A8A' },
+        { label: 'Add', mark: 'text', color: '#235849' },
+      ],
+      'The notes’ own colour code.',
+    ),
+  ],
+};
+
+export type Decision = {
+  kind: 'Navigation' | 'Hierarchy' | 'Grouping' | 'Access';
+  title: string;
+  text: string;
+  /** The change lists written in the design file, in their order (they match the numbered markers). */
+  lists: Array<{ label: string; items: string[] }>;
+  /** A note after the lists, from another document. */
+  more?: string;
+  pairs: Array<{ before: CaseMedia; after: CaseMedia }>;
+  /** Overrides the "Implemented" label on the after side. */
+  afterLabel?: string;
+  /** One more implemented screen, shown on its own beside the pairs. */
+  solo?: { label: string; media: CaseMedia; caption: string };
+  evidence?: CaseMedia;
+};
+
+/** 05 — Four kinds of change, each from the documented change lists to the shipped screens. */
+export const decisions = {
+  label: 'From the map to the screens',
+  heading: 'Navigation, hierarchy, grouping, access.',
+  body: [
+    'Each main page was then redrawn with a numbered list of changes beside it. The lists are short and specific — and each item moves, removes or regroups something from the map.',
+  ],
+  items: [
+    {
+      kind: 'Navigation',
+      title: 'Home comes first, and holds the two main tasks.',
+      text: 'The dashboard became Home, the first tab. Recent Activity and Add a Photo left it; requesting records and adding a reminder moved to the top, and the pet’s vets got a section of their own.',
+      lists: [
+        {
+          label: 'Change list: Dashboard',
+          items: [
+        'Add a title',
+        'A new style for the main actions',
+        'A new section for vets',
+        'Change the order of the tab bar',
+        'Remove “Add a Photo” and “Recent Activity”',
+        'Add product sections: refill from your vet, newly prescribed, shop your vet’s pharmacy',
+          ],
+        },
+      ],
+      pairs: [
+        {
+          before: phone('GA-11', 'Dashboard, before', 'pawprint-dashboard.webp', 'Previous app: the Pawprint dashboard with recent activity and six quick links; the tab bar reads Pets, Dashboard, Vets, Caretakers, More.', [591, 1280]),
+          after: phone('GA-12', 'Home, shipped', 'dashboard.webp', 'Implemented: “Welcome, Nick!”, the pets, Manage Medical Records and Add a Reminder, then My Vets; the tab bar reads Home, Pets, Vets, Education.', [720, 1558]),
+        },
+      ],
+      evidence: {
+        id: 'GA-45',
+        title: 'Dashboard, annotated',
+        type: 'image',
+        src: `${dir}/wire-dashboard.webp`,
+        alt: 'The dashboard wireframe from the handover, with numbered markers matching the change list.',
+        aspectRatio: '770 / 2250',
+        caption: 'The handover wireframe; its numbers match the list.',
+      },
+    },
+    {
+      kind: 'Access',
+      title: 'Pets get a page of their own.',
+      text: 'In Pawprint, pets were a “Switch Pet” menu laid over one pet’s profile. All Pets became a page of its own: every pet in view, one tap to each profile, and one button to add another.',
+      lists: [
+        {
+          label: 'Change list: All Pets',
+          items: ['Add a title', 'Make “All Pets” the main page', 'Remove the filter and “Recent Activity”', 'Add “+ Add New Pet”', 'Change the order of the tab bar', 'Remove “Select Pet” from the screen'],
+        },
+      ],
+      pairs: [
+        {
+          before: phone('GA-13', 'Pets, before', 'pawprint-pets.webp', 'Previous app: a Switch Pet menu listing All Pets, one pet and Add New, over the profile.', [591, 1280]),
+          after: phone('GA-14', 'Pets, shipped', 'pets.webp', 'Implemented: a Pets page with three pet photos and an Add New Pet button.', [720, 1558]),
+        },
+      ],
+    },
+    {
+      kind: 'Hierarchy',
+      title: 'A pet’s page lists each thing once.',
+      text: 'The profile had quick links, then tabs with the same destinations, then a panel of record cards. It became one hierarchy: the pet’s details first, then one list — health journal, care notes, reminders, medical records — each leading to its own page.',
+      lists: [
+        {
+          label: 'Change list: Pet profile',
+          items: [
+        'Open the profile on a page of its own',
+        'Replace the tabs with a list of actions',
+        'Add a list of the pet’s details',
+        'Remove the separate “View Profile” page',
+        'Remove the record cards and “Manage pet’s records”',
+        'The caretaker’s name opens the caretakers page in Settings',
+        'Move the weight tracker into the list',
+          ],
+        },
+      ],
+      pairs: [
+        {
+          before: phone('GA-15', 'Pet profile, before', 'pawprint-profile.webp', 'Previous app: the Pawprint pet profile with five tabs, a vaccination prompt and a panel of record cards.', [591, 1280]),
+          after: phone('GA-16', 'Pet profile, shipped', 'pet-profile.webp', 'Implemented: the pet’s details in a card, then a list: health journal, care notes, reminders and manage medical records.', [720, 1558]),
+        },
+      ],
+      evidence: {
+        id: 'GA-46',
+        title: 'Pets and pet profile, annotated',
+        type: 'image',
+        src: `${dir}/wire-profile.webp`,
+        alt: 'The handover wireframes of the Pets page and a pet profile, with numbered markers matching the change lists.',
+        aspectRatio: '1295 / 1768',
+        caption: 'The handover wireframes: Pets, then a pet.',
+      },
+    },
+    {
+      kind: 'Grouping',
+      title: 'Vets become a saved list; records, one place.',
+      text: 'The Vets page held an “Add your vet” row and a records shortcut. It became a list of saved vets, and requesting records moved to each vet’s page and to Home. A vet’s page traded its call, email and website rows for the vet’s services and a button to save the vet. Records, their history and sharing were gathered into one page, with View and Share on each record.',
+      lists: [
+        { label: 'Change list: Vets', items: ['Add a title', 'Remove “Request Medical Record”', 'Add a list of saved vets', 'Change the style of “Add your vet”'] },
+        {
+          label: 'Change list: Vet profile',
+          items: ['Remove “Call Vet”, “Email Vet” and “Website”', 'Add the Covetrus services', 'Remove the photo', 'Move the vet’s name into the page', 'Add “+ Add This Veterinarian”'],
+        },
+      ],
+      more: 'Records, from the screen analysis: move history inside, and put View and Share on each record.',
+      pairs: [
+        {
+          before: phone('GA-47', 'Vets, before', 'vets-before.webp', 'Previous app: the Vets page with two rows, Add your vet and Request Medical Record.', [720, 1140]),
+          after: phone('GA-48', 'Vets, as designed', 'vets-after.webp', 'Implemented, shown from the final design: My Veterinarians, two saved clinics with View Clinic Profile, and Look For a Vet.', [720, 1288]),
+        },
+        {
+          before: phone('GA-49', 'Vet page, before', 'vet-profile-before.webp', 'Previous app: a vet’s page with a photo block, Request Medical Records, Call Vet, Email Vet, Website and Reviews.', [720, 1406]),
+          after: phone('GA-50', 'Vet page, as designed', 'vet-profile-after.webp', 'Implemented, shown from the final design: My Veterinarian, the clinic’s name, address, phone and website, then Shop My Vet, Request Medical Records, Care Plans and Book Appointment, and + Add This Vet.', [720, 1220]),
+        },
+      ],
+      solo: {
+        label: 'Implemented',
+        media: phone('GA-57', 'Manage Medical Records, shipped', 'records.webp', 'Implemented: Manage Medical Records, with Records and Vaccine History tabs, Upload Records, and View and Share on each record.', [720, 1558]),
+        caption: 'Records, one place: history in a tab, View and Share on each record.',
+      },
+      evidence: {
+        id: 'GA-51',
+        title: 'Vets, annotated',
+        type: 'image',
+        src: `${dir}/wire-vets.webp`,
+        alt: 'The handover wireframes of My Veterinarians and a vet page, with numbered markers matching the two change lists.',
+        aspectRatio: '1350 / 1315',
+        caption: 'The handover wireframes: Vets, then a vet.',
+      },
+    },
+  ] satisfies Decision[],
+  vetsNote: 'Every change in these lists was approved and implemented. The screens are captures of the shipped app, except Vets: the store screenshots don’t include them, so they are shown from the final design file.',
+};
+
+/** 06 — The UI: the shipped app as one system. */
+export const system = {
+  label: 'The implemented app',
+  heading: 'One system on every screen.',
+  body: [
+    'The new structure needed few patterns, used the same way everywhere: a title that says where you are, the pet in view, a list of actions with arrows, cards for what the pet already has, and the main button in one place.',
+  ],
+  band: [
+    phone('GA-52', 'Home', 'dashboard.webp', 'Home in the shipped app.', [720, 1558]),
+    phone('GA-53', 'Pets', 'pets.webp', 'The Pets page in the shipped app.', [720, 1558]),
+    phone('GA-54', 'Pet profile', 'pet-profile.webp', 'A pet profile in the shipped app.', [720, 1558]),
+    phone('GA-55', 'Records', 'records.webp', 'Manage Medical Records in the shipped app.', [720, 1558]),
+    phone('GA-56', 'Reminders', 'reminders.webp', 'Current Reminders in the shipped app.', [720, 1600]),
+  ],
+  bandCaption: 'Implemented: the shipped app.',
+  /** Notes written for development in the design file, condensed. */
+  notes: [
+    { title: 'One place for the main button', text: 'Some screens had the main button at the top, others at the bottom. The redesign put it at the bottom, everywhere.' },
+    { title: 'Reminders from anywhere', text: 'Home opens every pet’s reminders, with a filter; from a pet’s profile, that pet is already selected.' },
+    { title: 'Save at the bottom', text: 'Editing a pet: the Save link at the top became a Save button at the bottom of the page.' },
   ],
   palette: {
     label: 'Colour',
@@ -134,204 +585,14 @@ export const rebrand = {
   },
 };
 
-export type AppComparison = {
-  title: string;
-  /** The design decision in one line (main pages), drawn from the documented change list. */
-  decision?: string;
-  /** Testing only: what was evaluated, and the documented feedback (or a note that none is recorded). */
-  evaluated?: string;
-  feedback?: string;
-  before: CaseMedia;
-  after: CaseMedia;
-  /** What changed: the change list written in the design file, or read from the screens. */
-  changes: string[];
-};
-
-export const structure = {
-  label: 'A simpler structure',
-  heading: 'Every feature in four or five pages.',
-  body: [
-    'Every feature, current and planned, was listed and moved into as few pages as possible. The structure was then cut down to what existed: the focus of version one.',
-  ],
-  plan: {
-    vision: {
-      step: 'The full vision',
-      tag: 'Explored, not in version one',
-      text: 'Current and planned features together — appointments, messages, prescriptions, wellness plans.',
-      screens: [
-        phone('GA-35', 'Full vision: vet profile', 'vision-vet-profile.webp', 'A full-vision vet profile: request record, book appointment, message and online pharmacy, the pets this vet sees, and wellness plans.', [720, 2725]),
-        phone('GA-37', 'Full vision: records', 'vision-records.webp', 'Full-vision records with a prescriptions tab: medicines to download, by pet.', [720, 2308]),
-      ],
-    },
-    version: {
-      step: 'Version one',
-      tag: 'The proposal',
-      text: 'Current features only, in four areas.',
-      features: ['Pets', 'Reminders', 'Vets', 'Records', 'Recalls'],
-    },
-  },
-  sitemap: {
-    label: 'Sitemap of the Great Pet Care account',
-    root: 'Dashboard',
-    groups: { main: 'Main navigation', external: '' },
-    sections: [
-      { title: 'Dashboard', pages: ['Pet shortcuts', 'Suggestions', 'Create a reminder', 'Vet finder', 'Articles'] },
-      { title: 'My Pets', pages: ['Pet profile', 'Add or edit a pet', 'Reminders', 'Food center'] },
-      { title: 'Vets', pages: ['Vet list', 'Records list', 'Request a record'], note: 'Requests step by step' },
-      { title: 'Profile', pages: ['Profile information', 'Notifications', 'Communication center', 'Password'] },
-    ] satisfies CaseSitemapSection[],
-    caption: 'Hierarchical, from the dashboard to the main pages; creating and requesting run as step-by-step flows.',
-  },
-  pagesIntro: 'In the app, each main page was redesigned around three personas — the healthy, the sick and the new pet parent — and handed over with a list of changes.',
-  comparisons: [
-    {
-      title: 'Dashboard',
-      decision: 'A greeting and two clear actions instead of six quick links.',
-      before: phone('GA-11', 'Dashboard, before', 'pawprint-dashboard.webp', 'Before: the Pawprint dashboard with recent activity and six quick links.', [591, 1280]),
-      after: phone('GA-12', 'Dashboard, after', 'dashboard.webp', 'After: “Welcome, Nick!”, the pets, two actions and the saved vet.', [720, 1558]),
-      changes: ['A title that greets the pet parent', 'A new style for the main actions', 'A section for the pet’s vets', '“Add a Photo” and “Recent activity” removed', 'The navigation reordered'],
-    },
-    {
-      title: 'All pets',
-      decision: 'The pets become a page of their own, with one way to add another.',
-      before: phone('GA-13', 'All pets, before', 'pawprint-pets.webp', 'Before: a pet switcher listing All Pets, one pet and Add New, over the profile.', [591, 1280]),
-      after: phone('GA-14', 'All pets, after', 'pets.webp', 'After: a Pets page with three pet photos and an Add New Pet button.', [720, 1558]),
-      changes: ['“All Pets” becomes the main page', 'A title', 'Filters and “Recent activity” removed', 'An “Add New Pet” button'],
-    },
-    {
-      title: 'Pet profile',
-      decision: 'A list of actions instead of a row of tabs.',
-      before: phone('GA-15', 'Pet profile, before', 'pawprint-profile.webp', 'Before: the Pawprint pet profile with tabs and record cards.', [591, 1280]),
-      after: phone('GA-16', 'Pet profile, after', 'pet-profile.webp', 'After: the pet’s details in a card, then a list of actions: health journal, care notes, reminders and medical records.', [720, 1558]),
-      changes: ['The profile opens on its own page', 'A list of the pet’s details', 'Tabs replaced by a list of actions', 'Record cards moved out of the profile'],
-    },
-  ] satisfies AppComparison[],
-};
-
-/** Version one as proposed — before the test — grouped by task. */
-export const versionOne = {
-  label: 'Version one, mobile first',
-  heading: 'One task, one place.',
-  body: [
-    'The simpler version as designed for the first release, on mobile first. Each area answers one need.',
-  ],
-  groups: [
-    {
-      title: 'Dashboard',
-      text: 'Pets, reminders, vets, records and recalls on one page, each with its next action.',
-      scroll: phone('GA-28', 'Dashboard', 'v1-dashboard.webp', 'The version-one dashboard, full length: pets, reminders, vets, records and pet product recalls.', [692, 3510]),
-    },
-    {
-      title: 'Pets',
-      text: 'All pets in one place; a profile with the pet’s details, its reminders and its records.',
-      screens: [
-        phone('GA-29', 'My Pets', 'v1-pets.webp', 'My Pets: Add New Pet, filters by kind of pet, and a confirmation that the pet profile was saved.', [692, 1321]),
-        phone('GA-39', 'Pet profile', 'v1-pet-profile.webp', 'Toby’s profile: a photo, age, gender, type and breed, then tabs for reminders, weight and records, with Add Reminder.', [692, 2615]),
-      ],
-    },
-    {
-      title: 'Vets',
-      text: 'Saved vets with their address and hours, and a search to add one.',
-      screens: [
-        phone('GA-30', 'My Vets', 'v1-vets.webp', 'My Vets: Add New Vet, a saved clinic with its address and hours, Request Records and Online Pharmacy.', [692, 1645]),
-        phone('GA-31', 'Add Vet', 'v1-add-vet.webp', 'Add Vet: search by clinic name, a vet finder link, and recently contacted clinics, each with Add Vet.', [692, 2477]),
-      ],
-    },
-    {
-      title: 'Records and reminders',
-      text: 'Records requested from the vet, ready to download; reminders set by pet.',
-      screens: [
-        phone('GA-26', 'My Pet Records', 'v1-records.webp', 'My Pet Records: request records directly from your vet, choose a pet, filter by date, and download or update each record.', [692, 1923]),
-        phone('GA-27', 'My Reminders', 'v1-reminders.webp', 'My Reminders: reminders and alerts tabs, Add New Reminder, the pets, and a flea-and-tick reminder with its next date.', [692, 1805]),
-      ],
-    },
-  ],
-};
-
-export const testing = {
-  label: 'User testing',
-  heading: 'Five tasks, rated one by one.',
-  body: [
-    'Figma prototypes were tested at the wireframe stage and again with the high-fidelity screens. The last test mattered most: the design was so different from the original that the team wasn’t sure the new actions and structure were easy to use.',
-    'Participants followed the prototype and answered a questionnaire, rating each task from 1 (super easy and enjoyable) to 5 (not able to complete it) and adding comments. There was no direct observation, so behaviour and reactions weren’t captured — only what people wrote.',
-  ],
-  tasks: ['Add a pet', 'Find and save a vet', 'Request a vet record', 'Find the record', 'Download it'],
-  /** The UI prototype, organised by test task (a capture of the Figma prototype map). */
-  prototype: {
-    id: 'GA-38',
-    title: 'The prototype, by task',
-    type: 'image',
-    src: `${dir}/prototype-map.webp`,
-    alt: 'The Figma prototype map for the test: the dashboard, my pet, vets, records and profile screens connected by flow lines, grouped under Task 1, add a pet, and Task 2, add a vet.',
-    aspectRatio: '1998 / 1510',
-    caption: 'The prototype as tested, organised by task.',
-  } satisfies CaseMedia,
-  /** Verbatim notes on task 1 from the feedback document (spelling kept). Scores are not shown. */
-  quotes: {
-    label: 'What participants wrote — task 1, add a pet',
-    items: [
-      { tone: 'issue', text: '“New pet?” is weird for a new user who may have multiple pets and is just adding them all in.' },
-      { tone: 'issue', text: 'What is a “house” in the pet types?' },
-      { tone: 'praise', text: 'The navigation at the bottom is top-notch and really allows users to easily change between the different screens.' },
-      { tone: 'praise', text: 'I really like that it’s very accessible to add pets.' },
-    ],
-  },
-  afterIntro: 'Two pages changed the most between the test and the final screens. The notes don’t record which comment led to each change, so the changes below are read from the screens.',
-  /** Before and after the high-fidelity test, from the original page. */
-  comparisons: [
-    {
-      title: 'Dashboard',
-      evaluated: 'Where the prototype starts, and every task with it.',
-      feedback: 'Participants praised the bottom navigation and how easy it was to add pets.',
-      before: phone('GA-22', 'Dashboard, before the test', 'test-dashboard-before.webp', 'Before the test: the dashboard with one pet, a single vet, records, then a block for Toby with a vaccination prompt, products and an article.', [720, 4915]),
-      after: phone('GA-23', 'Dashboard, after the test', 'test-dashboard-after.webp', 'After the test: pets in a row, My Vets with an Add Your Vet button, records, and a Pet Products Recalls section with Add Recall Alert.', [720, 3618]),
-      changes: ['Pets in a row, with room for more than one', '“My Vet” becomes “My Vets”, with an “Add Your Vet” button', 'A recalls section with “Add Recall Alert”', 'The per-pet block moved off the dashboard', 'Reminders in the navigation bar'],
-    },
-    {
-      title: 'Pet profile',
-      evaluated: 'A pet’s page: details, reminders and records.',
-      feedback: 'Not covered by the notes that remain.',
-      before: phone('GA-24', 'Pet profile, before the test', 'test-profile-before.webp', 'Before the test: Toby’s profile with three tabs — reminders, weight and records — and a list of reminders.', [720, 2718]),
-      after: phone('GA-25', 'Pet profile, after the test', 'test-profile-after.webp', 'After the test: two tabs, updates and records; reminders and alerts in a row; then products and articles for Toby.', [720, 3656]),
-      changes: ['Three tabs become two: updates and records', 'Reminders and alerts in one row', 'One “Add Reminders” button after them', 'Products and articles for the pet, now on its profile'],
-    },
-  ] satisfies AppComparison[],
-};
-
-/** After the test: the desktop adaptation, two app flows and the notes for development. */
-export const handover = {
-  label: 'Handover',
-  heading: 'Desktop, flows and notes for development.',
-  body: [
-    'After the test, the same structure was adapted to desktop, and the app’s everyday flows went to development with notes written beside each screen.',
-  ],
-  desktopLabel: 'The same structure on desktop',
-  desktop: [
-    { id: 'GA-32', title: 'Desktop: dashboard', type: 'image', src: `${dir}/v1-desktop-dashboard.webp`, alt: 'The dashboard on desktop: a profile-completion prompt, then my pets, reminders, my vets and records as cards, and pet product recalls.', aspectRatio: '1600 / 1136', objectPosition: 'top' },
-    { id: 'GA-33', title: 'Desktop: records', type: 'image', src: `${dir}/v1-desktop-records.webp`, alt: 'My Pet Records on desktop: the pets in a row, Request Records, and records to download or update.', aspectRatio: '1600 / 1136', objectPosition: 'top' },
-    { id: 'GA-34', title: 'Desktop: reminders', type: 'image', src: `${dir}/v1-desktop-reminders.webp`, alt: 'My Reminders on desktop, with the pets in a row and Add Reminder.', aspectRatio: '1600 / 1136', objectPosition: 'top' },
-  ] satisfies CaseMedia[],
-  flowsLabel: 'Two app flows',
-  flows: [
-    phone('GA-17', 'Reminder type', 'reminder-type.webp', '“What type of reminder are you creating?”: suggested reminders for flea and tick and heartworm, then medical, grooming, fitness, food, weight, potty, behaviour and other.', [591, 1280], 'Creating a reminder: suggested types first.'),
-    phone('GA-20', 'Requesting records', 'records-request.webp', '“Where are we requesting records from?”: a search by clinic name and location, with a list of animal hospitals.', [720, 1600], 'Requesting records: find the vet first.'),
-  ],
-  /** Tech notes from the design file, condensed. */
-  notes: [
-    { title: 'One place for the main button', text: 'Some screens had the main button at the top, others at the bottom. The redesign put it at the bottom, everywhere.' },
-    { title: 'Reminders from anywhere', text: 'The dashboard opens every pet’s reminders, with a filter; from a pet’s profile, that pet is already selected.' },
-    { title: 'Weight that reads at a glance', text: 'The last 30 days by default, a graph that follows the filter, and the unit shown.' },
-    { title: 'Web and app, aligned', text: 'An “Add Recall Alert” button on the home screen, and the same section names as on the web.' },
-  ],
-};
-
 export const delivery = {
   label: 'Delivery',
-  heading: 'What was designed.',
+  heading: 'What shipped, and what came next.',
   body: [
-    'The rebrand of the inherited app; the feature inventory, sitemap and two-level product plan; wireframes, prototypes and user tests; the version-one screens for mobile and desktop; notes for development; and the app’s store assets — icons for iOS and Android, and screenshots for each device size.',
-    'Great Pet Care was an Oowlish client. I worked on the project as part of the Oowlish team. The account and the app have evolved since.',
+    'Every change in the documents shown here was approved and implemented. The restructured app shipped as Great Pet Care, on iOS and Android, with new store icons and screenshots for each device size.',
+    'The next layer went flow by flow — caretakers, reminders, the health journal, records, the weight tracker, recall alerts, settings and care notes — each with its own analysis. Those are separate stories.',
   ],
+  lead: { name: 'Amy Moffatt', href: 'https://www.linkedin.com/in/amy-moffatt-aab57239/' },
   icon: {
     id: 'GA-21',
     title: 'App icon',
@@ -340,5 +601,21 @@ export const delivery = {
     alt: 'The Great Pet Care app icon: a white serif G with an orange dot on dark green.',
     aspectRatio: '1 / 1',
   } satisfies CaseMedia,
+  next: { label: 'Back to all work', href: '/work' },
+};
+
+/* ── Credits: the shared closing block (the facts from the hero and the delivery) ── */
+
+export const credits = {
+  label: 'Credits',
+  statement: 'Great Pet Care was an Oowlish client. I worked on the project as part of the Oowlish team, with Amy Moffatt as design lead. The account and the app have evolved since.',
+  items: [
+    { label: 'Client', value: 'Great Pet Care' },
+    { label: 'With', value: 'Oowlish' },
+    { label: 'My role', value: 'UX/UI design' },
+    { label: 'Year', value: '2022' },
+  ] satisfies CaseMetaItem[],
+  logos: [{ name: 'Oowlish', src: '/work/great-pet-living/oowlish.svg', ratio: '328.2 / 65.6', mono: true }],
+  link: { label: 'Amy Moffatt on LinkedIn', href: 'https://www.linkedin.com/in/amy-moffatt-aab57239/' },
   next: { label: 'Back to all work', href: '/work' },
 };

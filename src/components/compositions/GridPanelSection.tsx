@@ -39,7 +39,7 @@ type GridPanelSectionProps = {
 export function GridPanelSection({
   start,
   span,
-  rowsAround = 2,
+  rowsAround = 3,
   rowsAbove = rowsAround,
   rowsBelow = rowsAround,
   grids = [],

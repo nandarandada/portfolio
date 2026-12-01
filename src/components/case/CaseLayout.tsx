@@ -8,6 +8,8 @@ import { Reveal } from '../../motion/Reveal';
 import type { CaseDecision, CaseMedia, CaseMetaItem, CaseMosaicRow, CaseSwatchGroup, CaseTheme, CaseVoiceGroup } from '../../content/cases/types';
 import { CaseFigure } from './CaseMedia';
 import styles from './Case.module.css';
+import { CaseDownload } from './CaseDownload';
+import { t } from '../../i18n/translate';
 
 const cx = (...names: Array<string | false | undefined>) => names.filter(Boolean).join(' ');
 
@@ -26,7 +28,7 @@ export function CaseTheme({ theme, children }: { theme: CaseTheme; children: Rea
     '--case-art-deep': theme.artDeep,
   } as CSSProperties;
   return (
-    <div className={styles.case} style={style}>
+    <div className={styles.case} style={style} data-case-theme>
       {children}
     </div>
   );
@@ -44,11 +46,14 @@ type CaseSectionProps = {
   className?: string;
   /** Draw the faint project-coloured grid behind a paper section. */
   grid?: boolean;
+  /** The faint grid in both margins of a paper section (default). Off where content runs to
+   *  the page edge, so text never lands on the grid. */
+  margins?: boolean;
   children: ReactNode;
 };
 
 /** A full-width chapter band. Content goes in `<Container>`. */
-export function CaseSection({ tone, id, labelledBy, label, className, grid = false, children }: CaseSectionProps) {
+export function CaseSection({ tone, id, labelledBy, label, className, grid = false, margins = true, children }: CaseSectionProps) {
   return (
     <Section
       tone={tone === 'paper' ? 'light' : 'dark'}
@@ -59,6 +64,7 @@ export function CaseSection({ tone, id, labelledBy, label, className, grid = fal
       className={cx(styles.section, styles[tone], className)}
     >
       {grid && <EditorialGridBackground variant="paper" className={styles.gridFaint} />}
+      {!grid && margins && tone === 'paper' && <MarginGrid />}
       {children}
     </Section>
   );
@@ -70,9 +76,26 @@ type GridProps = ComponentProps<typeof EditorialGridBackground>;
  * Decorative grid in the project's line colour. `strong` draws full lines; `faint` a light tint;
  * `ink` the dark lines used on the coloured surface.
  */
-export function CaseGridLines({ strength = 'strong', className, ...grid }: GridProps & { strength?: 'strong' | 'faint' | 'ink' }) {
+export function CaseGridLines({ strength = 'strong', className, fitMargin, ...grid }: GridProps & { strength?: 'strong' | 'faint' | 'ink' }) {
   const tone = { strong: styles.gridStrong, faint: styles.gridFaint, ink: styles.gridInk }[strength];
-  return <EditorialGridBackground {...grid} className={cx(tone, className)} />;
+  // blocks anchored to the page edge are margin blocks: they shrink to keep clear of the text
+  const r = grid.region;
+  const edge = !!r && r.width !== 'full' && (r.left === 0 || r.right === 0);
+  return <EditorialGridBackground {...grid} fitMargin={fitMargin ?? edge} className={cx(tone, className)} />;
+}
+
+/** The faint grid, whole, in both margins of a white section (rule: white sections show the
+ *  grid at the left and right; the strong blocks are the details drawn over it). */
+function MarginGrid() {
+  return (
+    <>
+      <EditorialGridBackground variant="paper" region={{ left: 0, top: 0, width: 2, height: 'full' }} className={cx(styles.gridFaint, styles.sideGrid)} />
+      <EditorialGridBackground variant="paper" region={{ right: 0, top: 0, width: 2, height: 'full' }} className={cx(styles.gridFaint, styles.sideGrid)} />
+      {/* phones: bands in the section's top and bottom padding */}
+      <EditorialGridBackground variant="paper" region={{ left: 0, top: 0, width: 'full', height: 2 }} className={cx(styles.gridFaint, styles.bandGrid)} />
+      <EditorialGridBackground variant="paper" region={{ left: 0, top: 0, width: 'full', height: 2 }} className={cx(styles.gridFaint, styles.bandGrid, styles.bandBottom)} />
+    </>
+  );
 }
 
 /**
@@ -87,6 +110,7 @@ export function CaseHero({
   media,
   sky,
   art,
+  download,
 }: {
   title: string;
   meta: CaseMetaItem[];
@@ -97,6 +121,8 @@ export function CaseHero({
   sky?: string;
   /** Animated key art, shown instead of `media` (which stays the still version elsewhere). */
   art?: ReactNode;
+  /** The delivered brand guidelines, as a PDF: shows the "Download Guidelines" button. */
+  download?: { href: string; note: string };
 }) {
   return (
     <CaseSection tone="base" labelledBy="case-title" className={styles.hero}>
@@ -118,12 +144,17 @@ export function CaseHero({
             ))}
           </Reveal>
           <Reveal delay={300}>
-            <ul className={styles.disciplines} aria-label="Disciplines">
+            <ul className={styles.disciplines} aria-label={t("Disciplines")}>
               {disciplines.map((discipline) => (
                 <li key={discipline}>{discipline}</li>
               ))}
             </ul>
           </Reveal>
+          {download && (
+            <Reveal delay={400}>
+              <CaseDownload href={download.href} note={download.note} />
+            </Reveal>
+          )}
           <Reveal className={styles.columnBody}>
             <BodyText dropCap>{body}</BodyText>
           </Reveal>

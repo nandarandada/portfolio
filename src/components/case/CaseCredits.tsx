@@ -3,6 +3,7 @@ import { Reveal } from '../../motion/Reveal';
 import { TextLink } from '../primitives/TextLink';
 import type { CaseMetaItem } from '../../content/cases/types';
 import styles from './CaseCredits.module.css';
+import { t } from '../../i18n/translate';
 
 const cx = (...names: Array<string | false | undefined>) => names.filter(Boolean).join(' ');
 
@@ -55,7 +56,7 @@ export function CaseCredits({
         ))}
       </Reveal>
       {logos.length > 0 && (
-        <ul className={styles.logos} aria-label="Organisations">
+        <ul className={styles.logos} aria-label={t("Organisations")}>
           {logos.map((logo) => (
             <li key={logo.name} className={cx(styles.logo, logo.onLight && styles.chip)}>
               {logo.mono ? (
@@ -81,7 +82,7 @@ export function CaseCredits({
             <p className={styles.live}>
               <TextLink href={link.href} className={styles.link}>
                 {link.label} <span aria-hidden="true">↗</span>
-                <span className={styles.srOnly}> (opens in a new tab)</span>
+                <span className={styles.srOnly}>{' '}{t("(opens in a new tab)")}</span>
               </TextLink>
               {link.note && <span className={styles.note}>{link.note}</span>}
             </p>

@@ -5,30 +5,34 @@ import { BodyText, DisplayHeading, EditorialHeading } from '../../components/pri
 import { TextLink } from '../../components/primitives/TextLink';
 import { Reveal } from '../../motion/Reveal';
 import { CaseIntro, CaseSection, CaseSwatches, CaseTheme } from '../../components/case/CaseLayout';
-import { CaseFigure, CaseScrollScreen } from '../../components/case/CaseMedia';
-import { CaseSitemap } from '../../components/case/CaseSitemap';
+import { CaseFigure } from '../../components/case/CaseMedia';
+import { CaseCredits } from '../../components/case/CaseCredits';
+import { CaseScrollShot } from '../../components/case/CaseScrollShot';
 import {
+  credits,
+  decisions,
   delivery,
+  diagnosis,
   greatPetCareTheme,
-  handover,
   project,
-  rebrand,
+  reference,
   start,
   structure,
-  testing,
-  versionOne,
-  type AppComparison,
+  system,
+  type Decision,
 } from '../../content/cases/greatPetCare';
+import { DocFrame, StructureExplorer } from './GreatPetCareParts';
 import caseStyles from '../../components/case/Case.module.css';
 import styles from './GreatPetCareCase.module.css';
+import { t } from '../../i18n/translate';
 
 const cx = (...names: Array<string | false | undefined>) => names.filter(Boolean).join(' ');
 
 /**
- * Great Pet Care Account (2022): the pet-care account, redesigned mobile first. The story runs
- * in the order of the original work — the inherited app, a new brand, a simpler structure,
- * version one, user testing, handover — with the real screens from before and after. Built on
- * the shared case system; the phone compositions live in this case's stylesheet.
+ * Great Pet Care Account (2022): the mobile app's redesign. The story runs from the inherited
+ * Pawprint app, through what the analysis found and the web account it borrowed from, to the
+ * restructured map (the central moment, as an explorer), four kinds of change traced to the
+ * shipped screens, the interface as one system, and delivery.
  */
 export function GreatPetCareCase() {
   usePageTitle(project.title);
@@ -36,7 +40,7 @@ export function GreatPetCareCase() {
   return (
     <CaseTheme theme={greatPetCareTheme}>
       <div className={styles.page}>
-        {/* 01 — The project: three released screens, then the editorial column */}
+        {/* 01 — The project: three shipped screens, then the editorial column */}
         <CaseSection tone="base" labelledBy="case-title" className={caseStyles.hero}>
           <div className={styles.stage}>
             <div className={styles.heroPhones}>
@@ -54,7 +58,7 @@ export function GreatPetCareCase() {
           </div>
           <Container>
             <div className={cx(caseStyles.column, caseStyles.columnWide, caseStyles.heroColumn)}>
-              <DisplayHeading as="h1" id="case-title" text={project.title} className={caseStyles.heroTitle} />
+              <DisplayHeading as="h1" id="case-title" text={project.title} className={cx(caseStyles.heroTitle, styles.title)} />
               <Reveal as="dl" delay={200} className={caseStyles.meta}>
                 {project.meta.map((item) => (
                   <div key={item.label} className={caseStyles.metaItem}>
@@ -64,7 +68,7 @@ export function GreatPetCareCase() {
                 ))}
               </Reveal>
               <Reveal delay={300}>
-                <ul className={caseStyles.disciplines} aria-label="Disciplines">
+                <ul className={caseStyles.disciplines} aria-label={t("Disciplines")}>
                   {project.disciplines.map((discipline) => (
                     <li key={discipline}>{discipline}</li>
                   ))}
@@ -76,7 +80,7 @@ export function GreatPetCareCase() {
                     <li key={link.href}>
                       <TextLink href={link.href} className={styles.liveLink}>
                         {link.label} <span aria-hidden="true">↗</span>
-                        <span className={styles.srOnly}> (opens in a new tab)</span>
+                        <span className={styles.srOnly}>{' '}{t("(opens in a new tab)")}</span>
                       </TextLink>
                     </li>
                   ))}
@@ -84,9 +88,9 @@ export function GreatPetCareCase() {
                 <span className={styles.liveNote}>{project.linksNote}</span>
               </Reveal>
             </div>
-            {/* the lead uses the same column as every intro: heading, then the narrow body */}
+            {/* the lead: headline and opening paragraph in the editorial column (as on Arctic Arena) */}
             <div className={cx(caseStyles.column, styles.lead)}>
-              <EditorialHeading text={project.headline} className={styles.headline} />
+              <EditorialHeading text={project.headline} className={cx(caseStyles.columnHeading, styles.headline)} />
               <Reveal className={caseStyles.columnBody}>
                 <BodyText dropCap>{project.body}</BodyText>
               </Reveal>
@@ -94,7 +98,7 @@ export function GreatPetCareCase() {
           </Container>
         </CaseSection>
 
-        {/* 02 — The starting point: the Pawprint app as it was, and who the account is for */}
+        {/* 02 — The starting point: Pawprint, then the same app in new colours */}
         <CaseSection tone="paper" labelledBy="ga-start">
           <Container className={caseStyles.stack}>
             <CaseIntro id="ga-start" label={start.label} heading={start.heading} body={start.body} />
@@ -103,238 +107,157 @@ export function GreatPetCareCase() {
                 <CaseFigure key={media.id} media={media} delay={i * 100} className={styles.phone} />
               ))}
             </div>
-            <ul className={styles.audiences} aria-label="Who it is for">
-              {start.audiences.map((audience, i) => (
-                <Reveal as="li" key={audience.name} delay={i * 100} className={styles.audience}>
-                  <p className={styles.audienceName}>{audience.name}</p>
-                  <p className={styles.audienceText}>{audience.text}</p>
-                  <blockquote className={styles.story}>
-                    <p>“{audience.story}”</p>
-                  </blockquote>
-                </Reveal>
-              ))}
-            </ul>
           </Container>
         </CaseSection>
 
-        {/* 03 — A new brand: one screen through the whole project */}
-        <CaseSection tone="base" labelledBy="ga-brand">
+        {/* 03 — The diagnosis: three documented problems, and the app as a map of screens */}
+        <CaseSection tone="base" labelledBy="ga-diagnosis">
           <Container className={caseStyles.stack}>
-            <CaseIntro id="ga-brand" label={rebrand.label} heading={rebrand.heading} body={rebrand.body} />
-            <ol className={styles.evolution} aria-label="The dashboard through the project">
-              {rebrand.evolution.map((stage, i) => (
-                <li key={stage.media.id} className={styles.stage3}>
-                  <p className={styles.stepLabel}>
-                    <span className={styles.stepNumber} aria-hidden="true">
-                      {String(i + 1).padStart(2, '0')}
-                    </span>
-                    {stage.step}
-                  </p>
-                  <CaseFigure media={stage.media} delay={i * 120} className={styles.phone} />
-                </li>
+            <CaseIntro id="ga-diagnosis" label={diagnosis.label} heading={diagnosis.heading} body={diagnosis.body} />
+            <ol className={styles.findings}>
+              {diagnosis.findings.map((finding, i) => (
+                <Reveal as="li" key={finding.title} delay={i * 100} className={styles.finding}>
+                  <span className={styles.findingNumber} aria-hidden="true">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <h3 className={styles.findingTitle}>{finding.title}</h3>
+                  <blockquote className={styles.findingQuote}>
+                    <p>“{finding.quote}”</p>
+                  </blockquote>
+                  <p className={styles.findingText}>{finding.text}</p>
+                </Reveal>
               ))}
             </ol>
-            <div className={styles.palette}>
-              <CaseSwatches label={rebrand.palette.label} note={rebrand.palette.note} groups={rebrand.palette.groups} />
+            <p className={styles.source}>{diagnosis.source}</p>
+            <div className={styles.wide}>
+              <DocFrame doc={diagnosis.screenMap} tone="dark" />
             </div>
           </Container>
         </CaseSection>
 
-        {/* 04 — A simpler structure: the vision vs version one, the sitemap, then the main pages */}
-        <CaseSection tone="paper" grid labelledBy="ga-structure">
-          <Container className={caseStyles.stack}>
-            <Surface snap className={styles.block}>
-              <CaseIntro id="ga-structure" label={structure.label} heading={structure.heading} body={structure.body} />
-              <div className={styles.plan}>
-                <section className={cx(styles.planItem, styles.planVision)} aria-labelledby="ga-plan-vision">
-                  <p className={styles.planTag}>{structure.plan.vision.tag}</p>
-                  <h3 id="ga-plan-vision" className={styles.planStep}>
-                    <span className={styles.stepNumber} aria-hidden="true">
-                      01
-                    </span>
-                    {structure.plan.vision.step}
-                  </h3>
-                  <p className={styles.planText}>{structure.plan.vision.text}</p>
-                  <div className={styles.planPhones}>
-                    {structure.plan.vision.screens.map((media) => (
-                      <CaseFigure key={media.id} media={media} ratio="720 / 1300" className={styles.phone} />
-                    ))}
-                  </div>
-                </section>
-                <section className={styles.planItem} aria-labelledby="ga-plan-version">
-                  <p className={cx(styles.planTag, styles.planTagStrong)}>{structure.plan.version.tag}</p>
-                  <h3 id="ga-plan-version" className={styles.planStep}>
-                    <span className={styles.stepNumber} aria-hidden="true">
-                      02
-                    </span>
-                    {structure.plan.version.step}
-                  </h3>
-                  <p className={styles.planText}>{structure.plan.version.text}</p>
-                  <ul className={styles.planFeatures}>
-                    {structure.plan.version.features.map((feature) => (
-                      <li key={feature}>{feature}</li>
-                    ))}
-                  </ul>
-                </section>
-              </div>
-            </Surface>
-            <Surface snap className={styles.block}>
-              <CaseSitemap
-                label={structure.sitemap.label}
-                root={structure.sitemap.root}
-                groups={structure.sitemap.groups}
-                sections={structure.sitemap.sections}
-                caption={structure.sitemap.caption}
-              />
-            </Surface>
-            <Surface snap className={styles.block}>
-              <p className={styles.pagesIntro}>{structure.pagesIntro}</p>
-            </Surface>
-            {structure.comparisons.map((comparison, i) => (
-              <Comparison key={comparison.title} comparison={comparison} index={i} />
-            ))}
-          </Container>
-        </CaseSection>
-
-        {/* 05 — Version one, mobile first: grouped by task, mobile as the protagonist */}
-        <CaseSection tone="base" labelledBy="ga-version">
-          <Container className={caseStyles.stack}>
-            <CaseIntro id="ga-version" label={versionOne.label} heading={versionOne.heading} body={versionOne.body} />
-            {versionOne.groups.map((group, i) => (
-              <section
-                key={group.title}
-                className={cx(styles.taskGroup, i % 2 === 1 && styles.taskGroupFlipped)}
-                aria-labelledby={`ga-group-${i}`}
-              >
-                <Reveal className={styles.flowText}>
-                  <h3 id={`ga-group-${i}`} className={styles.flowTitle}>
-                    {group.title}
-                  </h3>
-                  <p>{group.text}</p>
-                </Reveal>
-                {group.scroll ? (
-                  <div className={cx(styles.taskPhones, styles.taskPhonesSingle)}>
-                    <div className={styles.phoneScroll}>
-                      <CaseScrollScreen media={group.scroll} ratio="692 / 1500" />
-                    </div>
-                  </div>
-                ) : (
-                  <div className={styles.taskPhones}>
-                    {group.screens?.map((media, j) => (
-                      <CaseFigure
-                        key={media.id}
-                        media={media}
-                        ratio={j === 1 ? '692 / 1500' : undefined}
-                        delay={j * 120}
-                        className={styles.phone}
-                      />
-                    ))}
-                  </div>
-                )}
-              </section>
-            ))}
-          </Container>
-        </CaseSection>
-
-        {/* 06 — User testing: method, tasks, what people wrote, then the screens before and after */}
-        <CaseSection tone="paper" grid labelledBy="ga-testing">
-          <Container className={caseStyles.stack}>
-            <Surface snap className={styles.block}>
-              <CaseIntro id="ga-testing" label={testing.label} heading={testing.heading} body={testing.body} />
-              <ol className={styles.tasks} aria-label="The five tasks">
-                {testing.tasks.map((task, i) => (
-                  <Reveal as="li" key={task} delay={i * 60} className={styles.task}>
-                    <span className={styles.stepNumber} aria-hidden="true">
-                      {String(i + 1).padStart(2, '0')}
-                    </span>
-                    {task}
+        {/* 04 — Context: the web account's model, clearly labelled as web */}
+        <CaseSection tone="paper" labelledBy="ga-reference">
+          <Container className={caseStyles.stackTight}>
+            <CaseIntro
+              id="ga-reference"
+              label={reference.label}
+              heading={reference.heading}
+              body={reference.body}
+              className={styles.pairedIntro}
+            />
+            <section className={styles.principles} aria-labelledby="ga-principles">
+              <h3 id="ga-principles" className={styles.smallLabel}>
+                {reference.principlesLabel}
+              </h3>
+              <ol>
+                {reference.principles.map((principle, i) => (
+                  <Reveal as="li" key={principle.title} delay={i * 80} className={styles.principle}>
+                    <p className={styles.principleTitle}>{principle.title}</p>
+                    <p>{principle.text}</p>
                   </Reveal>
                 ))}
               </ol>
-            </Surface>
-            <Surface snap className={styles.block}>
-              <div className={styles.evidence}>
-                <CaseFigure media={testing.prototype} className={styles.prototype} />
-                <section className={styles.quotes} aria-labelledby="ga-quotes">
-                  <h3 id="ga-quotes" className={styles.quotesLabel}>
-                    {testing.quotes.label}
-                  </h3>
-                  <ul>
-                    {testing.quotes.items.map((quote) => (
-                      <li key={quote.text} className={cx(styles.quote, quote.tone === 'issue' && styles.quoteIssue)}>
-                        <span className={styles.quoteTone}>{quote.tone === 'issue' ? 'Issue' : 'Praise'}</span>
-                        <blockquote>
-                          <p>“{quote.text}”</p>
-                        </blockquote>
-                      </li>
-                    ))}
-                  </ul>
-                </section>
+            </section>
+            <div className={styles.referencePair}>
+              <DocFrame doc={reference.account} />
+              <div className={styles.webScreen}>
+                <div className={styles.phoneScroll}>
+                  <CaseScrollShot media={reference.webScreen} ratio="692 / 1300" />
+                </div>
               </div>
-            </Surface>
-            <Surface snap className={styles.block}>
-              <p className={styles.pagesIntro}>{testing.afterIntro}</p>
-            </Surface>
-            {testing.comparisons.map((comparison, i) => (
-              <Surface key={comparison.title} snap className={styles.comparison}>
-                <TestPair comparison={comparison} index={i} />
-              </Surface>
-            ))}
+            </div>
+            <p className={cx(styles.contextNote, styles.bridge)}>{reference.note}</p>
           </Container>
         </CaseSection>
 
-        {/* 07 — Handover: desktop as supporting evidence, two app flows, notes for development */}
-        <CaseSection tone="base" labelledBy="ga-handover">
+        {/* 05 — The central change: the app's structure before and after */}
+        <CaseSection tone="paper" grid labelledBy="ga-structure">
           <Container className={caseStyles.stack}>
-            <CaseIntro id="ga-handover" label={handover.label} heading={handover.heading} body={handover.body} />
-            <section className={styles.desktopBlock} aria-labelledby="ga-desktop">
-              <h3 id="ga-desktop" className={styles.notesLabel}>
-                {handover.desktopLabel}
-              </h3>
-              <div className={styles.desktop}>
-                {handover.desktop.map((media, i) => (
-                  <CaseFigure key={media.id} media={media} delay={i * 100} className={styles.screen} />
+            <Surface snap className={styles.block}>
+              <CaseIntro
+                id="ga-structure"
+                label={structure.label}
+                heading={structure.heading}
+                body={structure.body}
+                className={styles.pairedIntro}
+              >
+                <p className={cx(styles.brief, caseStyles.highlight)}>{structure.brief}</p>
+              </CaseIntro>
+            </Surface>
+            <Surface snap className={cx(styles.block, styles.explorerBlock)}>
+              <StructureExplorer content={structure.explorer} />
+            </Surface>
+          </Container>
+        </CaseSection>
+
+        {/* 06 — Four kinds of change, from the change lists to the shipped screens */}
+        <CaseSection tone="base" labelledBy="ga-decisions">
+          <Container className={caseStyles.stack}>
+            <CaseIntro id="ga-decisions" label={decisions.label} heading={decisions.heading} body={decisions.body} />
+            {decisions.items.map((decision, i) => (
+              <DecisionRow key={decision.title} decision={decision} index={i} />
+            ))}
+            <p className={styles.contextNote}>{decisions.vetsNote}</p>
+          </Container>
+        </CaseSection>
+
+        {/* 07 — The implemented interface: the shipped screens as one composition, then the system */}
+        <CaseSection tone="paper" labelledBy="ga-system">
+          <Container className={caseStyles.stack}>
+            <CaseIntro id="ga-system" label={system.label} heading={system.heading} body={system.body} />
+            <figure className={styles.showcase}>
+              <ul className={styles.showcaseRow} aria-label={system.bandCaption}>
+                {system.band.map((media) => (
+                  <li key={media.id} className={styles.showcaseItem}>
+                    <CaseFigure media={media} hideCaption reveal={false} className={styles.phone} />
+                    <span className={styles.showcaseName}>{media.title}</span>
+                  </li>
                 ))}
-              </div>
-            </section>
-            <div className={styles.handover}>
-              <section className={styles.handoverFlows} aria-labelledby="ga-flows">
-                <h3 id="ga-flows" className={styles.notesLabel}>
-                  {handover.flowsLabel}
-                </h3>
-                <div className={styles.flowPhones}>
-                  {handover.flows.map((media, i) => (
-                    <CaseFigure key={media.id} media={media} delay={i * 120} className={styles.phone} />
-                  ))}
-                </div>
-              </section>
-              <section className={styles.notes} aria-labelledby="ga-notes">
-                <h3 id="ga-notes" className={styles.notesLabel}>
-                  Notes for development
-                </h3>
-                <ul className={styles.noteList}>
-                  {handover.notes.map((note, i) => (
-                    <Reveal as="li" key={note.title} delay={i * 80} className={styles.note}>
-                      <p className={styles.noteTitle}>{note.title}</p>
-                      <p>{note.text}</p>
-                    </Reveal>
-                  ))}
-                </ul>
-              </section>
+              </ul>
+              <figcaption className={styles.showcaseCaption}>{system.bandCaption}</figcaption>
+            </figure>
+            <ul className={styles.noteList}>
+              {system.notes.map((note, i) => (
+                <Reveal as="li" key={note.title} delay={i * 80} className={styles.note}>
+                  <p className={styles.noteTitle}>{note.title}</p>
+                  <p>{note.text}</p>
+                </Reveal>
+              ))}
+            </ul>
+            <div className={styles.palette}>
+              <CaseSwatches label={system.palette.label} note={system.palette.note} groups={system.palette.groups} />
             </div>
           </Container>
         </CaseSection>
 
-        {/* 08 — Delivery: what was designed, and the credit */}
+        {/* 08 — The documents behind the map: the original sitemaps and the analysis, to explore */}
+        <CaseSection tone="base" labelledBy="ga-documents">
+          <Container className={caseStyles.stack}>
+            <CaseIntro id="ga-documents" label={structure.evidenceLabel} heading={structure.evidenceHeading} body={structure.evidenceBody} />
+            <div className={cx(styles.wide, styles.docs)}>
+              {structure.evidence.map((d) => (
+                <DocFrame key={d.id} doc={d} tone="dark" />
+              ))}
+            </div>
+          </Container>
+        </CaseSection>
+
+        {/* 09 — Delivery: what shipped, what came next, and the credit */}
         <CaseSection tone="paper" labelledBy="ga-delivery">
           <Container>
             <div className={styles.delivery}>
               <CaseFigure media={delivery.icon} className={styles.icon} />
               <CaseIntro id="ga-delivery" label={delivery.label} heading={delivery.heading} body={delivery.body}>
-                <TextLink href={delivery.next.href} className={styles.backLink}>
-                  {delivery.next.label} <span aria-hidden="true">→</span>
-                </TextLink>
               </CaseIntro>
+            </div>
+          </Container>
+        </CaseSection>
+
+        {/* Credits: the shared closing block, as on every case */}
+        <CaseSection tone="base" labelledBy="ga-credits">
+          <Container>
+            <div className={styles.credits}>
+              <CaseCredits id="ga-credits" label={credits.label} items={credits.items} statement={credits.statement} logos={credits.logos} link={credits.link} next={credits.next} />
             </div>
           </Container>
         </CaseSection>
@@ -343,78 +266,69 @@ export function GreatPetCareCase() {
   );
 }
 
-/** One main page: before and after, the decision in a line, and the documented changes. */
-function Comparison({ comparison, index }: { comparison: AppComparison; index: number }) {
-  const id = `ga-page-${index}`;
+/** Wireframes are sized by height, so a tall screen doesn't run down the whole column. */
+const evidenceWidth = (ratio: string) => {
+  const [w, h] = ratio.split('/').map(Number);
+  return Math.round(640 * (w / h));
+};
+
+/** One kind of change: its title and reasoning, the documented change list, before and after. */
+function DecisionRow({ decision, index }: { decision: Decision; index: number }) {
+  const id = `ga-decision-${index}`;
   return (
-    <Surface snap className={styles.comparison}>
-      <section aria-labelledby={id} className={styles.comparisonInner}>
-        <div className={styles.pairPhones}>
-          <div className={styles.side}>
-            <p className={styles.sideLabel}>Before</p>
-            <CaseFigure media={comparison.before} className={styles.phone} />
-          </div>
-          <div className={styles.side}>
-            <p className={cx(styles.sideLabel, styles.afterLabel)}>After</p>
-            <CaseFigure media={comparison.after} delay={120} className={styles.phone} />
-          </div>
+    <section aria-labelledby={id} className={styles.decision}>
+      <Reveal className={styles.decisionHead}>
+        <p className={styles.kind}>
+          <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span> {decision.kind}
+        </p>
+        <h3 id={id} className={styles.decisionTitle}>
+          {decision.title}
+        </h3>
+      </Reveal>
+      <div className={styles.decisionBody}>
+        <div className={styles.pairs}>
+          {decision.pairs.map((pair) => (
+            <div key={pair.after.id} className={styles.pairPhones}>
+              <div className={styles.side}>
+                <p className={styles.sideLabel}>{t("Previous app")}</p>
+                <CaseFigure media={pair.before} hideCaption className={styles.phone} />
+              </div>
+              <div className={styles.side}>
+                <p className={cx(styles.sideLabel, styles.afterLabel)}>{decision.afterLabel ?? 'Implemented'}</p>
+                <CaseFigure media={pair.after} hideCaption delay={120} className={styles.phone} />
+              </div>
+            </div>
+          ))}
+          {decision.solo && (
+            <div className={styles.solo}>
+              <div className={styles.side}>
+                <p className={cx(styles.sideLabel, styles.afterLabel)}>{decision.solo.label}</p>
+                <CaseFigure media={decision.solo.media} hideCaption className={styles.phone} />
+              </div>
+              <p className={styles.soloCaption}>{decision.solo.caption}</p>
+            </div>
+          )}
         </div>
         <Reveal className={styles.changes}>
-          <h3 id={id} className={styles.comparisonTitle}>
-            {comparison.title}
-          </h3>
-          {comparison.decision && <p className={styles.decision}>{comparison.decision}</p>}
-          <ul>
-            {comparison.changes.map((change) => (
-              <li key={change}>{change}</li>
-            ))}
-          </ul>
-        </Reveal>
-      </section>
-    </Surface>
-  );
-}
-
-/** Before and after the test: two long screens panned together; what was evaluated, the feedback, what changed. */
-function TestPair({ comparison, index }: { comparison: AppComparison; index: number }) {
-  const id = `ga-test-${index}`;
-  return (
-    <section aria-labelledby={id} className={styles.comparisonInner}>
-      <div className={styles.pairPhones}>
-        <div className={styles.side}>
-          <p className={styles.sideLabel}>Before the test</p>
-          <div className={styles.phoneScroll}>
-            <CaseScrollScreen media={comparison.before} ratio="720 / 1560" />
-          </div>
-        </div>
-        <div className={styles.side}>
-          <p className={cx(styles.sideLabel, styles.afterLabel)}>After the test</p>
-          <div className={styles.phoneScroll}>
-            <CaseScrollScreen media={comparison.after} ratio="720 / 1560" />
-          </div>
-        </div>
-      </div>
-      <Reveal className={styles.changes}>
-        <h3 id={id} className={styles.comparisonTitle}>
-          {comparison.title}
-        </h3>
-        <dl className={styles.testFacts}>
-          <div>
-            <dt>Evaluated</dt>
-            <dd>{comparison.evaluated}</dd>
-          </div>
-          <div>
-            <dt>Feedback</dt>
-            <dd>{comparison.feedback}</dd>
-          </div>
-        </dl>
-        <p className={styles.changedLabel}>What changed</p>
-        <ul>
-          {comparison.changes.map((change) => (
-            <li key={change}>{change}</li>
+          <p>{decision.text}</p>
+          {decision.lists.map((list) => (
+            <div key={list.label} className={styles.list}>
+              <p className={styles.smallLabel}>{list.label}</p>
+              <ol>
+                {list.items.map((change) => (
+                  <li key={change}>{change}</li>
+                ))}
+              </ol>
+            </div>
           ))}
-        </ul>
-      </Reveal>
+          {decision.more && <p className={styles.more}>{decision.more}</p>}
+          {decision.evidence && (
+            <div className={styles.evidenceWrap} style={{ width: `min(100%, ${evidenceWidth(decision.evidence.aspectRatio)}px)` }}>
+              <CaseFigure media={decision.evidence} className={styles.evidence} />
+            </div>
+          )}
+        </Reveal>
+      </div>
     </section>
   );
 }

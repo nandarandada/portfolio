@@ -24,7 +24,7 @@ type ChapterNextProps = {
 export function ChapterNext({ eyebrow, headline, body, label, onClick, id = 'chapter-next' }: ChapterNextProps) {
   const headingId = `${id}-heading`;
   return (
-    <GridPanelSection start={4} span={13} centered rowsAround={1} id={id} labelledBy={headingId}>
+    <GridPanelSection start={5} span={18} centered rowsAround={1} id={id} labelledBy={headingId}>
       <div className={styles.teaser}>
         <SectionLabel className={styles.teaserEyebrow}>{eyebrow}</SectionLabel>
         <EditorialHeading id={headingId} text={headline} />

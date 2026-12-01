@@ -4,7 +4,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(64px, calc(var(--cell) * 2.4), 150px);
+  gap: clamp(64px, calc(var(--cell) * 3.2), 150px);
 }
 
 .heading {
@@ -31,6 +31,39 @@
   font-weight: 700;
   font-size: var(--fs-statement);
   line-height: var(--lh-display);
+}
+
+/* From tablet up, the metadata lines start on the same left edge as the serif statement
+   below them (Figma 127:2391 and 128:6830 share one column), rather than being centred */
+@media (min-width: 600px) {
+  /* Figma 127:2391: the lines start 8.6 cells in and run 12 cells wide (393–942 at 1280), so
+     they always end before the grid in the right margin */
+  .lines {
+    align-self: flex-start;
+    margin-left: var(--heading-start);
+    /* symmetric: as much space on the right as the lead leaves on the left (clear of side grids) */
+    max-width: min(34rem, calc(100% - 2 * var(--heading-start)));
+  }
+
+  /* the statement starts on the same edge, a short lead left of the narrow body column */
+  .heading {
+    align-self: flex-start;
+    margin-left: var(--heading-start);
+    max-width: min(var(--measure-statement), calc(100% - var(--heading-start)));
+  }
+}
+
+/* Desktop, where the margin grids show: Figma 127:2391 — the lines start 8.6 cells in and run
+   12 cells wide (393–942 at 1280), so they always end before the grid in the right margin */
+@media (min-width: 1024px) {
+  .lines {
+    margin-left: calc(50% - var(--cell) * 5.4);
+    max-width: calc(var(--cell) * 12.25); /* 12 cells plus the tracking, so line one fits whole */
+  }
+
+  .lines > li {
+    text-wrap: wrap; /* plain greedy breaks, as in Figma */
+  }
 }
 
 @media (max-width: 599px) {

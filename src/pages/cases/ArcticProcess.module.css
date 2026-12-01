@@ -1,0 +1,30 @@
+/* Arctic Arena: the process block added to "Building the identity" (study and concepts).
+   Scoped to this block only; nothing else on the page changes. */
+.process {
+  display: grid;
+  gap: clamp(48px, 6vw, 88px);
+  width: min(100%, 960px);
+  margin-inline: auto;
+}
+
+.block {
+  display: grid;
+  gap: 14px;
+}
+
+.label {
+  font-family: var(--font-ui);
+  font-size: var(--fs-meta);
+  font-weight: 700;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  opacity: var(--opacity-soft);
+}
+
+.note {
+  max-width: 34rem;
+  font-family: var(--font-ui);
+  font-size: var(--fs-caption);
+  line-height: 1.45;
+  opacity: var(--opacity-muted);
+}

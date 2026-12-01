@@ -60,6 +60,7 @@ export function TextReveal({ as: Tag = 'p', text, className, id, delay = 0 }: Te
     const result: string[] = [];
     let top = -Infinity;
     let forceBreak = true;
+    const segmentEnds: number[] = [];
     el.querySelectorAll<HTMLSpanElement>('[data-word]').forEach((span) => {
       const word = span.dataset.word ?? '';
       if (forceBreak || span.offsetTop > top + 2) {
@@ -69,7 +70,18 @@ export function TextReveal({ as: Tag = 'p', text, className, id, delay = 0 }: Te
         result[result.length - 1] += ` ${word}`;
       }
       forceBreak = span.dataset.last === 'true';
+      if (forceBreak) segmentEnds.push(result.length - 1);
     });
+    // No single word alone on the last line of a statement: bring one word down with it.
+    for (const end of segmentEnds) {
+      if (end < 1 || segmentEnds.includes(end - 1)) continue;
+      const last = result[end].split(' ');
+      const prev = result[end - 1].split(' ');
+      if (last.length === 1 && prev.length >= 3) {
+        result[end] = `${prev.pop()} ${result[end]}`;
+        result[end - 1] = prev.join(' ');
+      }
+    }
     setLines(result);
   }, [lines, reduced, ref]);
 

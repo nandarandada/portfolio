@@ -9,6 +9,10 @@
   background: var(--case-base);
   /* a finer grid on case pages: smaller squares than the rest of the site */
   --grid-cols: 28;
+  /* section titles sit a shorter lead left of their text (32px, not 80px), so the title and text
+     read as one block nearer the centre (as the About and Work ending sections) */
+  --heading-lead: clamp(16px, 2.5vw, 32px);
+  --heading-start: max(0px, calc(50% - var(--measure-narrow) / 2 - var(--heading-lead)));
 }
 
 @media (max-width: 1023px) {
@@ -56,6 +60,53 @@
 
 .section {
   padding-block: clamp(96px, 12vw, 180px);
+}
+
+/* Grid style 1 on every case page: the faint grid at both sides, always at least two squares
+   wide, with --grid-gap to the content. Where the screen is too narrow for that next to the
+   1050px column, the column narrows instead (the grid is never dropped). */
+.case .section {
+  --case-side: max(
+    calc(var(--cell) * 2),
+    round(down, calc((100cqw - 1050px) / 2 - var(--grid-gap)), var(--cell))
+  );
+  --container: min(1050px, calc(100cqw - 2 * (var(--case-side) + var(--grid-gap))));
+  --margin-cells: var(--case-side);
+}
+
+/* Phones: no room at the sides; the faint grid runs as a band above and below the content */
+@media (max-width: 599px) {
+  .case .section {
+    --case-side: 0px;
+    --container: 1050px;
+    --margin-cells: 0px;
+  }
+}
+
+.sideGrid {
+  width: var(--case-side) !important;
+}
+
+.bandGrid {
+  display: none;
+}
+
+@media (max-width: 599px) {
+  .sideGrid {
+    display: none;
+  }
+
+  .bandGrid {
+    display: block;
+    left: 0 !important;
+    width: 100% !important;
+    height: max(0px, round(down, calc(var(--band-space, clamp(96px, 12vw, 180px)) - var(--grid-gap)), var(--cell))) !important;
+  }
+
+  .bandBottom {
+    top: auto !important;
+    bottom: 0;
+  }
 }
 
 /* vertical rhythm between the blocks of a chapter */
@@ -109,7 +160,7 @@
 }
 
 .editorial .decisionTitle {
-  font-size: var(--fs-step);
+  font-size: var(--fs-subtitle);
   text-wrap: balance;
 }
 
@@ -205,6 +256,20 @@
   margin-top: clamp(24px, 4vw, 64px);
 }
 
+/* Alignment rule (all pages): the label and heading start a short lead left of the narrow body
+   column, which stays centred on the page; the column keeps its width, so panels behind it too */
+@media (min-width: 600px) {
+  .column:not(.columnWide) {
+    margin-left: var(--heading-start);
+    margin-right: 0;
+  }
+
+  .column:not(.columnWide) > .columnBody {
+    justify-self: start;
+    margin-left: min(var(--heading-lead), calc(50% - var(--measure-narrow) / 2));
+  }
+}
+
 .audiences {
   display: grid;
   gap: clamp(28px, 3vw, 40px);
@@ -249,9 +314,22 @@
 /* The opening column: elements stay left-aligned with each other, and the block as a whole is
    centred on the screen at every width (its width follows its widest line, the title). */
 .heroColumn {
+  /* the opening block (title, details, disciplines, download) sits in the centre of the page:
+     as wide as its title (at least 640px), centred, its text left-aligned; type unchanged */
   width: fit-content;
-  max-width: 100%;
-  margin-inline: auto;
+  min-width: min(100%, 40rem);
+  /* a long one-line title may run wider than the content column, never past the screen */
+  max-width: calc(100vw - 2 * var(--gutter));
+  position: relative;
+  left: 50%;
+  translate: -50% 0;
+  margin-inline: 0;
+}
+
+/* only the title sets the block's width; everything else fills it */
+.heroColumn > :not(h1) {
+  width: 0;
+  min-width: 100%;
 }
 
 .heroColumn .disciplines {
@@ -448,7 +526,7 @@
   max-width: 28rem;
   margin-top: 14px;
   font-family: var(--font-ui);
-  font-size: 0.875rem;
+  font-size: var(--fs-caption);
   line-height: 1.45;
   letter-spacing: var(--tracking-body);
   opacity: var(--opacity-muted);
@@ -598,10 +676,10 @@
 }
 
 .decisionTitle {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: var(--fs-item);
-  line-height: var(--lh-heading);
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: var(--fs-subtitle);
+  line-height: 1.3;
 }
 
 .decisionText {
@@ -825,5 +903,130 @@
   /* the plate number would collide with the guidance at this width; the label keeps the ID */
   .placeholder::after {
     display: none;
+  }
+}
+
+/* ── Download the brand guidelines ──────────────────────────────────── */
+
+.download {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: clamp(24px, 3vw, 36px);
+}
+
+.downloadButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--case-on-accent);
+  font-family: var(--font-ui);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.2s var(--ease-out, ease);
+}
+
+.downloadButton:hover {
+  transform: translateY(-2px);
+}
+
+.downloadButton:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.downloadNote {
+  font-family: var(--font-ui);
+  font-size: var(--fs-caption);
+  opacity: var(--opacity-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .downloadButton {
+    transition: none;
+  }
+}
+
+/* ── Open larger: any screenshot opens in the full-screen viewer ─────── */
+
+.zoomable {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: zoom-in;
+}
+
+.zoomable:focus-visible {
+  outline: 2px solid var(--case-accent, currentColor);
+  outline-offset: 4px;
+}
+
+/* a small round magnifier in the corner: faint at rest, full on hover or focus */
+.zoomMark {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--color-ink);
+  color: var(--color-white);
+  box-shadow: 0 10px 24px -12px rgb(0 0 0 / 0.5);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.zoomable:hover .zoomMark,
+.zoomable:focus-visible .zoomMark {
+  opacity: 1;
+}
+
+/* touch screens have no hover: keep the mark visible */
+@media (hover: none) {
+  .zoomMark {
+    opacity: 0.85;
+  }
+}
+
+/* ── Highlight: a quote or line set like the Figma statements ──────────
+   Libre Baskerville Bold at statement size, on the statement measure (≈464px), starting where
+   the heading starts — so it overhangs the narrow body column it sits in. */
+.highlight {
+  width: min(var(--measure-statement), 100%); /* phones: the column's width */
+  max-width: none;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-statement);
+  line-height: var(--lh-display);
+  text-wrap: pretty;
+}
+
+.highlight figcaption {
+  font-weight: 400;
+}
+
+@media (min-width: 600px) {
+  .highlight {
+    width: min(var(--measure-statement), calc(100vw - 2 * var(--gutter)));
+  }
+
+  .columnBody .highlight {
+    margin-left: calc(-1 * var(--heading-lead));
   }
 }

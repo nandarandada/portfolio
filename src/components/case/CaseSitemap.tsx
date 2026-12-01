@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react';
 import { Reveal } from '../../motion/Reveal';
 import styles from './CaseSitemap.module.css';
+import { t } from '../../i18n/translate';
 
 export type CaseSitemapSection = {
   title: string;
@@ -34,7 +35,7 @@ export function CaseSitemap({ root, sections, groups, caption, label }: CaseSite
       <p className={styles.sectionTitle}>
         {section.title}
         {section.external && (
-          <span className={styles.newTab} aria-label="opens in a new tab">
+          <span className={styles.newTab} aria-label={t("opens in a new tab")}>
             ↗
           </span>
         )}

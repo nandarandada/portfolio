@@ -27,7 +27,7 @@
   background: var(--case-art);
   color: var(--color-white);
   font-weight: 600;
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
   letter-spacing: var(--tracking-body);
 }
 
@@ -111,19 +111,19 @@
   align-items: baseline;
   gap: 8px;
   font-weight: 600;
-  font-size: 1rem;
+  font-size: var(--fs-small);
   letter-spacing: var(--tracking-body);
 }
 
 .newTab {
   color: var(--case-line);
-  font-size: 0.875rem;
+  font-size: var(--fs-caption);
 }
 
 .sectionNote {
   grid-column: 1;
   grid-row: 2;
-  font-size: 0.75rem;
+  font-size: var(--fs-meta);
   font-style: italic;
   color: var(--ink-soft);
 }
@@ -135,7 +135,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 4px 0;
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
   line-height: 1.5;
   letter-spacing: var(--tracking-body);
   color: var(--ink-soft);
@@ -155,7 +155,7 @@
   max-width: 28rem;
   margin-top: clamp(18px, 2.2vw, 28px);
   padding-left: calc(28px + var(--indent));
-  font-size: 0.875rem;
+  font-size: var(--fs-caption);
   line-height: 1.45;
   letter-spacing: var(--tracking-body);
   color: var(--ink-soft);

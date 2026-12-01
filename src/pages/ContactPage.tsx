@@ -16,10 +16,10 @@ import styles from './ContactPage.module.css';
  */
 export function ContactPage() {
   usePageTitle(contactPage.title);
-  const socials = footer.links.filter((link) => !link.href?.startsWith('mailto:'));
+  const socials = footer.links.filter((link) => !link.label.includes('@'));
   return (
     <Section tone="dark" spacing="none" className={styles.page} aria-labelledby="contact-title">
-      <EditorialGridBackground region={{ right: 0, top: 3, width: 9, height: 'full' }} hideBelow="desktop" />
+      <EditorialGridBackground region={{ right: 0, top: 4, width: 12, height: 'full' }} hideBelow="desktop" />
       <Container className={styles.inner}>
         <div className={styles.intro}>
           <DisplayHeading as="h1" id="contact-title" text={contactPage.headline} />
@@ -31,18 +31,15 @@ export function ContactPage() {
         <Reveal delay={350} className={styles.cardWrap}>
           <Surface className={styles.card} snap={1024}>
             <p className={styles.email}>
-              {/* may break before the @, never inside a word */}
-              <TextLink href={`mailto:${contactPage.email}`}>
-                {contactPage.email.split('@')[0]}
-                <wbr />@{contactPage.email.split('@')[1]}
-              </TextLink>
+              {/* plain text, not a link; it may break before the @, never inside a word */}
+              {contactPage.email.split('@')[0]}
+              <wbr />@{contactPage.email.split('@')[1]}
             </p>
             <ul className={styles.socials}>
               {socials.map((link) => (
                 <li key={link.label}>{link.href ? <TextLink href={link.href}>{link.label}</TextLink> : link.label}</li>
               ))}
             </ul>
-            <p className={styles.location}>{contactPage.location}</p>
           </Surface>
         </Reveal>
 

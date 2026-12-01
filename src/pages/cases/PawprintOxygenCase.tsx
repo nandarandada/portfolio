@@ -12,11 +12,15 @@ import {
   CaseSwatches,
   CaseTheme,
 } from '../../components/case/CaseLayout';
-import { CaseFigure, CaseScrollScreen } from '../../components/case/CaseMedia';
+import { CaseFigure } from '../../components/case/CaseMedia';
+import { CaseCredits } from '../../components/case/CaseCredits';
+import { CaseScrollShot } from '../../components/case/CaseScrollShot';
+import { CaseCompare, ScrollDrift } from '../../components/case/CaseMotion';
 import { CaseSitemap } from '../../components/case/CaseSitemap';
 import type { CaseMedia } from '../../content/cases/types';
 import {
   challenge,
+  credits,
   delivery,
   experience,
   pawprintTheme,
@@ -28,6 +32,7 @@ import {
 } from '../../content/cases/pawprintOxygen';
 import caseStyles from '../../components/case/Case.module.css';
 import styles from './PawprintOxygenCase.module.css';
+import { t } from '../../i18n/translate';
 
 const cx = (...names: Array<string | false | undefined>) => names.filter(Boolean).join(' ');
 
@@ -61,7 +66,7 @@ export function PawprintOxygenCase() {
                 ))}
               </Reveal>
               <Reveal delay={300}>
-                <ul className={caseStyles.disciplines} aria-label="Disciplines">
+                <ul className={caseStyles.disciplines} aria-label={t("Disciplines")}>
                   {project.disciplines.map((discipline) => (
                     <li key={discipline}>{discipline}</li>
                   ))}
@@ -70,16 +75,17 @@ export function PawprintOxygenCase() {
               <Reveal delay={400} className={styles.live}>
                 <TextLink href={project.live.href} className={styles.liveLink}>
                   {project.live.label} <span aria-hidden="true">↗</span>
-                  <span className={styles.srOnly}> (opens in a new tab)</span>
+                  <span className={styles.srOnly}>{' '}{t("(opens in a new tab)")}</span>
                 </TextLink>
                 <span className={styles.liveNote}>{project.live.note}</span>
               </Reveal>
-              <div className={styles.heroLead}>
-                <EditorialHeading text={project.headline} className={styles.headline} />
-                <Reveal className={caseStyles.columnBody}>
-                  <BodyText dropCap>{project.body}</BodyText>
-                </Reveal>
-              </div>
+            </div>
+            {/* the lead: headline and opening paragraph in the editorial column (as on Arctic Arena) */}
+            <div className={cx(caseStyles.column, styles.lead)}>
+              <EditorialHeading text={project.headline} className={cx(caseStyles.columnHeading, styles.headline)} />
+              <Reveal className={caseStyles.columnBody}>
+                <BodyText dropCap>{project.body}</BodyText>
+              </Reveal>
             </div>
           </Container>
         </CaseSection>
@@ -114,9 +120,7 @@ export function PawprintOxygenCase() {
           <Container className={cx(caseStyles.stack, styles.tight)}>
             <CaseIntro id="po-strategy" label={strategy.label} heading={strategy.heading} body={strategy.body} />
             <ol className={styles.decisionRows}>
-              <DecisionRow index={0}>
-                <CaseFigure media={strategy.template} className={cx(styles.screen, styles.templateFigure)} />
-              </DecisionRow>
+              <DecisionRow index={0} />
               <DecisionRow index={1}>
                 <div className={styles.sheet}>
                   <CaseSitemap
@@ -132,10 +136,6 @@ export function PawprintOxygenCase() {
                 <CaseFigure media={strategy.steps} className={styles.screen} />
               </DecisionRow>
             </ol>
-            <div className={styles.journey}>
-              <CaseFigure media={strategy.journey} />
-              <p className={styles.aside}>{strategy.journeyNote}</p>
-            </div>
           </Container>
         </CaseSection>
 
@@ -151,40 +151,33 @@ export function PawprintOxygenCase() {
           </Container>
         </CaseSection>
 
-        {/* 05 — The final experience: the purchase first, large and legible, then the rest of the site */}
+        {/* 05 — The final experience: the store, the home page and the vets' pages */}
         <CaseSection tone="base" labelledBy="po-experience">
           <CaseGridLines region={{ left: 0, top: 3, width: 3, height: 5 }} hideBelow="desktop" />
           <Container className={caseStyles.stack}>
             <CaseIntro id="po-experience" label={experience.label} heading={experience.heading} body={experience.body} />
 
-            {/* the product page, where options and information come together */}
-            <div className={styles.galleryWide}>
-              <CaseFigure media={experience.product} className={styles.screen} />
-            </div>
-
-            {/* buying: one row of kits, large enough to read */}
-            <div className={styles.galleryWide}>
-              <CaseFigure media={experience.kits} className={styles.screen} />
-            </div>
-
             <div className={cx(styles.pair, styles.pairReverse)}>
-              <CaseFigure media={experience.storeMobile} className={cx(styles.device, styles.pairPhone)} />
+              <ScrollDrift amount={44} className={styles.pairPhone}>
+                <CaseFigure media={experience.storeMobile} className={styles.device} />
+              </ScrollDrift>
               <CaseFigure media={experience.store} delay={120} className={cx(styles.screen, styles.pairMain)} />
             </div>
 
             <div className={styles.galleryWide}>
-              <CaseScrollScreen media={experience.home} ratio="16 / 10" />
+              <CaseScrollShot media={experience.home} ratio="16 / 10" hint={t("Scroll inside the screen to see the whole page.")} />
             </div>
 
             <div className={styles.pair}>
               <CaseFigure media={experience.vets} className={cx(styles.screen, styles.pairMain)} />
-              <CaseFigure media={experience.vetsMobile} delay={120} className={cx(styles.device, styles.pairPhone)} />
+              <ScrollDrift amount={44} className={styles.pairPhone}>
+                <CaseFigure media={experience.vetsMobile} delay={120} className={styles.device} />
+              </ScrollDrift>
             </div>
 
             {/* the colour and type behind these screens */}
             <section className={styles.styleGuide} aria-label={styleDetails.label}>
               <CaseSwatches label={styleDetails.palette.label} note={styleDetails.palette.note} groups={styleDetails.palette.groups} />
-              <CaseFigure media={styleDetails.styleGuide} />
             </section>
           </Container>
         </CaseSection>
@@ -193,12 +186,17 @@ export function PawprintOxygenCase() {
         <CaseSection tone="paper" grid labelledBy="po-delivery">
           <Container>
             <Surface snap className={styles.block}>
-              <CaseIntro id="po-delivery" label={delivery.label} heading={delivery.heading} body={delivery.body}>
-                <TextLink href={delivery.next.href} className={styles.backLink}>
-                  {delivery.next.label} <span aria-hidden="true">→</span>
-                </TextLink>
-              </CaseIntro>
+              <CaseIntro id="po-delivery" label={delivery.label} heading={delivery.heading} body={delivery.body} />
             </Surface>
+          </Container>
+        </CaseSection>
+
+        {/* Credits: the shared closing block, as on every case */}
+        <CaseSection tone="base" labelledBy="po-credits">
+          <Container>
+            <div className={styles.credits}>
+              <CaseCredits id="po-credits" label={credits.label} items={credits.items} statement={credits.statement} logos={credits.logos} next={credits.next} />
+            </div>
           </Container>
         </CaseSection>
       </div>
@@ -207,10 +205,10 @@ export function PawprintOxygenCase() {
 }
 
 /** One strategic decision: number, title and text beside its supporting visual; rows alternate. */
-function DecisionRow({ index, children }: { index: number; children: ReactNode }) {
+function DecisionRow({ index, children }: { index: number; children?: ReactNode }) {
   const decision = strategy.decisions[index];
   return (
-    <li className={cx(styles.decisionRow, index % 2 === 1 && styles.flipped)}>
+    <li className={cx(styles.decisionRow, index % 2 === 1 && styles.flipped, !children && styles.textOnly)}>
       <Reveal className={styles.decisionText}>
         <span className={styles.decisionNumber} aria-hidden="true">
           {String(index + 1).padStart(2, '0')}
@@ -218,7 +216,7 @@ function DecisionRow({ index, children }: { index: number; children: ReactNode }
         <h3 className={styles.decisionTitle}>{decision.title}</h3>
         <p>{decision.text}</p>
       </Reveal>
-      <div className={styles.decisionVisual}>{children}</div>
+      {children && <div className={styles.decisionVisual}>{children}</div>}
     </li>
   );
 }
@@ -235,11 +233,23 @@ function Comparison({ comparison, index }: { comparison: CaseComparison; index: 
           </h3>
           <p>{comparison.question}</p>
         </header>
-        <div className={styles.options}>
-          {comparison.options.map((media, i) => (
-            <Option key={media.id} media={media} preferred={i === 1} number={i + 1} />
-          ))}
-        </div>
+        {comparison.options[0].aspectRatio === comparison.options[1].aspectRatio ? (
+          // same size: one frame, drag to wipe from option 1 to the preferred option 2
+          <CaseCompare
+            before={comparison.options[1]}
+            after={comparison.options[0]}
+            beforeLabel={t("Option 2 · preferred")}
+            afterLabel={t("Option 1")}
+            label={`${comparison.title}: ${t('drag to compare option 2 (left) with option 1 (right)')}`}
+            className={styles.compare}
+          />
+        ) : (
+          <div className={styles.options}>
+            {comparison.options.map((media, i) => (
+              <Option key={media.id} media={media} preferred={i === 1} number={i + 1} ownFrame={comparison.ownFrame} />
+            ))}
+          </div>
+        )}
         <Reveal as="p" className={styles.finding}>
           <span className={styles.findingMark} aria-hidden="true" />
           {comparison.finding}
@@ -249,14 +259,24 @@ function Comparison({ comparison, index }: { comparison: CaseComparison; index: 
   );
 }
 
-function Option({ media, preferred, number }: { media: CaseMedia; preferred: boolean; number: number }) {
+function Option({
+  media,
+  preferred,
+  number,
+  ownFrame = false,
+}: {
+  media: CaseMedia;
+  preferred: boolean;
+  number: number;
+  ownFrame?: boolean;
+}) {
   return (
     <div className={cx(styles.option, preferred && styles.preferred)}>
       <p className={styles.optionLabel}>
-        Option {number}
-        {preferred && <span className={styles.preferredTag}>Preferred</span>}
+        {t("Option")}{' '}{number}
+        {preferred && <span className={styles.preferredTag}>{t("Preferred")}</span>}
       </p>
-      <CaseFigure media={media} delay={preferred ? 120 : 0} className={styles.screen} />
+      <CaseFigure media={media} delay={preferred ? 120 : 0} className={ownFrame ? styles.framed : styles.screen} />
     </div>
   );
 }

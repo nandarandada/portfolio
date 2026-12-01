@@ -2,20 +2,68 @@ import { useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { usePageTitle } from './usePageTitle';
 import { ChapterTabs, ChapterPanel } from '../components/compositions/ChapterTabs';
-import { aboutTabs, nextChapter, previousChapter, workImages, type AboutTabId } from '../content/about';
+import * as aboutContent from '../content/about';
+import { aboutTabs, nextChapter, previousChapter, type AboutTabId } from '../content/about';
 import { AboutHero } from '../sections/about/AboutHero';
 import { AboutIntroduction } from '../sections/about/AboutIntroduction';
+import { FaqSection } from '../sections/about/me/FaqSection';
 import { PracticeEvolution } from '../sections/about/PracticeEvolution';
 import { CareerTimelineSection } from '../sections/about/me/CareerTimelineSection';
 import { ExperienceWorldMapSection } from '../sections/about/ExperienceWorldMapSection';
-import { ToolsTimelineSection } from '../sections/about/work/ToolsTimelineSection';
 import { ProcessSection } from '../sections/about/work/ProcessSection';
 import { CollaborationSection } from '../sections/about/work/CollaborationSection';
 import { CraftSection } from '../sections/about/work/CraftSection';
+import { ProcessFilm } from '../sections/about/work/ProcessFilm';
 import { ChapterNext } from '../sections/about/ChapterNext';
-import { FullWidthMediaSection } from '../components/compositions/FullWidthMediaSection';
 
 const ID = 'about';
+
+/** Every image path in the About content (both chapters), found by walking the content objects. */
+const IMAGE = /\.(webp|jpe?g|png|avif|gif)$/i;
+const aboutImages = (() => {
+  const found = new Set<string>();
+  const seen = new Set<unknown>();
+  const walk = (value: unknown) => {
+    if (typeof value === 'string') {
+      if (value.startsWith('/') && IMAGE.test(value)) found.add(value);
+      return;
+    }
+    if (!value || typeof value !== 'object' || seen.has(value)) return;
+    seen.add(value);
+    Object.values(value as Record<string, unknown>).forEach(walk);
+  };
+  walk(aboutContent);
+  return [...found];
+})();
+
+/**
+ * Fetch the About photos in the background as soon as the page has drawn, one after another,
+ * so they are already cached (and decoded) when the visitor scrolls to them.
+ */
+function usePreloadImages(srcs: string[]) {
+  useEffect(() => {
+    let cancelled = false;
+    const run = async () => {
+      for (const src of srcs) {
+        if (cancelled) return;
+        const img = new Image();
+        img.decoding = 'async';
+        img.src = src;
+        try {
+          await img.decode();
+        } catch {
+          /* a missing file only skips itself */
+        }
+      }
+    };
+    const idle = (window as Window & { requestIdleCallback?: (cb: () => void) => number }).requestIdleCallback;
+    const id = idle ? idle(() => void run()) : window.setTimeout(() => void run(), 300);
+    return () => {
+      cancelled = true;
+      if (!idle) window.clearTimeout(id);
+    };
+  }, [srcs]);
+}
 const isTab = (value: string | null): value is AboutTabId => aboutTabs.tabs.some((tab) => tab.id === value);
 
 /**
@@ -27,6 +75,7 @@ export function AboutPage() {
   const requested = params.get('tab');
   const selected: AboutTabId = isTab(requested) ? requested : 'me';
   usePageTitle(selected === 'work' ? 'About my work' : 'About');
+  usePreloadImages(aboutImages);
 
   const select = (id: string, focusPanel = false) => {
     if (!isTab(id)) return;
@@ -60,6 +109,7 @@ export function AboutPage() {
         <PracticeEvolution />
         <ExperienceWorldMapSection />
         <CareerTimelineSection />
+        <FaqSection />
         <ChapterNext
           eyebrow={nextChapter.eyebrow}
           headline={nextChapter.headline}
@@ -71,9 +121,7 @@ export function AboutPage() {
 
       <ChapterPanel id="work" idPrefix={ID} selected={selected === 'work'}>
         <ProcessSection />
-        <FullWidthMediaSection media={workImages.process} label="Work in progress" />
-        <ToolsTimelineSection />
-        <FullWidthMediaSection media={workImages.detail} label="Detail" />
+        <ProcessFilm />
         <CraftSection />
         <CollaborationSection />
         <ChapterNext

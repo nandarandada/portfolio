@@ -87,7 +87,7 @@ export function EditorialHero({ headline, statement, tone = 'dark', id }: Editor
   const smallTop = useSmallGridTop(sectionRef, statementRef);
   return (
     <Section ref={sectionRef} tone={tone} spacing="none" className={styles.hero} aria-labelledby={id}>
-      <EditorialGridBackground region={{ left: 13, top: 3, width: 8, height: 'full' }} hideBelow="desktop" drawIn />
+      <EditorialGridBackground region={{ left: 17, top: 4, width: 11, height: 'full' }} hideBelow="desktop" drawIn />
       {smallTop !== null && (
         <EditorialGridBackground region={{ left: 0, top: smallTop, width: 'full', height: 'full' }} drawIn className={styles.smallGrid} />
       )}

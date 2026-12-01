@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { BrowserRouter, matchPath, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, matchPath, Route, Routes, useLocation, useNavigationType } from 'react-router-dom';
 import { SiteHeader } from './components/layout/SiteHeader';
 import { SiteFooter } from './components/layout/SiteFooter';
 import { AboutPage } from './pages/AboutPage';
@@ -9,7 +9,13 @@ import { NotFoundPage, ProjectPage } from './pages/routes';
 import { caseFooterColors, caseStudies } from './pages/cases';
 import { ContactPage } from './pages/ContactPage';
 import { DesignSystemPage } from './pages/DesignSystemPage';
+import { useNoWidows } from './motion/useNoWidows';
+import { LocaleProvider } from './i18n/LocaleContext';
+import { basenameFor, type Locale } from './i18n/translate';
 import styles from './App.module.css';
+import { t } from './i18n/translate';
+
+const getMain = () => document.getElementById('main');
 
 /**
  * Page transitions: the main region is keyed by path, so each route mounts fresh and
@@ -23,14 +29,70 @@ function Shell() {
   const onCase = slug !== undefined && slug in caseStudies;
   const footerColor = onCase ? caseFooterColors[slug] : undefined;
 
+  // A new page opens at the top. Coming back to a page (Back, Forward, or a reload after leaving
+  // it) returns to where the visitor was: the position is kept per path for the session, and
+  // restored once the page is tall enough to reach it.
+  const navigation = useNavigationType();
   useEffect(() => {
-    if (!hash) window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-  }, [pathname, hash]);
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    let frame = 0;
+    const save = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        try {
+          sessionStorage.setItem(`scroll:${pathname}`, String(Math.round(window.scrollY)));
+        } catch {
+          /* storage unavailable: nothing to restore later */
+        }
+      });
+    };
+    window.addEventListener('scroll', save, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', save);
+    };
+  }, [pathname]);
+
+  useEffect(() => {
+    if (hash) return;
+    let saved = 0;
+    if (navigation === 'POP') {
+      try {
+        saved = Number(sessionStorage.getItem(`scroll:${pathname}`)) || 0;
+      } catch {
+        saved = 0;
+      }
+    }
+    if (!saved) {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      return;
+    }
+    // images and sections load in after mount: retry until the page can scroll that far
+    let tries = 0;
+    let timer = 0;
+    const attempt = () => {
+      const reachable = document.documentElement.scrollHeight - window.innerHeight >= saved - 4;
+      window.scrollTo({ top: saved, left: 0, behavior: 'instant' });
+      if (!reachable && tries++ < 40) timer = window.setTimeout(attempt, 100);
+    };
+    attempt();
+    const stop = () => window.clearTimeout(timer);
+    window.addEventListener('wheel', stop, { once: true, passive: true });
+    window.addEventListener('touchstart', stop, { once: true, passive: true });
+    return () => {
+      stop();
+      window.removeEventListener('wheel', stop);
+      window.removeEventListener('touchstart', stop);
+    };
+  }, [pathname, hash, navigation]);
+
+  // no single word alone on the last line of any paragraph, list item or caption
+  useNoWidows(getMain, pathname);
 
   return (
     <>
       <a className="skip-link" href="#main">
-        Skip to content
+        {t("Skip to content")}
       </a>
       <SiteHeader />
       <main id="main" key={pathname} className={styles.page}>
@@ -49,10 +111,16 @@ function Shell() {
   );
 }
 
-export function App() {
+export function App({ initialLocale }: { initialLocale: Locale }) {
+  // each language is the same site under its own prefix; the router base carries it, so every
+  // internal link and navigation stays in the chosen language. Switching remounts the router.
   return (
-    <BrowserRouter>
-      <Shell />
-    </BrowserRouter>
+    <LocaleProvider initial={initialLocale}>
+      {(locale) => (
+        <BrowserRouter key={locale} basename={basenameFor(locale) || undefined}>
+          <Shell />
+        </BrowserRouter>
+      )}
+    </LocaleProvider>
   );
 }

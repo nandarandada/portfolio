@@ -15,8 +15,8 @@ export function HomePage() {
       <HomeHero />
       <HomeManifesto />
       <ExpertiseStrip />
-      <SelectedWork />
       <CaprichoStatement />
+      <SelectedWork />
       <PracticeOverview />
       <PreviousCollaborations />
     </>

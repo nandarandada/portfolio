@@ -37,6 +37,7 @@ export const project = {
   meta: [
     // The partnership and the role are stated in the body text below, so they aren't repeated here.
     { label: 'Project type', value: 'Freelance collaboration' },
+    { label: 'Country', value: 'Norway, with digital content strategy support from India' },
     { label: 'Year', value: '2021' },
   ] satisfies CaseMetaItem[],
   disciplines: ['Brand identity', 'Information architecture', 'UI design', 'Design system'],
@@ -59,13 +60,14 @@ export const challenge = {
   heading: 'A new event, for players and partners.',
   body: [
     'The client needed an energetic brand and a website for an event no one had seen yet. The brief asked for something informal and modern, rooted in the Arctic, appealing to young players and strong enough for merchandise.',
+    'The website was to be the permanent home of the brand and its community: the event, its story, Svalbard, the channels, the sponsors, a blog and the shop. Registration, tickets and schedules were planned for separate microsites, one per edition, outside this project.',
   ],
   audiences: [
     { title: 'Players', text: 'What is it, when is it, and where can I follow it?' },
     { title: 'Partners', text: 'Why take part, and what makes this event different?' },
-    // REVIEW: "hold more than one edition" reads the event page (labelled 2021, with games,
-    // teams and winners) as an archive. Confirm that this was the intent.
-    { title: 'Every year', text: 'An annual event, so the site had to hold more than one edition.' },
+    // The client brief separates the permanent site from annual microsites (registration,
+    // tickets, schedules); the microsites were not designed in this project.
+    { title: 'Every year', text: 'An annual event: each edition was to get its own microsite, while the main site keeps them all.' },
   ] satisfies CaseDecision[],
   /** Personality words listed in the client's briefing deck. */
   brief: {
@@ -316,21 +318,26 @@ export const experience = {
       { title: 'Business', external: true, note: 'For partners', pages: ['Why participate', 'Why special', 'Games', 'Contact us'] },
     ] satisfies CaseSitemapSection[],
   },
-  // Each decision is visible in the sitemap, the final screens or the Figma documentation. Reasons
-  // behind them are not documented, so they are described rather than explained. Further notes
-  // (streams, social channels, hover states) live in the screen navigator.
+  // Each decision answers a requirement of the client's website brief and is visible in the
+  // sitemap, the final screens or the Figma documentation. The brief records intentions, not
+  // delivered features: a newsletter, mentioned there, does not appear in the designs and is not
+  // claimed. Further notes (streams, social channels, hover states) live in the screen navigator.
   decisions: [
     {
       title: 'Two audiences, two paths',
-      text: 'Players follow the event, the streams and the news. Partners get their own page: why take part, what makes the event special, and a direct contact.',
+      text: 'Gamers and fans follow the event, the streams and the news. Brands interested in sponsorship get their own area, opened from Join us: why take part, what makes the event special, and a direct contact.',
+    },
+    {
+      title: 'One place for every channel',
+      text: 'The client saw the site as the index of Arctic Arena’s digital presence. The home page brings the live Twitch streams and every channel together, Discord, Twitter, YouTube, Facebook and Instagram, so visitors can follow the event where they already are.',
     },
     {
       title: 'Built for every edition',
-      text: 'Each edition has its own page, labelled by year, with its games, teams and winners. The side navigation grows with them: more editions, more dots.',
+      text: 'The permanent site keeps one page per edition, labelled by year, with its games, teams and winners, and the side navigation grows with them. Registration and tickets were left to the yearly microsites.',
     },
     {
-      title: 'Expressive, then clear',
-      text: 'Each page opens with a bold branded hero, then settles into framed blocks, section names in the margin, and a fixed marker of where you are.',
+      title: 'Designing for the polar night',
+      text: 'The client asked for a dark site, inspired by the polar night and the northern lights, with bright colour against the dark and less clutter than the gaming sites they disliked. The pages answer with the brand’s deep purple, aurora imagery, yellow and pink for actions, and calm framed blocks under each bold hero.',
     },
   ] satisfies CaseDecision[],
   documentation: {
@@ -419,4 +426,31 @@ export const logoStages = {
       place: { left: 0, top: 0, width: 100 },
     },
   ] satisfies CaseLogoStage[],
+};
+
+/** The process behind the emblem, from the original decks: the grouped study, then the three concepts. */
+const processShot = (id: string, title: string, file: string, alt: string): CaseMedia => ({
+  id,
+  title,
+  type: 'image',
+  src: `${dir}/process/${file}`,
+  alt,
+  aspectRatio: '1600 / 1131',
+});
+
+export const identityProcess = {
+  studyLabel: 'The study: references grouped by topic',
+  studyNote: 'Other brands, grouped in the Initial Study so the client could say which styles fit. Not my work.',
+  study: [
+    { name: 'Championships', media: processShot('AA-P1', 'Championships', 'study-championships.webp', 'Initial Study slide: championship logos, with their similarities, differences and main colours.') },
+    { name: 'Esports teams', media: processShot('AA-P2', 'Official esports teams', 'study-teams.webp', 'Initial Study slide: official esports team logos — flat design, traditional symbol and name.') },
+    { name: 'Common styles', media: processShot('AA-P3', 'Common styles', 'study-styles.webp', 'Initial Study slide: the common styles across the references — blazons, letters of the name used as symbols, highlighted titles.') },
+  ],
+  conceptsLabel: 'Three concepts',
+  conceptsNote: 'The first concept was chosen and became the emblem below.',
+  concepts: [
+    { name: 'Concept 1 · chosen', media: processShot('AA-P4', 'First concept', 'concept-1.webp', 'First concept: two A’s as a mountain emblem with “Arctic Arena”, inside a ring of pink and yellow dots like an aurora.') },
+    { name: 'Concept 2', media: processShot('AA-P5', 'Second concept', 'concept-2.webp', 'Second concept: two overlapping A’s in an aurora gradient above “Arctic Arena”.') },
+    { name: 'Concept 3', media: processShot('AA-P6', 'Third concept', 'concept-3.webp', 'Third concept: a house-shaped A in a pink-to-orange gradient beside “Arctic Arena”.') },
+  ],
 };

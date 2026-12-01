@@ -1,0 +1,787 @@
+{
+ "0": [
+  "Para quién era",
+  "Para quem era",
+  "Für wen es war"
+ ],
+ "1": [
+  "Tres tipos de tejedores.",
+  "Três tipos de tricoteiros.",
+  "Drei Arten von Strickenden."
+ ],
+ "2": [
+  "El proyecto definió tres grupos para los que diseñar. Cada uno necesita algo ligeramente distinto de la misma tienda.",
+  "O projeto definiu três grupos para quem desenhar. Cada um precisa de algo um pouco diferente da mesma loja.",
+  "Das Projekt benannte drei Gruppen, für die gestaltet wurde. Jede braucht etwas leicht anderes vom selben Shop."
+ ],
+ "3": [
+  "Amantes del tejido",
+  "Amantes de tricô",
+  "Strickbegeisterte"
+ ],
+ "4": [
+  "Tejer es su afición y les importan los productos de buena calidad.",
+  "Tricô é o hobby deles, e eles se importam com produtos de boa qualidade.",
+  "Stricken ist ihr Hobby, und ihnen sind hochwertige Produkte wichtig."
+ ],
+ "5": [
+  "Profesionales",
+  "Profissionais",
+  "Profis"
+ ],
+ "6": [
+  "Venden productos de tejido y buscan calidad y variedad.",
+  "Vendem produtos de tricô e querem qualidade e variedade.",
+  "Sie verkaufen Strickprodukte und wollen Qualität und Auswahl."
+ ],
+ "7": [
+  "Nuevos tejedores",
+  "Novos tricoteiros",
+  "Neue Strickende"
+ ],
+ "8": [
+  "Están aprendiendo a tejer y quieren encontrar todo lo que necesitan para empezar.",
+  "Estão aprendendo a tricotar e querem encontrar tudo de que precisam para começar.",
+  "Sie lernen gerade stricken und wollen alles finden, was sie für den Anfang brauchen."
+ ],
+ "9": [
+  "Como amante del tejido, quiero un lugar donde comprar productos de tejido para tener todo lo que necesito para practicar sin salir de casa.",
+  "Como amante de tricô, quero um lugar onde comprar produtos de tricô para ter tudo de que preciso para praticar sem sair de casa.",
+  "Als strickbegeisterter Mensch möchte ich einen Ort, an dem ich Strickprodukte kaufen kann, damit ich alles zum Üben habe, ohne das Haus zu verlassen."
+ ],
+ "10": [
+  "La historia de usuario de la que partió el trabajo",
+  "A história de usuário de onde o trabalho partiu",
+  "Die User Story, von der die Arbeit ausging"
+ ],
+ "11": [
+  "Lana",
+  "Lã",
+  "Garn"
+ ],
+ "12": [
+  "Primer plano de lana amarilla y blanca: la foto que abre la landing page.",
+  "Close de lã amarela e branca: a foto que abre a landing page.",
+  "Nahaufnahme von gelbem und weißem Garn: das Foto, das die Landingpage eröffnet."
+ ],
+ "13": [
+  "La fotografía de la marca, tal como abre la landing page.",
+  "A fotografia da marca, como abre a landing page.",
+  "Die Fotografie der Marke, wie sie die Landingpage eröffnet."
+ ],
+ "14": [
+  "Ovillos",
+  "Novelos",
+  "Wollknäuel"
+ ],
+ "15": [
+  "Una fila de ovillos de The Lanners en gris, rosa, amarillo y blanco, cada uno con su etiqueta.",
+  "Uma fileira de novelos da The Lanners em cinza, rosa, amarelo e branco, cada um com sua etiqueta.",
+  "Eine Reihe The-Lanners-Knäuel in Grau, Rosa, Gelb und Weiß, jedes mit seinem Etikett."
+ ],
+ "16": [
+  "La fotografía de producto en torno a la que se construyó la tienda.",
+  "A fotografia de produto em torno da qual a loja foi construída.",
+  "Die Produktfotografie, um die herum der Shop gebaut wurde."
+ ],
+ "17": [
+  "Aplicar la marca",
+  "Aplicando a marca",
+  "Die Marke anwenden"
+ ],
+ "18": [
+  "Una identidad, llevada a una web.",
+  "Uma identidade, traduzida em um site.",
+  "Eine Identität, in eine Website übersetzt."
+ ],
+ "19": [
+  "El logotipo, los colores y la fotografía venían del cliente. Mi parte fue hacerlos funcionar en pantalla: una paleta para la interfaz, tipografía, espaciados y componentes que siguen siendo reconocibles del móvil a una pantalla ancha.",
+  "O logotipo, as cores e a fotografia vieram do cliente. Minha parte foi fazê-los funcionar na tela: uma paleta para a interface, tipografia, espaçamentos e componentes que continuam reconhecíveis do celular a uma tela larga.",
+  "Logo, Farben und Fotografie kamen vom Kunden. Mein Teil war, sie auf dem Bildschirm funktionieren zu lassen: eine Palette für die Oberfläche, Schrift, Abstände und Komponenten, die vom Smartphone bis zum breiten Bildschirm wiedererkennbar bleiben."
+ ],
+ "20": [
+  "Cada color de marca en dos intensidades, más una escala de grises para el texto y las líneas.",
+  "Cada cor da marca em duas intensidades, mais uma escala de cinzas para texto e linhas.",
+  "Jede Markenfarbe in zwei Stärken, dazu eine Graustufenskala für Text und Linien."
+ ],
+ "28": [
+  "Tipografía",
+  "Tipografia",
+  "Typografie"
+ ],
+ "29": [
+  "Una familia, Acumin Wide, en una escala corta. Aquí se muestra en Archivo Expanded, en lugar de Acumin Wide; tamaños y espaciados según la guía de estilo.",
+  "Uma família, Acumin Wide, em uma escala curta. Aqui aparece em Archivo Expanded, no lugar da Acumin Wide; tamanhos e espaçamentos conforme o guia de estilo.",
+  "Eine Familie, Acumin Wide, in einer kurzen Skala. Hier in Archivo Expanded gesetzt, stellvertretend für Acumin Wide; Größen und Abstände laut Styleguide."
+ ],
+ "40": [
+  "Colecciones, en color",
+  "Coleções, em cor",
+  "Kollektionen in Farbe"
+ ],
+ "41": [
+  "Colecciones: las cuatro lanas, cada una sobre su propia forma de color: rojo, amarillo, rosa y verde.",
+  "Coleções: as quatro lãs, cada uma sobre sua forma colorida — vermelho, amarelo, rosa e verde.",
+  "Kollektionen: die vier Garne, jedes auf seiner eigenen Farbform – Rot, Gelb, Rosa und Grün."
+ ],
+ "42": [
+  "En la interfaz: las formas de las colecciones en el rojo, amarillo, rosa y verde de la marca.",
+  "Na interface: as formas das coleções no vermelho, amarelo, rosa e verde da marca.",
+  "In der Oberfläche: die Kollektionsformen im Rot, Gelb, Rosa und Grün der Marke."
+ ],
+ "43": [
+  "Introducción",
+  "Introdução",
+  "Einleitung"
+ ],
+ "44": [
+  "La introducción de la landing page en mayúsculas anchas y en negrita: “Descubre la vida slow y conéctate con el placer de hacer prendas con tus propias manos…”",
+  "A introdução da landing page em maiúsculas largas e em negrito: “Descubre la vida slow y conéctate con el placer de hacer prendas con tus propias manos…”",
+  "Die Einleitung der Landingpage in fetten, breiten Großbuchstaben: „Descubre la vida slow y conéctate con el placer de hacer prendas con tus propias manos…“"
+ ],
+ "45": [
+  "En la interfaz: la introducción de la landing page, con el estilo de titular.",
+  "Na interface: a introdução da landing page, no estilo de título.",
+  "In der Oberfläche: die Einleitung der Landingpage im Headline-Stil."
+ ],
+ "46": [
+  "El logotipo",
+  "O logotipo",
+  "Das Logo"
+ ],
+ "47": [
+  "El logotipo, proporcionado por el cliente: un logotipo en arco sobre agujas de tejer cruzadas.",
+  "O logotipo, fornecido pelo cliente: uma palavra em arco sobre agulhas de tricô cruzadas.",
+  "Das Logo, vom Kunden geliefert: eine gebogene Wortmarke über gekreuzten Stricknadeln."
+ ],
+ "48": [
+  "Guía de estilo: prueba los componentes",
+  "Guia de estilo: experimente os componentes",
+  "Styleguide – die Komponenten ausprobieren"
+ ],
+ "57": [
+  "Reconstruido a partir de la guía de estilo: el menú de colecciones, el botón en sus estados normal e inactivo, y el campo con foco y con error. En Archivo Expanded, en lugar de la Acumin Wide de la marca. Nada de lo que escribas sale de esta página.",
+  "Reconstruído a partir do guia de estilo: o menu de coleções, o botão nos estados padrão e inativo, e o campo em foco e com erro. Em Archivo Expanded, no lugar da Acumin Wide da marca. Nada do que você digitar sai desta página.",
+  "Aus dem Styleguide nachgebaut: das Kollektionsmenü, der Button im Standard- und inaktiven Zustand und das Feld im Fokus und mit Fehler. In Archivo Expanded statt der Acumin Wide der Marke. Nichts, was Sie eingeben, verlässt diese Seite."
+ ],
+ "58": [
+  "Las cuatro colecciones",
+  "As quatro coleções",
+  "Die vier Kollektionen"
+ ],
+ "59": [
+  "Cada colección tiene su propia forma de color, de la paleta de la marca. Banners del archivo de diseño del e-commerce.",
+  "Cada coleção tem sua própria forma colorida, da paleta da marca. Banners do arquivo de design do e-commerce.",
+  "Jede Kollektion hat ihre eigene Farbform aus der Markenpalette. Banner aus der E-Commerce-Designdatei."
+ ],
+ "60": [
+  "Serendipity: un ovillo rojo sobre una forma de cinta roja, con el nombre de la colección.",
+  "Serendipity: um novelo vermelho sobre uma forma de fita vermelha, com o nome da coleção.",
+  "Serendipity: ein rotes Knäuel auf einer roten Bandform, mit dem Kollektionsnamen."
+ ],
+ "61": [
+  "Effortless: un ovillo verde oscuro sobre una ola amarilla, con el nombre de la colección.",
+  "Effortless: um novelo verde-escuro sobre uma onda amarela, com o nome da coleção.",
+  "Effortless: ein dunkelgrünes Knäuel auf einer gelben Welle, mit dem Kollektionsnamen."
+ ],
+ "62": [
+  "Flowing: un ovillo amarillo sobre una curva rosa, con el nombre de la colección.",
+  "Flowing: um novelo amarelo sobre uma curva rosa, com o nome da coleção.",
+  "Flowing: ein gelbes Knäuel auf einer rosa Kurve, mit dem Kollektionsnamen."
+ ],
+ "63": [
+  "Limerence: un ovillo azul marino sobre una curva verde, con el nombre de la colección.",
+  "Limerence: um novelo azul-marinho sobre uma curva verde, com o nome da coleção.",
+  "Limerence: ein marineblaues Knäuel auf einer grünen Kurve, mit dem Kollektionsnamen."
+ ],
+ "64": [
+  "The Lanners era cliente de Oowlish. Trabajé en el proyecto como parte del equipo de Oowlish. La identidad de marca la proporcionó el cliente.",
+  "A The Lanners era cliente da Oowlish. Trabalhei no projeto como parte do time da Oowlish. A identidade de marca foi fornecida pelo cliente.",
+  "The Lanners war Kunde von Oowlish. Ich arbeitete als Teil des Oowlish-Teams an dem Projekt. Die Markenidentität stellte der Kunde bereit."
+ ],
+ "65": [
+  "La landing page",
+  "A landing page",
+  "Die Landingpage"
+ ],
+ "67": [
+  "La landing page aprobada, escrita en español. Abre con la propia lana, presenta la idea slow y artesanal de la marca y da a cada colección su propia forma de comprar.",
+  "A landing page aprovada, escrita em espanhol. Ela abre com a própria lã, apresenta a ideia slow e artesanal por trás da marca e dá a cada coleção sua própria forma de compra.",
+  "Die freigegebene Landingpage, auf Spanisch geschrieben. Sie beginnt mit dem Garn selbst, stellt die langsame, handgemachte Idee hinter der Marke vor und gibt jeder Kollektion ihren eigenen Weg zum Kauf."
+ ],
+ "68": [
+  "Aprobada · implementada en parte",
+  "Aprovada · implementada em parte",
+  "Freigegeben · teilweise umgesetzt"
+ ],
+ "69": [
+  "Landing page, escritorio, página entera",
+  "Landing page, desktop, página inteira",
+  "Landingpage, Desktop, ganze Seite"
+ ],
+ "70": [
+  "La landing page entera en escritorio: la foto de bienvenida, un breve manifiesto, cuatro lanas de colección con botones Comprar, una franja de vídeo, el alta a la newsletter, el feed de Instagram y el pie.",
+  "A landing page inteira no desktop: a foto de boas-vindas, um manifesto curto, quatro lãs de coleção com botões Comprar, uma faixa de vídeo, o cadastro na newsletter, o feed do Instagram e o rodapé.",
+  "Die ganze Landingpage auf dem Desktop: das Begrüßungsfoto, ein kurzes Manifest, vier Kollektionsgarne mit Comprar-Buttons, ein Videoband, die Newsletter-Anmeldung, der Instagram-Feed und der Footer."
+ ],
+ "71": [
+  "Landing page, móvil, página entera",
+  "Landing page, mobile, página inteira",
+  "Landingpage, mobil, ganze Seite"
+ ],
+ "72": [
+  "La misma landing page en un móvil, apilada: las colecciones una debajo de otra, cada una con su botón Comprar.",
+  "A mesma landing page no celular, empilhada: as coleções uma abaixo da outra, cada uma com seu botão Comprar.",
+  "Dieselbe Landingpage auf dem Smartphone, gestapelt: die Kollektionen untereinander, jede mit ihrem Comprar-Button."
+ ],
+ "73": [
+  "De cerca",
+  "De perto",
+  "Aus der Nähe"
+ ],
+ "74": [
+  "Colecciones, escritorio",
+  "Coleções, desktop",
+  "Kollektionen, Desktop"
+ ],
+ "75": [
+  "Colecciones: cuatro lanas —Serendipity, Effortless, Flowing y Limerence—, cada una con un botón negro Comprar.",
+  "Colecciones: quatro lãs — Serendipity, Effortless, Flowing e Limerence —, cada uma com um botão preto Comprar.",
+  "Colecciones: vier Garne – Serendipity, Effortless, Flowing und Limerence –, jedes mit einem schwarzen Comprar-Button."
+ ],
+ "76": [
+  "Colecciones, móvil",
+  "Coleções, mobile",
+  "Kollektionen, mobil"
+ ],
+ "77": [
+  "Las mismas colecciones en un móvil: Serendipity y Effortless apiladas, cada una con un botón Comprar a todo el ancho.",
+  "As mesmas coleções no celular: Serendipity e Effortless empilhadas, cada uma com um botão Comprar na largura toda.",
+  "Dieselben Kollektionen auf dem Smartphone: Serendipity und Effortless gestapelt, jede mit einem Comprar-Button in voller Breite."
+ ],
+ "78": [
+  "Navegación por colecciones: cuatro lanas una junto a otra en escritorio; en un móvil se apilan, cada una con un botón a todo el ancho.",
+  "Navegação por coleções: quatro lãs lado a lado no desktop; no celular elas se empilham, cada uma com um botão na largura toda.",
+  "Kollektionsnavigation: vier Garne nebeneinander auf dem Desktop; auf dem Smartphone gestapelt, jedes mit einem Button in voller Breite."
+ ],
+ "79": [
+  "Newsletter",
+  "Newsletter",
+  "Newsletter"
+ ],
+ "80": [
+  "La franja de la newsletter: “Déjanos tu correo y entérate de nuestras novedades antes que nadie”, un campo de correo y un botón Suscribir, enmarcados por dos trazos de lana.",
+  "A faixa da newsletter: “Déjanos tu correo y entérate de nuestras novedades antes que nadie”, um campo de e-mail e um botão Suscribir, emoldurados por dois traços de lã.",
+  "Das Newsletter-Band: „Déjanos tu correo y entérate de nuestras novedades antes que nadie“, ein E-Mail-Feld und ein Suscribir-Button, gerahmt von zwei Garnstrichen."
+ ],
+ "81": [
+  "La newsletter, enmarcada por los trazos de lana de la marca.",
+  "A newsletter, emoldurada pelos traços de lã da marca.",
+  "Der Newsletter, gerahmt von den Garnstrichen der Marke."
+ ],
+ "82": [
+  "Páginas de patrones",
+  "Páginas de receitas",
+  "Seiten für Strickanleitungen"
+ ],
+ "83": [
+  "El mismo archivo de diseño contiene páginas para los patrones de tejido: un catálogo filtrado por colección y nivel, y una página de patrón con un botón de descarga y los materiales que necesita.",
+  "O mesmo arquivo de design tem páginas para as receitas de tricô: um catálogo filtrado por coleção e nível, e uma página de receita com botão de download e os materiais necessários.",
+  "Dieselbe Designdatei enthält Seiten für die Strickanleitungen: einen nach Kollektion und Niveau gefilterten Katalog und eine Anleitungsseite mit Download-Button und den benötigten Materialien."
+ ],
+ "84": [
+  "Catálogo de patrones",
+  "Catálogo de receitas",
+  "Anleitungskatalog"
+ ],
+ "85": [
+  "El catálogo de patrones: pestañas para las cuatro colecciones y Todo, un botón Filtros y tarjetas de patrones —un vestido trenzado, una blusa trenzada, una chaqueta infantil y una bufanda gigante—, cada una con su nivel.",
+  "O catálogo de receitas: abas para as quatro coleções e Todo, um botão Filtros e cards de receitas — um vestido trançado, uma blusa trançada, um casaco infantil e um cachecol gigante —, cada um com seu nível.",
+  "Der Anleitungskatalog: Tabs für die vier Kollektionen und Todo, ein Filtros-Button und Anleitungskarten – ein Zopfkleid, eine Zopfbluse, eine Kinderjacke und ein Riesenschal –, jeweils mit Niveau."
+ ],
+ "86": [
+  "Página de patrón",
+  "Página de receita",
+  "Anleitungsseite"
+ ],
+ "87": [
+  "Una página de patrón: fotos de un vestido trenzado verde, su nivel, un botón Descargar, los detalles y los materiales necesarios, y más patrones debajo.",
+  "Uma página de receita: fotos de um vestido trançado verde, seu nível, um botão Descargar, os detalhes e os materiais necessários, e mais receitas abaixo.",
+  "Eine Anleitungsseite: Fotos eines grünen Zopfkleids, sein Niveau, ein Descargar-Button, die Details und die benötigten Materialien, darunter weitere Anleitungen."
+ ],
+ "88": [
+  "Aprendizajes para la siguiente versión.",
+  "Aprendizados para a próxima versão.",
+  "Lehren für die nächste Version."
+ ],
+ "89": [
+  "Recomendaciones que el proyecto anotó tras la primera versión: aprendizajes de diseño, no resultados medidos.",
+  "Recomendações que o projeto registrou depois da primeira versão — aprendizados de design, não resultados medidos.",
+  "Empfehlungen, die das Projekt nach der ersten Version festhielt – Design-Erkenntnisse, keine gemessenen Ergebnisse."
+ ],
+ "90": [
+  "Menos en la página de inicio",
+  "Menos na página inicial",
+  "Weniger auf der Startseite"
+ ],
+ "91": [
+  "Reducir la página de inicio a menos secciones.",
+  "Reduzir a página inicial a menos seções.",
+  "Die Startseite auf weniger Abschnitte reduzieren."
+ ],
+ "92": [
+  "Productos antes que la empresa",
+  "Produtos antes da empresa",
+  "Produkte vor dem Unternehmen"
+ ],
+ "93": [
+  "Dar más espacio a los productos que al contenido sobre la empresa.",
+  "Dar mais espaço aos produtos do que ao conteúdo Sobre.",
+  "Den Produkten mehr Raum geben als den Inhalten über das Unternehmen."
+ ],
+ "94": [
+  "Un alta más sencilla",
+  "Um cadastro mais simples",
+  "Eine einfachere Anmeldung"
+ ],
+ "95": [
+  "Simplificar la sección de la newsletter.",
+  "Simplificar a seção da newsletter.",
+  "Den Newsletter-Bereich vereinfachen."
+ ],
+ "96": [
+  "Organizar la experiencia",
+  "Organizando a experiência",
+  "Das Erlebnis ordnen"
+ ],
+ "97": [
+  "El orden antes que los píxeles.",
+  "Ordem antes dos pixels.",
+  "Ordnung vor Pixeln."
+ ],
+ "98": [
+  "Antes de cualquier pantalla, comparé otras tiendas de tejido para ver qué secciones necesita una página de inicio, en qué orden y qué puede esperar a otras páginas.",
+  "Antes de qualquer tela, comparei outras lojas de tricô para ver quais seções uma página inicial precisa, em que ordem e o que pode ficar para outras páginas.",
+  "Vor jedem Screen verglich ich andere Strickshops, um zu sehen, welche Abschnitte eine Startseite braucht, in welcher Reihenfolge und was auf andere Seiten warten kann."
+ ],
+ "99": [
+  "Competidores y referencias",
+  "Concorrentes e referências",
+  "Wettbewerber und Referenzen"
+ ],
+ "100": [
+  "Un collage de webs de otras tiendas de tejido y manualidades, en escritorio y móvil, reunidas como referencias.",
+  "Uma colagem de sites de outras lojas de tricô e artesanato, desktop e mobile, reunidos como referências.",
+  "Eine Collage der Websites anderer Strick- und Handarbeitsshops, Desktop und mobil, als Referenzen gesammelt."
+ ],
+ "101": [
+  "Otras tiendas de tejido, reunidas como referencias. No es trabajo de The Lanners.",
+  "Outras lojas de tricô, reunidas como referências. Não é trabalho da The Lanners.",
+  "Andere Strickshops, als Referenzen gesammelt. Nicht die Arbeit von The Lanners."
+ ],
+ "102": [
+  "Planificación con pósits",
+  "Planejamento com post-its",
+  "Planung mit Post-its"
+ ],
+ "103": [
+  "Una foto de papel sobre una mesa de madera: pósits para Banner, Productos destacados, Filtro favorito, Colecciones y Redes sociales junto a dos maquetas de móvil dibujadas a mano, con un bolígrafo.",
+  "Uma foto de papel sobre uma mesa de madeira: post-its para Banner, Produtos em destaque, Filtro favorito, Coleções e Redes sociais ao lado de dois layouts de celular desenhados à mão, com uma caneta.",
+  "Ein Foto von Papier auf einem Holztisch: Post-its für Banner, Featured Products, Lieblingsfilter, Kollektionen und Social Media neben zwei handgezeichneten Smartphone-Layouts, mit einem Stift."
+ ],
+ "104": [
+  "Pósits para cada bloque, movidos junto a maquetas bocetadas mientras se comparaban los competidores.",
+  "Post-its para cada bloco, movidos ao lado de layouts esboçados enquanto os concorrentes eram comparados.",
+  "Post-its für jeden Block, neben skizzierten Layouts verschoben, während die Wettbewerber verglichen wurden."
+ ],
+ "105": [
+  "Cada sección era un pósit. Moverlos junto a las páginas de los competidores facilitaba comparar secuencias y anotarlas, en papel, antes de comprometerse con una maquetación.",
+  "Cada seção era um post-it. Movê-los ao lado das páginas dos concorrentes facilitava comparar sequências e anotá-las, no papel, antes de se comprometer com um layout.",
+  "Jeder Abschnitt war ein Post-it. Sie neben die Seiten der Wettbewerber zu legen, machte es leicht, Reihenfolgen zu vergleichen und auf Papier zu annotieren, bevor ein Layout festgelegt wurde."
+ ],
+ "106": [
+  "El orden de la página de inicio",
+  "A ordem da página inicial",
+  "Die Reihenfolge der Startseite"
+ ],
+ "107": [
+  "Categorías",
+  "Categorias",
+  "Kategorien"
+ ],
+ "108": [
+  "Productos",
+  "Produtos",
+  "Produkte"
+ ],
+ "109": [
+  "Las preguntas detrás",
+  "As perguntas por trás",
+  "Die Fragen dahinter"
+ ],
+ "110": [
+  "¿Quiénes son los competidores?",
+  "Quem são os concorrentes?",
+  "Wer sind die Wettbewerber?"
+ ],
+ "111": [
+  "¿Qué secciones son imprescindibles en la página de inicio?",
+  "Quais seções são essenciais na página inicial?",
+  "Welche Abschnitte sind auf der Startseite unverzichtbar?"
+ ],
+ "112": [
+  "¿Cuál es el orden? ¿Qué quiere ver el público?",
+  "Qual é a ordem? O que o público quer ver?",
+  "Welche Reihenfolge? Was will die Zielgruppe sehen?"
+ ],
+ "113": [
+  "¿Qué tenemos que priorizar?",
+  "O que precisamos priorizar?",
+  "Was müssen wir priorisieren?"
+ ],
+ "114": [
+  "¿Qué contenido pasa a otras páginas?",
+  "Que conteúdo vai para outras páginas?",
+  "Welche Inhalte wandern auf andere Seiten?"
+ ],
+ "115": [
+  "Rebajas",
+  "Promoções",
+  "Sale"
+ ],
+ "116": [
+  "Página de rebajas",
+  "Página de promoções",
+  "Sale-Seite"
+ ],
+ "117": [
+  "Perfil",
+  "Perfil",
+  "Profil"
+ ],
+ "118": [
+  "Iniciar sesión / registro",
+  "Entrar / cadastro",
+  "Anmelden / Registrieren"
+ ],
+ "119": [
+  "Compras",
+  "Compras",
+  "Käufe"
+ ],
+ "120": [
+  "Información personal",
+  "Informações pessoais",
+  "Persönliche Daten"
+ ],
+ "121": [
+  "Ajustes",
+  "Configurações",
+  "Einstellungen"
+ ],
+ "122": [
+  "Una estructura jerárquica, de la página de inicio a las páginas principales. La rama del perfil pertenece a la fase de e-commerce.",
+  "Uma estrutura hierárquica, da página inicial às páginas principais. O ramo do perfil pertence à etapa de e-commerce.",
+  "Eine hierarchische Struktur von der Startseite zu den Hauptseiten. Der Profilzweig gehört zur E-Commerce-Phase."
+ ],
+ "123": [
+  "Fase de e-commerce",
+  "Etapa de e-commerce",
+  "E-Commerce-Phase"
+ ],
+ "124": [
+  "La web en línea ha cambiado desde este proyecto de 2021.",
+  "O site no ar mudou desde este projeto de 2021.",
+  "Die Live-Website hat sich seit diesem Projekt von 2021 verändert."
+ ],
+ "125": [
+  "De los marketplaces a una web propia.",
+  "Dos marketplaces a um site próprio.",
+  "Von Marktplätzen zur eigenen Website."
+ ],
+ "126": [
+  "The Lanners es una empresa europea de productos de tejido. En 2021 vendía a través de plataformas de marketplace y quería más control: un lugar propio para presentar la marca, sus colecciones y cómo comprarlas. Partiendo de la identidad que el cliente ya tenía, diseñé la web: primero una landing page y después una propuesta de tienda completa.",
+  "A The Lanners é uma empresa europeia de produtos de tricô. Em 2021, ela vendia por plataformas de marketplace e queria mais controle: um lugar próprio para apresentar a marca, suas coleções e como comprá-las. Partindo da identidade que o cliente já tinha, desenhei o site — primeiro uma landing page, depois uma proposta de loja completa.",
+  "The Lanners ist ein europäisches Unternehmen für Strickprodukte. 2021 verkaufte es über Marktplatz-Plattformen und wollte mehr Kontrolle: einen eigenen Ort, um die Marke, ihre Kollektionen und den Weg zum Kauf vorzustellen. Ausgehend von der vorhandenen Identität gestaltete ich die Website – zuerst eine Landingpage, dann ein Konzept für einen vollständigen Shop."
+ ],
+ "127": [
+  "Landing page, escritorio",
+  "Landing page, desktop",
+  "Landingpage, Desktop"
+ ],
+ "128": [
+  "La landing page de The Lanners en escritorio: el logotipo en arco de The Lanners y una gran foto de lana amarilla y blanca bajo la frase “Bienvenid@ a The Lanners life”.",
+  "A landing page da The Lanners no desktop: o logotipo em arco da The Lanners e uma foto grande de lã amarela e branca sob a frase “Bienvenid@ a The Lanners life”.",
+  "Die Landingpage von The Lanners auf dem Desktop: das gebogene The-Lanners-Logo und ein großes Foto gelber und weißer Wolle unter der Zeile „Bienvenid@ a The Lanners life“."
+ ],
+ "129": [
+  "Landing page, móvil",
+  "Landing page, mobile",
+  "Landingpage, mobil"
+ ],
+ "130": [
+  "La misma landing page en un móvil: el logotipo, los iconos sociales y la foto de lana con la frase de bienvenida.",
+  "A mesma landing page no celular: o logotipo, os ícones sociais e a foto da lã com a frase de boas-vindas.",
+  "Dieselbe Landingpage auf dem Smartphone: das Logo, Social-Icons und das Garnfoto mit der Begrüßungszeile."
+ ],
+ "131": [
+  "Cada pantalla procede del archivo de diseño original. En esta página, las caras de la fotografía están difuminadas, y una H mayúscula que el archivo dibuja en un peso fino de reserva se ha redibujado en negrita.",
+  "Cada tela vem do arquivo de design original. Nesta página, os rostos nas fotografias estão desfocados, e um H maiúsculo que o arquivo desenha em um peso fino de reserva foi redesenhado em negrito.",
+  "Jeder Screen stammt aus der ursprünglichen Designdatei. Auf dieser Seite sind Gesichter in der Fotografie unscharf gemacht, und ein großes H, das die Datei in einer dünnen Ersatzstärke zeichnet, ist fett nachgezeichnet."
+ ],
+ "132": [
+  "Propuesta de e-commerce",
+  "Proposta de e-commerce",
+  "E-Commerce-Konzept"
+ ],
+ "133": [
+  "Propuesta · no lanzada",
+  "Proposta · não lançada",
+  "Vorgeschlagen · nicht gestartet"
+ ],
+ "134": [
+  "Hacia dónde podría ir la tienda.",
+  "Para onde a loja poderia ir.",
+  "Wohin der Shop gehen könnte."
+ ],
+ "135": [
+  "La segunda fase convirtió la landing page en una tienda: colecciones en el menú, páginas de producto con todos los colores, productos relacionados y un carrito. Las páginas de cuenta solo existen en el mapa del sitio.",
+  "A segunda etapa transformou a landing page em uma loja: coleções no menu, páginas de produto com todas as cores, produtos relacionados e um carrinho. As páginas de conta só existem no mapa do site.",
+  "Die zweite Phase machte aus der Landingpage einen Shop: Kollektionen im Menü, Produktseiten mit allen Farben, ähnliche Produkte und ein Warenkorb. Kontoseiten gibt es nur in der Sitemap."
+ ],
+ "136": [
+  "Recorrer las colecciones",
+  "Navegando pelas coleções",
+  "Die Kollektionen durchstöbern"
+ ],
+ "137": [
+  "La cabecera de la tienda con el menú de Colecciones abierto: Serendipity, Effortless, Flowing y Limerence, sobre el banner de lana.",
+  "O cabeçalho da loja com o menu Coleções aberto: Serendipity, Effortless, Flowing e Limerence, sobre o banner de lã.",
+  "Der Shop-Header mit geöffnetem Kollektionsmenü: Serendipity, Effortless, Flowing und Limerence, über dem Garn-Banner."
+ ],
+ "138": [
+  "Las colecciones pasan al menú y cada una tiene su propio banner.",
+  "As coleções vão para o menu, e cada uma tem seu próprio banner.",
+  "Die Kollektionen wandern ins Menü, und jede hat ihr eigenes Banner."
+ ],
+ "139": [
+  "Listado de productos",
+  "Lista de produtos",
+  "Produktliste"
+ ],
+ "141": [
+  "We love this: cinco lanas con su colección, nombre de color y precio, y flechas para ver más.",
+  "We love this: cinco lãs com sua coleção, nome da cor e preço, e setas para ver mais.",
+  "We love this: fünf Garne mit Kollektion, Farbname und Preis und Pfeilen für mehr."
+ ],
+ "142": [
+  "Lanas destacadas con colección, color y precio.",
+  "Lãs em destaque com coleção, cor e preço.",
+  "Ausgewählte Garne mit Kollektion, Farbe und Preis."
+ ],
+ "143": [
+  "Producto y color",
+  "Produto e cor",
+  "Produkt und Farbe"
+ ],
+ "144": [
+  "Un módulo de producto: un ovillo amarillo sobre una forma rosa, el nombre del producto, la valoración, una paleta de colores para elegir, complementos y un botón Add to cart.",
+  "Um módulo de produto: um novelo amarelo sobre uma forma rosa, o nome do produto, a avaliação, uma paleta de cores para escolher, complementos e um botão Add to cart.",
+  "Ein Produktmodul: ein gelbes Knäuel auf einer rosa Form, Produktname, Bewertung, eine Farbpalette zur Auswahl, Extras und ein Add-to-cart-Button."
+ ],
+ "145": [
+  "Selección de color",
+  "Seleção de cor",
+  "Farbauswahl"
+ ],
+ "146": [
+  "Los detalles del producto de cerca: nombre, peso, valoración, “Selecciona el color” con unas cuarenta muestras de lana, cuatro complementos y el botón de añadir al carrito.",
+  "Os detalhes do produto de perto: nome, peso, avaliação, “Selecciona el color” com cerca de quarenta amostras de lã, quatro complementos e o botão de adicionar ao carrinho.",
+  "Die Produktdetails aus der Nähe: Name, Gewicht, Bewertung, „Selecciona el color“ mit rund vierzig Garnmustern, vier Extras und der Warenkorb-Button."
+ ],
+ "147": [
+  "Todos los colores de una lana en su página de producto, con complementos antes del carrito.",
+  "Todas as cores de uma lã na página do produto, com complementos antes do carrinho.",
+  "Jede Farbe eines Garns auf seiner Produktseite, mit Extras vor dem Warenkorb."
+ ],
+ "148": [
+  "En un móvil",
+  "No celular",
+  "Auf dem Smartphone"
+ ],
+ "149": [
+  "Producto, móvil",
+  "Produto, mobile",
+  "Produkt, mobil"
+ ],
+ "150": [
+  "El producto en un móvil: la lana sobre una forma rosa y, después, el nombre, la valoración, las muestras, los complementos y un botón a todo el ancho.",
+  "O produto no celular: a lã sobre uma forma rosa e, depois, o nome, a avaliação, as amostras, os complementos e um botão na largura toda.",
+  "Das Produkt auf dem Smartphone: das Garn auf einer rosa Form, dann Name, Bewertung, Muster, Extras und ein Button in voller Breite."
+ ],
+ "151": [
+  "Productos relacionados",
+  "Produtos relacionados",
+  "Ähnliche Produkte"
+ ],
+ "152": [
+  "You might also like: cinco lanas con su colección, nombre de color y precio.",
+  "You might also like: cinco lãs com sua coleção, nome da cor e preço.",
+  "You might also like: fünf Garne mit Kollektion, Farbname und Preis."
+ ],
+ "153": [
+  "El producto se apila en un móvil; los productos relacionados lo siguen en todos los tamaños.",
+  "O produto se empilha no celular; os produtos relacionados vêm depois em todos os tamanhos.",
+  "Das Produkt stapelt sich auf dem Smartphone; ähnliche Produkte folgen in jeder Größe."
+ ],
+ "154": [
+  "Inicio de la tienda, escritorio, página entera",
+  "Início da loja, desktop, página inteira",
+  "Shop-Startseite, Desktop, ganze Seite"
+ ],
+ "155": [
+  "El inicio de tienda propuesto en escritorio: menú con colecciones y rebajas, el banner de lana, tarjetas de colección sobre formas de color, la franja de vídeo, We love this, la newsletter, un módulo de producto, You might also like, Instagram y un pie con métodos de pago.",
+  "O início de loja proposto no desktop: menu com coleções e promoções, o banner de lã, cards de coleção sobre formas coloridas, a faixa de vídeo, We love this, a newsletter, um módulo de produto, You might also like, Instagram e um rodapé com formas de pagamento.",
+  "Die vorgeschlagene Shop-Startseite auf dem Desktop: Menü mit Kollektionen und Sale, das Garn-Banner, Kollektionskarten auf Farbformen, das Videoband, We love this, der Newsletter, ein Produktmodul, You might also like, Instagram und ein Footer mit Zahlungsarten."
+ ],
+ "156": [
+  "Inicio de la tienda, móvil, página entera",
+  "Início da loja, mobile, página inteira",
+  "Shop-Startseite, mobil, ganze Seite"
+ ],
+ "157": [
+  "El mismo inicio de tienda propuesto en un móvil, con un botón de menú y un carrito.",
+  "O mesmo início de loja proposto no celular, com um botão de menu e um carrinho.",
+  "Dieselbe vorgeschlagene Shop-Startseite auf dem Smartphone, mit Menü-Button und Warenkorb."
+ ],
+ "158": [
+  "Dos fases, alcances distintos",
+  "Duas etapas, escopos diferentes",
+  "Zwei Phasen, unterschiedlicher Umfang"
+ ],
+ "159": [
+  "Una landing page, una propuesta de tienda.",
+  "Uma landing page, uma proposta de loja.",
+  "Eine Landingpage, ein Shop-Konzept."
+ ],
+ "160": [
+  "El plan de producto dividió la web en dos. La primera fase se aprobó; la segunda se quedó en propuesta.",
+  "O plano de produto dividiu o site em dois. A primeira etapa foi aprovada; a segunda ficou como proposta.",
+  "Der Produktplan teilte die Website in zwei. Die erste Phase wurde freigegeben, die zweite blieb ein Vorschlag."
+ ],
+ "161": [
+  "V1 — la landing page",
+  "V1 — a landing page",
+  "V1 — die Landingpage"
+ ],
+ "162": [
+  "Aprobada, implementada en parte",
+  "Aprovada, implementada em parte",
+  "Freigegeben, teilweise umgesetzt"
+ ],
+ "163": [
+  "Una landing page sencilla para presentar la empresa",
+  "Uma landing page simples para apresentar a empresa",
+  "Eine einfache Landingpage, um das Unternehmen vorzustellen"
+ ],
+ "164": [
+  "Productos enlazados a una web externa para comprar",
+  "Produtos com link para um site externo de compra",
+  "Produkte mit Link zu einer externen Website zum Kaufen"
+ ],
+ "165": [
+  "Patrones para descargar",
+  "Receitas para baixar",
+  "Anleitungen zum Herunterladen"
+ ],
+ "166": [
+  "Altas a la newsletter",
+  "Cadastros na newsletter",
+  "Anmeldungen zum Newsletter"
+ ],
+ "167": [
+  "V2 — la tienda",
+  "V2 — a loja",
+  "V2 — der Shop"
+ ],
+ "168": [
+  "Propuesta, no lanzada",
+  "Proposta, não lançada",
+  "Vorgeschlagen, nicht gestartet"
+ ],
+ "169": [
+  "Comprar directamente en la web",
+  "Comprar direto no site",
+  "Direkt auf der Website kaufen"
+ ],
+ "170": [
+  "Detalles de producto, colores y productos relacionados",
+  "Detalhes do produto, cores e produtos relacionados",
+  "Produktdetails, Farben und ähnliche Produkte"
+ ],
+ "171": [
+  "Una cuenta personal para pedidos y ajustes",
+  "Uma conta pessoal para pedidos e configurações",
+  "Ein persönliches Konto für Bestellungen und Einstellungen"
+ ],
+ "172": [
+  "Marketing de fidelización y kits de tejido",
+  "Marketing de fidelização e kits de tricô",
+  "Treuemarketing und Strick-Kits"
+ ],
+ "173": [
+  "Una marca sin web.",
+  "Uma marca sem site.",
+  "Eine Marke ohne Website."
+ ],
+ "174": [
+  "La empresa vendía su lana a través de marketplaces ajenos. Quería un canal propio: ser conocida por su nombre, mostrar sus cuatro colecciones y mantener el contacto con las personas que las compran.",
+  "A empresa vendia sua lã pelos marketplaces de outras pessoas. Queria um canal próprio: ser conhecida pelo nome, mostrar suas quatro coleções e manter contato com quem as compra.",
+  "Das Unternehmen verkaufte sein Garn über fremde Marktplätze. Es wollte einen eigenen Kanal: unter eigenem Namen bekannt werden, seine vier Kollektionen zeigen und mit den Menschen in Kontakt bleiben, die sie kaufen."
+ ],
+ "175": [
+  "Era la primera web de la empresa, así que no había historial ni datos de los que aprender. El plan era estudiar competidores y tiendas similares y después construir un prototipo para probar.",
+  "Era o primeiro site da empresa, então não havia histórico nem dados para aprender. O plano era estudar concorrentes e lojas parecidas e depois construir um protótipo para testar.",
+  "Es war die erste Website des Unternehmens, es gab also keine Historie und keine Daten, aus denen man lernen konnte. Der Plan war, Wettbewerber und ähnliche Shops zu studieren und dann einen Prototyp zum Testen zu bauen."
+ ],
+ "176": [
+  "Presentar la marca",
+  "Apresentar a marca",
+  "Die Marke vorstellen"
+ ],
+ "177": [
+  "Contar quién es The Lanners y mostrar sus cuatro colecciones.",
+  "Dizer quem é a The Lanners e mostrar suas quatro coleções.",
+  "Sagen, wer The Lanners ist, und die vier Kollektionen zeigen."
+ ],
+ "178": [
+  "Ayudar a encontrar productos",
+  "Ajudar as pessoas a encontrar produtos",
+  "Beim Finden von Produkten helfen"
+ ],
+ "179": [
+  "Hacer que cada colección sea fácil de encontrar y de reconocer.",
+  "Tornar cada coleção fácil de achar e de reconhecer.",
+  "Jede Kollektion leicht erreichbar und erkennbar machen."
+ ],
+ "180": [
+  "Llevar a la compra",
+  "Levar à compra",
+  "Zum Kauf führen"
+ ],
+ "181": [
+  "Enviar a los visitantes a donde pueden comprar.",
+  "Levar os visitantes até onde podem comprar.",
+  "Besucher dorthin schicken, wo sie kaufen können."
+ ],
+ "182": [
+  "Empezar una relación directa",
+  "Começar uma relação direta",
+  "Eine direkte Beziehung aufbauen"
+ ],
+ "183": [
+  "Recoger direcciones de correo y dirigir al Instagram de la marca.",
+  "Coletar e-mails e direcionar para o Instagram da marca.",
+  "E-Mail-Adressen sammeln und auf den Instagram-Kanal der Marke verweisen."
+ ]
+}

@@ -34,3 +34,104 @@
 .action a {
   color: var(--color-red);
 }
+
+/* Alignment rule (all pages): one centred column — heading on the heading measure, text on the
+   narrow measure, both centred on the page axis and left-aligned. Phones: both on the gutter. */
+@media (min-width: 600px) {
+  /* the column is as wide as the statement; statement and action start on its left edge,
+     the supporting text sits in the narrow column centred on the same axis */
+  .stack {
+    width: 100%;
+    max-width: none;
+    margin-inline: auto;
+    justify-items: start;
+  }
+
+  .statement,
+  .action {
+    margin-left: var(--heading-start);
+    max-width: min(var(--measure-heading), calc(100% - var(--heading-start)));
+  }
+
+  .stack > :not(.statement):not(.action) {
+    justify-self: center;
+    width: 100%;
+    max-width: var(--measure-narrow);
+  }
+
+  .supporting {
+    max-width: none;
+  }
+}
+
+/* the quiet line after the action (Behance): close under it, body size */
+.moreRow {
+  margin-top: calc(-1 * var(--lh-display) * var(--fs-display) + 12px);
+}
+
+.more a {
+  font-weight: 600;
+  color: var(--color-red);
+}
+
+/* the closing links: red with an arrow after them, as the case studies' live links (↗);
+   the arrow moves on when the link is hovered */
+.cta {
+  white-space: nowrap;
+}
+
+.arrow {
+  display: inline-block;
+  margin-left: 0.25em;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  transition: translate var(--dur-base) var(--ease-out);
+}
+
+.action .arrow {
+  font-size: 0.8em;
+}
+
+.cta:hover .arrow,
+.cta:focus-visible .arrow {
+  translate: 0.12em 0;
+}
+
+.more .cta:hover .arrow,
+.more .cta:focus-visible .arrow {
+  translate: 0.1em -0.1em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow {
+    transition: none;
+  }
+}
+
+/* A page's ending section (Work): the heading box sits centred on the panel and everything else
+   starts on its left edge — the text, the action and the line after it. */
+@media (min-width: 600px) {
+  .ending {
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  .ending > .statement {
+    margin-left: 0;
+    width: min(var(--measure-heading), 100%);
+    max-width: none;
+  }
+
+  .stack.ending > .action {
+    margin-left: 0;
+  }
+
+  .stack.ending > :not(.statement):not(.action) {
+    justify-self: start;
+  }
+
+  .stack.ending > .moreRow.moreRow {
+    width: auto;
+    max-width: none;
+  }
+}

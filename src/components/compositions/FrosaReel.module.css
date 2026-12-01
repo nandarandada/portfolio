@@ -1,0 +1,73 @@
+/* The FROSA film: the wordmark keeps its place in the band (same size as the still version);
+   the symbol is laid over the whole band, centred. */
+.wrap {
+  position: relative;
+  z-index: 1;
+  padding-left: 0.4%;
+  color: var(--color-white);
+}
+
+.stage {
+  position: relative;
+  width: 100.3%;
+}
+
+.wordmark {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+}
+
+.screen {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.slot {
+  position: absolute;
+  inset: 0;
+}
+
+/* one work at a time; the one before stays underneath while the next fades in, very briefly */
+.slot[data-state='ahead'] {
+  visibility: hidden;
+}
+
+.slot[data-state='leaving'] {
+  z-index: 0;
+}
+
+.slot[data-state='on'] {
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .slot[data-state='on'] {
+    animation: slotIn 400ms ease-out both;
+  }
+
+  @keyframes slotIn {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+.symbol {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  height: 64%;
+  width: auto;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  fill: var(--color-white);
+  overflow: visible;
+  pointer-events: none;
+}

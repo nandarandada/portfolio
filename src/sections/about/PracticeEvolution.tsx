@@ -7,6 +7,7 @@ import { ImageReveal } from '../../motion/ImageReveal';
 import { MediaPlaceholder } from '../../components/primitives/Media';
 import { fromPhotoshop, practiceEvolution } from '../../content/about';
 import styles from './AboutSections.module.css';
+import { t } from '../../i18n/translate';
 
 /**
  * The evolution as a looping keyword line, then "From Photoshop to product strategy"
@@ -14,8 +15,8 @@ import styles from './AboutSections.module.css';
  */
 export function PracticeEvolution() {
   return (
-    <Section tone="ink" spacing="spacious" aria-labelledby="photoshop-heading">
-      <KeywordStrip items={practiceEvolution.evolution} label="From visual design to building, in order" motion="loop" />
+    <Section tone="ink" spacing="spacious" className={styles.evolutionSection} aria-labelledby="photoshop-heading">
+      <KeywordStrip items={practiceEvolution.evolution} label={t("From visual design to building, in order")} motion="loop" />
       <Container className={styles.centeredColumn}>
         <div className={styles.photoshop}>
           <EditorialHeading id="photoshop-heading" text={fromPhotoshop.headline} />

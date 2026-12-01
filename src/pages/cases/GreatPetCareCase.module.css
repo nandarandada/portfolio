@@ -1,11 +1,10 @@
 /*
- * Great Pet Care Account: compositions specific to this case — phones in rows, the dashboard
- * through the project, the plan, before/after pairs with their change lists, version one by
- * task, the testing evidence, and the handover. Type, colour tokens, motion and the section
- * rhythm come from the shared case system (Case.module.css).
+ * Great Pet Care Account: compositions specific to this case — phones in rows, the diagnosis,
+ * the web-account context, the structure chapter, the decision rows and the system notes. Type,
+ * colour tokens, motion and the section rhythm come from the shared case system
+ * (Case.module.css); the explorer and document frames live in GreatPetCareParts.module.css.
  */
 
-/* reading widths: the site's own narrow measures (tokens.css), as on the other pages */
 .page {
 }
 
@@ -21,16 +20,25 @@
     0 30px 60px -32px rgb(0 0 0 / 0.55);
 }
 
-/* a desktop screen, softer corners */
-.screen > :first-child {
-  overflow: clip;
-  border-radius: clamp(6px, 1vw, 14px);
-  box-shadow:
-    0 0 0 1px var(--rule),
-    0 30px 70px -40px rgb(0 0 0 / 0.45);
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
-/* ── 01 Hero: three released screens, the outer ones lowered ─────────── */
+.smallLabel {
+  font-family: var(--font-ui);
+  font-size: var(--fs-meta);
+  font-weight: 700;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  opacity: var(--opacity-soft);
+}
+
+/* ── 01 Hero ────────────────────────────────────────────────────────── */
 
 .stage {
   padding-top: clamp(112px, 11vw, 168px);
@@ -72,28 +80,26 @@
 }
 
 .liveNote {
-  font-size: 0.875rem;
+  font-size: var(--fs-caption);
   opacity: var(--opacity-muted);
 }
 
-.srOnly {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+/* The long title wraps instead of running off the screen below desktop widths */
+@media (max-width: 1199px) {
+  .title {
+    white-space: normal;
+    text-wrap: balance;
+  }
 }
 
-/* the lead takes the shared intro column (Case.module.css); only its distance from the hero is set here */
+/* The editorial headline and lead sit right under the title (approved hero-lead exception) */
+/* the lead after the hero, as on Arctic Arena: headline in the project's accent */
 .lead {
   margin-top: clamp(72px, 9vw, 128px);
 }
 
 .headline {
-  max-width: 17ch;
   color: var(--accent);
-  text-wrap: balance;
 }
 
 /* ── 02 Starting point ──────────────────────────────────────────────── */
@@ -107,186 +113,198 @@
   margin-inline: auto;
 }
 
-.audiences {
+.row > :last-child {
+  margin-top: clamp(24px, 5vw, 72px);
+}
+
+/* ── 03 Diagnosis ───────────────────────────────────────────────────── */
+
+.findings {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(28px, 4vw, 64px);
-  width: min(100%, 880px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(28px, 4vw, 56px);
+  width: min(100%, 1040px);
   margin-inline: auto;
 }
 
-.audience {
+.finding {
   display: grid;
-  gap: 8px;
+  gap: 12px;
   align-content: start;
-  padding-top: 16px;
-  border-top: 2px solid var(--case-base);
   font-family: var(--font-body);
   font-size: var(--fs-body);
   line-height: var(--lh-body);
   letter-spacing: var(--tracking-body);
 }
 
-.audienceName,
-.comparisonTitle,
-.flowTitle,
-.planStep {
-  font-family: var(--font-display);
+.findingNumber {
+  font-family: var(--font-ui);
   font-weight: 700;
-  font-size: var(--fs-step);
-  line-height: var(--lh-heading);
+  color: var(--accent);
 }
 
-.audienceText {
-  opacity: var(--opacity-soft);
+.findingTitle {
+  font-family: var(--font-ui);
+  font-size: var(--fs-subtitle);
+  font-weight: 600;
+  line-height: 1.3;
 }
 
-.story {
-  margin: 8px 0 0;
+.findingQuote {
+  margin: 0;
   font-style: italic;
 }
 
-/* ── 03 A new brand: the dashboard through the project ──────────────── */
+.findingText {
+  opacity: var(--opacity-soft);
+}
 
-.evolution {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(16px, 3vw, 48px);
-  align-items: start;
-  width: min(100%, 880px);
+.source,
+.contextNote {
+  width: min(100%, 1040px);
+  margin-inline: auto;
+  font-family: var(--font-ui);
+  font-size: var(--fs-caption);
+  line-height: 1.5;
+  opacity: 0.82;
+}
+
+.wide {
+  width: min(100%, 1200px);
   margin-inline: auto;
 }
 
-.stage3 {
+/* ── 04 Context: the web account ────────────────────────────────────── */
+
+.principles {
+  /* same set-up as the Org navigation scope columns: label, three columns, no bars */
   display: grid;
   gap: 14px;
-}
-
-.stepLabel,
-.sideLabel,
-.planTag,
-.changedLabel,
-.testFacts dt {
-  display: flex;
-  gap: 10px;
-  align-items: baseline;
-  font-family: var(--font-ui);
-  font-size: var(--fs-meta);
-  font-weight: 600;
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-}
-
-.stepNumber {
-  font-weight: 700;
-  color: var(--accent);
-}
-
-/* the swatches sit on white, so the dark green reads against the dark-green chapter */
-.palette {
-  width: min(100%, 880px);
+  width: min(100%, 1040px);
   margin-inline: auto;
-  padding: clamp(24px, 4vw, 48px);
-  background: var(--color-white);
-  color: var(--color-ink);
-  border-radius: clamp(6px, 0.8vw, 10px);
 }
 
-/* ── 04 A simpler structure ─────────────────────────────────────────── */
-
-.block,
-.comparison {
-  padding: clamp(24px, 4vw, 56px) clamp(16px, 4vw, 56px);
-}
-
-/* the full vision (explored, shown with its screens) beside version one (the proposal) */
-.plan {
+.principles ol {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: clamp(24px, 4vw, 64px);
-  align-items: start;
-  width: min(100%, 52rem);
-  margin: clamp(32px, 4vw, 56px) auto 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2.5vw, 32px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.planItem {
+.principle {
   display: grid;
   gap: 10px;
   align-content: start;
-  padding: clamp(20px, 2.4vw, 32px);
-  border: 2px solid var(--case-base);
-  border-radius: clamp(6px, 0.8vw, 10px);
   font-family: var(--font-body);
-  font-size: var(--fs-body);
-  line-height: var(--lh-body);
-  letter-spacing: var(--tracking-body);
+  font-size: var(--fs-small);
+  line-height: 1.5;
 }
 
-/* the vision reads as secondary: a dashed outline */
-.planVision {
-  border-style: dashed;
-  border-color: color-mix(in srgb, var(--case-base) 45%, transparent);
+.principle p {
+  margin: 0;
 }
 
-.planTag {
+.principle p:last-child {
   opacity: var(--opacity-soft);
 }
 
-.planTagStrong {
-  opacity: 1;
-  color: var(--accent);
-}
-
-.planStep {
-  display: flex;
-  gap: 10px;
-  align-items: baseline;
-}
-
-.planText {
-  opacity: var(--opacity-soft);
-}
-
-.planPhones {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(10px, 2vw, 20px);
-  width: min(100%, 320px);
-  margin-top: 8px;
-}
-
-.planFeatures {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 4px;
-}
-
-.planFeatures li {
-  padding: 4px 12px;
-  border-radius: 999px;
-  background: var(--case-base);
-  color: var(--color-white);
-  font-family: var(--font-ui);
-  font-size: 0.875rem;
+.principleTitle {
   font-weight: 600;
 }
 
-.pagesIntro {
-  max-width: var(--measure-narrow);
+.referencePair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 220px);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+  width: min(100%, 1040px);
   margin-inline: auto;
-  font-family: var(--font-body);
-  font-size: var(--fs-body);
-  line-height: var(--lh-body);
-  letter-spacing: var(--tracking-body);
 }
 
-/* before and after, with the decision and the change list */
-.comparisonInner {
+.webScreen {
+  width: 100%;
+}
+
+/* Paired intro: retired 2026-11-27 — every serif title + body follows the site-wide rule
+   (narrow body centred on the page, left-aligned, title a short lead to its left). */
+
+/* The last line of the web-account context hands over to the app's restructure */
+.bridge {
+  font-weight: 500;
+  opacity: 1;
+}
+
+/* ── 05 Structure ───────────────────────────────────────────────────── */
+
+.block {
+  padding: clamp(24px, 4vw, 56px) clamp(16px, 4vw, 56px);
+}
+
+.explorerBlock {
+  width: min(100%, 1200px);
+  margin-inline: auto;
+}
+
+.brief {
+  /* layout and type from caseStyles.highlight; only the spacing and colour are the case's */
+  margin: clamp(24px, 3vw, 40px) 0 0;
+  color: var(--case-base);
+}
+
+.docs {
   display: grid;
-  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  gap: clamp(32px, 4vw, 56px);
+  margin-top: 18px;
+}
+
+/* ── 06 Decisions ───────────────────────────────────────────────────── */
+
+.decision {
+  display: grid;
+  gap: clamp(20px, 3vw, 36px);
+  width: min(100%, 1120px);
+  margin-inline: auto;
+  padding-top: clamp(32px, 5vw, 64px);
+  border-top: 1px solid var(--case-line);
+}
+
+.decisionHead {
+  display: grid;
+  gap: 10px;
+  width: min(100%, var(--measure-statement));
+}
+
+.kind {
+  display: flex;
+  gap: 10px;
+  font-family: var(--font-ui);
+  font-size: var(--fs-meta);
+  font-weight: 700;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.decisionTitle {
+  font-family: var(--font-ui);
+  font-size: var(--fs-subtitle);
+  font-weight: 600;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.decisionBody {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   gap: clamp(28px, 5vw, 80px);
-  align-items: center;
+  align-items: start;
+}
+
+.pairs {
+  display: grid;
+  gap: clamp(32px, 4vw, 56px);
 }
 
 .pairPhones {
@@ -302,6 +320,14 @@
 }
 
 .sideLabel {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-family: var(--font-ui);
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
   opacity: var(--opacity-soft);
 }
 
@@ -315,257 +341,144 @@
   height: 8px;
   border-radius: 50%;
   background: var(--case-accent);
-  box-shadow: 0 0 0 2px var(--case-base);
-  transform: translateY(-1px);
 }
 
 .changes {
   display: grid;
   gap: 14px;
-  max-width: 24rem;
+  max-width: 26rem;
   font-family: var(--font-body);
   font-size: var(--fs-body);
   line-height: var(--lh-body);
   letter-spacing: var(--tracking-body);
 }
 
-.decision {
-  font-family: var(--font-display);
-  font-size: 1.125rem;
-  line-height: 1.4;
-  font-style: italic;
+.list {
+  display: grid;
+  gap: 12px;
+  margin-top: 8px;
 }
 
-.changes ul {
+.more {
+  font-size: var(--fs-caption);
+  opacity: var(--opacity-soft);
+}
+
+.changes ol {
   display: grid;
   gap: 8px;
+  counter-reset: change;
 }
 
 .changes li {
   position: relative;
-  padding-left: 20px;
+  padding-left: 30px;
   opacity: var(--opacity-soft);
+  counter-increment: change;
 }
 
 .changes li::before {
-  content: '';
+  content: counter(change);
   position: absolute;
   left: 0;
-  top: 0.7em;
-  width: 10px;
-  height: 2px;
-  background: var(--case-base);
-}
-
-/* ── 05 Version one: one row per task, mobile large ─────────────────── */
-
-.taskGroup {
+  top: 0.15em;
   display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-  gap: clamp(28px, 5vw, 88px);
-  align-items: center;
-  width: min(100%, 1040px);
-  margin-inline: auto;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--case-accent) 85%, transparent);
+  color: var(--case-base);
+  font-family: var(--font-ui);
+  font-size: var(--fs-meta);
+  font-weight: 700;
+  line-height: 1; /* the inherited body leading pushed the number off centre */
+  box-sizing: border-box;
+  padding-bottom: 1px; /* General Sans digits sit ~0.55px low in their line: this lifts them 0.5px */
+  padding-left: 0.5px; /* the digits' ink sits ~0.25px left of their advance: balance it */
+  font-variant-numeric: proportional-nums; /* tabular digits put the slim "1" off centre */
+  text-align: center;
 }
 
-.taskGroupFlipped {
-  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+/* one more implemented screen, beside the pairs */
+.solo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(16px, 3vw, 40px);
+  align-items: end;
 }
 
-.taskGroupFlipped .flowText {
-  order: 2;
+.soloCaption {
+  font-family: var(--font-ui);
+  font-size: var(--fs-caption);
+  line-height: 1.5;
+  opacity: 0.82;
 }
 
-.flowText {
+.evidence {
+  margin-top: 12px;
+  white-space: nowrap;
+}
+
+.evidence > :first-child {
+  overflow: clip;
+  border-radius: 8px;
+}
+
+/* ── 07 System ──────────────────────────────────────────────────────── */
+
+/* the shipped screens as one composition: large, staggered, each named */
+.showcase {
+  /* inside the content column, so the faint margin grid stays clear of the screen names */
+  --showcase: min(100vw - 2 * var(--gutter), var(--container));
+  display: grid;
+  gap: clamp(16px, 2vw, 24px);
+  width: var(--showcase);
+  margin: 0 calc((100% - var(--showcase)) / 2);
+}
+
+.showcaseRow {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 28px);
+  align-items: start;
+}
+
+.showcaseItem {
   display: grid;
   gap: 12px;
-  max-width: 22rem;
-  font-family: var(--font-body);
-  font-size: var(--fs-body);
-  line-height: var(--lh-body);
-  letter-spacing: var(--tracking-body);
 }
 
-.flowText p {
-  opacity: var(--opacity-soft);
-}
-
-.taskPhones {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(16px, 3vw, 40px);
-  align-items: start;
-  width: min(100%, 600px);
-  margin-inline: auto;
-}
-
-.taskPhones > :nth-child(2) {
+.showcaseItem:nth-child(even) {
   margin-top: clamp(32px, 5vw, 72px);
 }
 
-.taskPhonesSingle {
-  grid-template-columns: minmax(0, 1fr);
-  width: min(100%, 300px);
-}
-
-/* ── 06 User testing ────────────────────────────────────────────────── */
-
-.tasks {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: clamp(12px, 2vw, 24px);
-  width: min(100%, 880px);
-  margin: clamp(32px, 4vw, 56px) auto 0;
-}
-
-.task {
-  display: grid;
-  gap: 8px;
-  align-content: start;
-  padding-top: 14px;
-  border-top: 2px solid var(--case-base);
-  font-family: var(--font-body);
-  font-size: var(--fs-body);
-  line-height: 1.35;
-  letter-spacing: var(--tracking-body);
-}
-
-/* the prototype map beside what participants wrote */
-.evidence {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: clamp(24px, 4vw, 64px);
-  align-items: center;
-}
-
-.prototype > :first-child {
-  overflow: clip;
-  border-radius: clamp(6px, 0.8vw, 10px);
-}
-
-.quotes {
-  display: grid;
-  gap: 16px;
-}
-
-.quotesLabel {
+.showcaseName,
+.showcaseCaption {
   font-family: var(--font-ui);
-  font-size: var(--fs-body);
+  font-size: var(--fs-caption);
   font-weight: 600;
 }
 
-.quotes ul {
-  display: grid;
-  gap: 14px;
-}
-
-.quote {
-  display: grid;
-  gap: 4px;
-  padding-left: 14px;
-  border-left: 3px solid var(--case-base);
-  font-family: var(--font-body);
-  font-size: var(--fs-body);
-  line-height: var(--lh-body);
-  letter-spacing: var(--tracking-body);
-}
-
-.quote blockquote {
-  margin: 0;
-  font-style: italic;
-}
-
-.quoteIssue {
-  border-left-color: var(--case-accent);
-}
-
-.quoteTone {
-  font-family: var(--font-ui);
-  font-size: var(--fs-meta);
-  font-weight: 600;
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
+.showcaseCaption {
+  font-weight: 400;
   opacity: var(--opacity-soft);
 }
 
-.testFacts {
-  display: grid;
-  gap: 12px;
-}
 
-.testFacts > div {
-  display: grid;
-  gap: 2px;
-}
-
-.testFacts dt {
-  opacity: var(--opacity-soft);
-}
-
-.changedLabel {
-  margin-top: 4px;
-  opacity: var(--opacity-soft);
-}
-
-/* ── 07 Handover: desktop as supporting evidence, flows and notes ───── */
-
-.notesLabel {
-  font-family: var(--font-ui);
-  font-size: var(--fs-body);
-  font-weight: 600;
-}
-
-.desktopBlock {
-  display: grid;
-  gap: clamp(16px, 2vw, 24px);
-  width: min(100%, 1040px);
-  margin-inline: auto;
-}
-
-.desktop {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(12px, 2vw, 28px);
-  align-items: start;
-}
-
-.handover {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: clamp(28px, 5vw, 80px);
-  align-items: start;
-  width: min(100%, 1040px);
-  margin-inline: auto;
-}
-
-.handoverFlows {
-  display: grid;
-  gap: clamp(16px, 2vw, 24px);
-}
-
-.flowPhones {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(12px, 2vw, 24px);
-  align-items: start;
-}
-
-.notes {
-  display: grid;
-  gap: clamp(16px, 2vw, 24px);
-}
 
 .noteList {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(20px, 2.4vw, 32px) clamp(20px, 3vw, 40px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 40px);
+  width: min(100%, 1040px);
+  margin-inline: auto;
 }
 
 .note {
   display: grid;
   gap: 8px;
-  padding-top: 16px;
-  border-top: 1px solid var(--case-line);
+  align-content: start;
   font-family: var(--font-body);
   font-size: var(--fs-body);
   line-height: var(--lh-body);
@@ -578,16 +491,27 @@
 
 .noteTitle {
   font-weight: 600;
-  color: var(--accent);
 }
 
-/* ── 08 Delivery: the icon beside the conclusion ─────────────────────── */
+.palette {
+  width: min(100%, 880px);
+  margin-inline: auto;
+}
+
+/* ── 08 Delivery ────────────────────────────────────────────────────── */
 
 .delivery {
   display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);
-  gap: clamp(28px, 5vw, 80px);
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 56px);
+  justify-items: stretch;
+}
+
+/* the app icon sits above the chapter, on the body column's left edge */
+.delivery > .icon {
+  justify-self: start;
+  width: 140px;
+  margin-left: calc(50% - var(--measure-narrow) / 2);
 }
 
 .icon {
@@ -601,7 +525,16 @@
   box-shadow: 0 24px 48px -28px rgb(0 0 0 / 0.5);
 }
 
+.leadLink {
+  display: block;
+  width: fit-content;
+  margin-top: 12px;
+  white-space: nowrap;
+}
+
 .backLink {
+  display: block;
+  width: fit-content;
   margin-top: clamp(16px, 2vw, 28px);
   font-family: var(--font-ui);
   font-size: var(--fs-body);
@@ -612,62 +545,83 @@
 /* ── Tablet ─────────────────────────────────────────────────────────── */
 
 @media (max-width: 1023px) {
-  .comparisonInner,
-  .taskGroup,
-  .taskGroupFlipped,
-  .evidence,
-  .handover,
+  .decisionBody,
   .delivery,
-  .plan {
+  .referencePair {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .taskGroupFlipped .flowText {
-    order: 0;
+  .webScreen {
+    width: min(100%, 300px);
+    margin-inline: auto;
   }
 
-  .changes,
-  .flowText {
-    max-width: none;
+  .changes {
+    max-width: 36rem;
+  }
+
+  .findings,
+  .principles ol,
+  .noteList {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 36rem;
   }
 
   .icon {
     justify-self: start;
     width: 140px;
   }
+}
 
-  .tasks {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+/* on smaller screens the showcase scrolls sideways, every phone whole */
+@media (max-width: 899px) {
+  .showcaseRow {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(200px, 36%);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 16px;
+    scrollbar-width: thin;
+  }
+
+  .showcaseItem {
+    scroll-snap-align: start;
+  }
+
+  .showcaseItem:nth-child(even) {
+    margin-top: 0;
   }
 }
 
 /* ── Phones ─────────────────────────────────────────────────────────── */
 
 @media (max-width: 599px) {
-  /* the hero and the dashboard stages keep their three phones side by side, closer together */
-  .heroPhones,
-  .evolution {
+  .heroPhones {
     gap: 10px;
   }
 
-  /* the Pawprint screens carry captions: one per line, centred */
   .row {
     grid-template-columns: minmax(0, 1fr);
     width: 68%;
   }
 
-  .noteList,
-  .audiences,
-  .desktop {
-    grid-template-columns: minmax(0, 1fr);
+  .row > :last-child {
+    margin-top: 0;
   }
 
-  .tasks {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .pairPhones,
+  .solo {
+    gap: 12px;
   }
 
-  /* one task's two phones stay side by side: they read as a pair */
-  .taskPhones > :nth-child(2) {
-    margin-top: 24px;
+  .showcaseRow {
+    grid-auto-columns: 64%;
   }
+}
+
+/* the shared credits block, at the width every case gives it */
+.credits {
+  width: min(100%, 880px);
+  margin-inline: auto;
 }

@@ -5,6 +5,7 @@ import { Reveal } from '../../motion/Reveal';
 import { useScrollTurn } from '../../motion/useScrollTurn';
 import { homeManifesto } from '../../content/home';
 import styles from './HomeSections.module.css';
+import { t } from '../../i18n/translate';
 
 /** Turns **phrase** into bold text; everything else stays plain. */
 const withBold = (text: string) =>
@@ -19,15 +20,15 @@ export function HomeManifesto() {
   return (
     <GridPanelSection
       // 21 columns: 4 on each side, so the panel (and the column inside it) is centred
-      start={4}
-      span={13}
+      start={5}
+      span={18}
       centered
       rowsAbove={0}
-      rowsBelow={3}
-      label="About Frosa"
+      rowsBelow={4}
+      label={t("About Frosa")}
       grids={[
-        { region: { left: 0, top: 0, width: 4, height: 7 }, inkVerticals: true, hideBelow: 'desktop' },
-        { region: { right: 0, top: 0, width: 2, height: 11 }, hideBelow: 'desktop' },
+        { region: { left: 0, top: 0, width: 5, height: 9 }, inkVerticals: true, hideBelow: 'desktop' },
+        { region: { right: 0, top: 0, width: 3, height: 15 }, hideBelow: 'desktop' },
       ]}
       decoration={
         <div ref={sealRef} className={styles.seal} aria-hidden="true">

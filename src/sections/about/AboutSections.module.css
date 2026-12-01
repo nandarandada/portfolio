@@ -3,7 +3,7 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  margin-top: clamp(64px, calc(var(--cell) * 2.4), 150px);
+  margin-top: clamp(64px, calc(var(--cell) * 3.2), 150px);
 }
 
 .narrow {
@@ -15,7 +15,7 @@
 .split {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
-  gap: calc(var(--cell) * 1.5);
+  gap: calc(var(--cell) * 2);
   align-items: start;
 }
 
@@ -32,12 +32,12 @@
   display: grid;
   gap: 32px;
   max-width: 36rem;
-  margin-bottom: clamp(48px, calc(var(--cell) * 1.3), 80px);
+  margin-bottom: clamp(48px, calc(var(--cell) * 1.73), 80px);
 }
 
 .closing {
   max-width: 34rem;
-  margin-top: clamp(48px, calc(var(--cell) * 1.3), 80px);
+  margin-top: clamp(48px, calc(var(--cell) * 1.73), 80px);
 }
 
 @media (max-width: 899px) {
@@ -63,25 +63,31 @@
   padding-bottom: clamp(48px, 6vw, 96px);
 }
 
-/* "From Photoshop to product strategy": centred on the page at every size —
-   the statement's lines centred, then the narrow drop-cap column centred below it */
+/* "From Photoshop to product strategy": the block sits centred on the page, but the
+   heading's lines are left-aligned (headings are always left-aligned, as in Figma) */
 .photoshop {
   display: grid;
   justify-items: center;
-  gap: clamp(40px, calc(var(--cell) * 1.4), 72px);
+  gap: clamp(40px, calc(var(--cell) * 1.87), 72px);
   width: 100%;
-  text-align: center;
+  text-align: left;
 }
 
 .photoshop > .narrow {
   text-align: left;
 }
 
-/* Reserved wide image under the text, across the content column */
+/* The photo under the text, in its own portrait format, centred in the content column */
 .photoshopMedia {
   flex: 0 0 100%;
   width: 100%;
-  margin-top: clamp(56px, calc(var(--cell) * 1.4), 88px);
+  margin-top: clamp(56px, calc(var(--cell) * 1.87), 88px);
+}
+
+/* The row stays full width (so the heading keeps its own line); the photo inside is capped */
+.photoshopMedia > * {
+  width: min(100%, 34rem);
+  margin-inline: auto;
 }
 
 /* Next-chapter teaser */
@@ -157,5 +163,84 @@
 @media (max-width: 599px) {
   .teaserBody {
     min-height: calc(3 * var(--lh-body) * 1em);
+  }
+}
+
+/* Less space above the keyword carousel at the top of "From Photoshop to product strategy"
+   (doubled class so it wins over the section's own spacing) */
+.evolutionSection.evolutionSection {
+  padding-top: clamp(40px, calc(var(--cell) * 1.2), 64px);
+}
+
+/* Alignment rule (all pages): heading and narrow body centred on one axis, both left-aligned */
+@media (min-width: 600px) {
+  .photoshop > h2 {
+    justify-self: start;
+    align-self: auto;
+    width: auto;
+    margin-left: var(--heading-start);
+    max-width: min(var(--measure-heading), calc(100% - var(--heading-start)));
+  }
+}
+
+/* Chapter teaser: eyebrow and heading on the statement measure, text and link in the narrow
+   column, both centred on the same axis */
+.teaser {
+  width: 100%;
+  max-width: none;
+  justify-items: start;
+  /* ending sections only: a shorter lead, so the title sits further right, nearer the centre */
+  --heading-lead: clamp(16px, 2.5vw, 32px);
+  --heading-start: max(0px, calc(50% - var(--measure-narrow) / 2 - var(--heading-lead)));
+}
+
+/* the eyebrow and heading start on the heading edge; the eyebrow stays on one line */
+.teaser > :not(.teaserBody):not(.chapterLink):not(div) {
+  margin-left: var(--heading-start);
+  max-width: calc(100% - var(--heading-start));
+}
+
+.teaser > h2 {
+  max-width: min(var(--measure-heading), calc(100% - var(--heading-start)));
+}
+
+.teaserEyebrow {
+  white-space: nowrap;
+}
+
+/* phones: a longer translation may wrap rather than run off the screen */
+@media (max-width: 599px) {
+  .teaserEyebrow {
+    white-space: normal;
+  }
+}
+
+.teaser > div,
+.chapterLink {
+  width: min(100%, var(--measure-narrow));
+  margin-left: max(0px, calc((100% - var(--measure-narrow)) / 2));
+  max-width: none;
+}
+
+.chapterLink {
+  width: auto;
+}
+
+/* Phones: one left edge for heading and text, on the gutter (as in the introduction) */
+@media (max-width: 599px) {
+  .photoshop {
+    justify-items: start;
+  }
+
+  .photoshop > .narrow {
+    max-width: 22rem;
+  }
+
+  /* one left edge for everything on phones (doubled class: beats the desktop offsets) */
+  .teaser > :not(.teaserBody):not(.chapterLink):not(div),
+  .teaser.teaser > *,
+  .teaser.teaser > div,
+  .teaser .chapterLink {
+    margin-left: 0;
   }
 }

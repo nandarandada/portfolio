@@ -1,0 +1,57 @@
+/*
+ * The one tab style for the whole site (first used for the Arctic Arena study tabs):
+ * outlined pills in the text colour; the selected one filled with the page's accent.
+ * In a case, the accent and the text on it come from the case theme; elsewhere, Frosa red.
+ * Selected state: aria-selected (tabs), aria-pressed (toggles) or the .tabActive class.
+ */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tab {
+  --tab: var(--case-accent, var(--color-red));
+  --tab-on: var(--case-on-accent, var(--color-white));
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font-family: var(--font-ui);
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.tab:hover {
+  border-color: var(--tab);
+}
+
+.tab[aria-selected='true'],
+.tab[aria-pressed='true'],
+.tabActive {
+  border-color: var(--tab);
+  background: var(--tab);
+  color: var(--tab-on);
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--tab);
+  outline-offset: 3px;
+}
+
+.tab:disabled {
+  opacity: 0.32;
+  cursor: not-allowed;
+}

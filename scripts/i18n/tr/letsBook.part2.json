@@ -1,0 +1,852 @@
+{
+ "180": [
+  "B se publicó, con todas las tarifas de una habitación desplegadas.",
+  "B foi ao ar, com todas as tarifas de um quarto expandidas.",
+  "B ging live, mit allen Raten eines Zimmers aufgeklappt."
+ ],
+ "181": [
+  "Los números del test ya no están disponibles, así que no se dan.",
+  "Os números do teste não estão mais disponíveis, então nenhum é informado.",
+  "Die Zahlen des Tests sind nicht mehr verfügbar, daher werden keine genannt."
+ ],
+ "182": [
+  "De la investigación al diseño",
+  "Da pesquisa ao design",
+  "Von der Recherche zum Design"
+ ],
+ "183": [
+  "De las preguntas a los cambios en el producto.",
+  "Das perguntas às mudanças no produto.",
+  "Von Fragen zu Änderungen im Produkt."
+ ],
+ "184": [
+  "El benchmark terminó en un tablero propio: mejoras basadas en los benchmarks. Seis observaciones se convirtieron en cambios en la página de habitaciones, cada una dibujada frente a la página tal como era. Las seis se implementaron.",
+  "O benchmark terminou em um quadro próprio: melhorias baseadas nos benchmarks. Seis observações viraram mudanças na página de quartos, cada uma desenhada contra a página como era. As seis foram implementadas.",
+  "Der Benchmark mündete in ein eigenes Board: Verbesserungen auf Basis der Benchmarks. Sechs Beobachtungen wurden zu Änderungen an der Zimmerseite, jede gegen die Seite gezeichnet, wie sie war. Alle sechs wurden umgesetzt."
+ ],
+ "185": [
+  "Algunas respondían también al lado de los viajeros. Las fotos grandes y fáciles de recorrer estaban entre mis notas para los huéspedes de lujo; una sección de hotel más corta estaba en la lista de Omnibees.",
+  "Algumas também respondiam ao lado dos viajantes. Fotos grandes e fáceis de navegar estavam entre minhas notas para hóspedes de luxo; uma seção de hotel mais curta estava na lista do Omnibees.",
+  "Manche beantworteten auch die Seite der Reisenden. Große, leicht durchblätterbare Fotos standen in meinen Notizen für Luxusgäste; ein kürzerer Hotelabschnitt stand auf der Omnibees-Liste."
+ ],
+ "186": [
+  "Iconos para las principales instalaciones del hotel",
+  "Ícones para a principal estrutura do hotel",
+  "Icons für die wichtigsten Einrichtungen des Hotels"
+ ],
+ "187": [
+  "Iconos de instalaciones, antes y después",
+  "Ícones de estrutura, antes e depois",
+  "Einrichtungs-Icons, vorher und nachher"
+ ],
+ "188": [
+  "Dos versiones del resumen de Enotel Acqua Club: una larga lista de instalaciones y, después, la misma con una fila de iconos de instalaciones.",
+  "Duas versões do resumo do Enotel Acqua Club: uma longa lista de estrutura e, depois, a mesma com uma fileira de ícones.",
+  "Zwei Versionen der Übersicht von Enotel Acqua Club: eine lange Liste der Einrichtungen, dann dieselbe mit einer Reihe von Einrichtungs-Icons."
+ ],
+ "189": [
+  "Ver fotos sin abrirlas",
+  "Ver fotos sem abri-las",
+  "Fotos durchblättern, ohne sie zu öffnen"
+ ],
+ "190": [
+  "Carrusel de fotos, antes y después",
+  "Carrossel de fotos, antes e depois",
+  "Fotoslider, vorher und nachher"
+ ],
+ "191": [
+  "La tabla de habitaciones antes y después: una miniatura pequeña pasa a ser una foto más grande con flechas para recorrer.",
+  "A tabela de quartos antes e depois: uma miniatura pequena vira uma foto maior com setas para navegar.",
+  "Die Zimmertabelle vorher und nachher: Aus einem kleinen Vorschaubild wird ein größeres Foto mit Pfeilen zum Blättern."
+ ],
+ "192": [
+  "Ruta de navegación para los pasos de la reserva",
+  "Breadcrumbs para as etapas da reserva",
+  "Breadcrumbs für die Buchungsschritte"
+ ],
+ "194": [
+  "Ruta de navegación, antes y después",
+  "Breadcrumbs, antes e depois",
+  "Breadcrumbs, vorher und nachher"
+ ],
+ "195": [
+  "La tabla de habitaciones antes y después: se añade encima una barra de pasos, Hotéis, Quartos, Extras, Confirmação.",
+  "A tabela de quartos antes e depois: uma barra de etapas é adicionada acima, Hotéis, Quartos, Extras, Confirmação.",
+  "Die Zimmertabelle vorher und nachher: Darüber kommt eine Schrittleiste, Hotéis, Quartos, Extras, Confirmação."
+ ],
+ "196": [
+  "Una etiqueta de mejor precio",
+  "Uma tag de melhor preço",
+  "Ein Bestpreis-Tag"
+ ],
+ "197": [
+  "Etiqueta de mejor precio, antes y después",
+  "Tag de melhor preço, antes e depois",
+  "Bestpreis-Tag, vorher und nachher"
+ ],
+ "198": [
+  "La tabla de habitaciones antes y después: una etiqueta verde “Melhor oferta” bajo el precio.",
+  "A tabela de quartos antes e depois: uma tag verde “Melhor oferta” abaixo do preço.",
+  "Die Zimmertabelle vorher und nachher: ein grünes „Melhor oferta“-Tag unter dem Preis."
+ ],
+ "199": [
+  "Vídeos de las habitaciones",
+  "Vídeos dos quartos",
+  "Zimmervideos"
+ ],
+ "200": [
+  "Vídeo de la habitación",
+  "Vídeo do quarto",
+  "Zimmervideo"
+ ],
+ "201": [
+  "Un botón de reproducción en la foto de la habitación, y el vídeo abierto en una ventana sobre la página.",
+  "Um botão de play na foto do quarto, e o vídeo aberto em uma janela sobre a página.",
+  "Ein Play-Button auf dem Zimmerfoto und das Video in einer Lightbox über der Seite."
+ ],
+ "202": [
+  "Opciones de pago a la vista",
+  "Opções de pagamento à vista",
+  "Zahlungsoptionen im Blick"
+ ],
+ "203": [
+  "Opciones de pago, antes y después",
+  "Opções de pagamento, antes e depois",
+  "Zahlungsoptionen, vorher und nachher"
+ ],
+ "204": [
+  "La tabla de habitaciones antes y después: una línea destacada encima sobre pagar hasta en cinco plazos.",
+  "A tabela de quartos antes e depois: uma linha em destaque acima sobre pagar em até cinco parcelas.",
+  "Die Zimmertabelle vorher und nachher: darüber eine hervorgehobene Zeile zur Zahlung in bis zu fünf Raten."
+ ],
+ "205": [
+  "Una sección de hotel más corta",
+  "Uma seção de hotel mais curta",
+  "Ein kürzerer Hotelabschnitt"
+ ],
+ "206": [
+  "La descripción y las instalaciones del hotel se reducen a un resumen con un enlace “leer más”, para que las habitaciones empiecen más arriba en la página.",
+  "A descrição e a estrutura do hotel encolhem para um resumo com um link “ler mais”, para os quartos começarem mais acima na página.",
+  "Beschreibung und Einrichtungen des Hotels schrumpfen auf eine Zusammenfassung mit einem „Weiterlesen“-Link, damit die Zimmer weiter oben beginnen."
+ ],
+ "207": [
+  "Sección del hotel, antes",
+  "Seção do hotel, antes",
+  "Hotelabschnitt, vorher"
+ ],
+ "208": [
+  "La página de habitaciones con la descripción completa del hotel y una larga lista de instalaciones sobre las habitaciones.",
+  "A página de quartos com a descrição completa do hotel e uma longa lista de estrutura acima dos quartos.",
+  "Die Zimmerseite mit der vollständigen Hotelbeschreibung und einer langen Liste von Einrichtungen über den Zimmern."
+ ],
+ "209": [
+  "Sección del hotel, después",
+  "Seção do hotel, depois",
+  "Hotelabschnitt, nachher"
+ ],
+ "210": [
+  "La página de habitaciones con un resumen del hotel más corto e iconos, y las habitaciones empezando más arriba.",
+  "A página de quartos com um resumo mais curto do hotel e ícones, com os quartos começando mais acima.",
+  "Die Zimmerseite mit einer kürzeren Hotelübersicht und Icons, die Zimmer beginnen weiter oben."
+ ],
+ "211": [
+  "Implementación y resultados",
+  "Implementação e resultados",
+  "Umsetzung & Ergebnisse"
+ ],
+ "212": [
+  "Qué hice, con quién y qué se lanzó.",
+  "O que fiz, com quem e o que foi lançado.",
+  "Was ich getan habe, mit wem und was ausgeliefert wurde."
+ ],
+ "213": [
+  "Propuse una estructura para decidir qué entra en el producto",
+  "Propus uma estrutura para decidir o que entra no produto",
+  "Eine Struktur vorgeschlagen, um zu entscheiden, was ins Produkt kommt"
+ ],
+ "214": [
+  "Estructuré el proyecto de reposicionamiento en cinco fases",
+  "Estruturei o projeto de reposicionamento em cinco fases",
+  "Das Repositionierungsprojekt in fünf Phasen strukturiert"
+ ],
+ "215": [
+  "Mantuve las peticiones de los hoteles, las necesidades de los viajeros y la competencia en el mismo marco",
+  "Mantive os pedidos dos hotéis, as necessidades dos viajantes e a concorrência no mesmo quadro",
+  "Hotelwünsche, Bedürfnisse der Reisenden und Wettbewerb im selben Rahmen gehalten"
+ ],
+ "216": [
+  "Descubrimiento y experimentación",
+  "Descoberta e experimentação",
+  "Discovery und Experimente"
+ ],
+ "217": [
+  "Investigación secundaria y ocho perfiles de viajero",
+  "Pesquisa secundária e oito perfis de viajante",
+  "Sekundärforschung und acht Reisendenprofile"
+ ],
+ "218": [
+  "El cuestionario, realizado",
+  "O questionário, aplicado",
+  "Der Fragebogen, durchgeführt"
+ ],
+ "219": [
+  "El análisis competitivo de seis motores",
+  "A análise competitiva de seis motores",
+  "Die Wettbewerbsanalyse von sechs Engines"
+ ],
+ "220": [
+  "Hipótesis y propuestas de tests A/B; resultados analizados con Matheus",
+  "Hipóteses e propostas de testes A/B; resultados analisados com Matheus",
+  "Hypothesen und Vorschläge für A/B-Tests; Ergebnisse mit Matheus ausgewertet"
+ ],
+ "221": [
+  "Diseño y entrega",
+  "Design e entrega",
+  "Design und Auslieferung"
+ ],
+ "222": [
+  "Tarjetas de habitación en lugar de la tabla",
+  "Cards de quarto no lugar da tabela",
+  "Zimmerkarten statt der Tabelle"
+ ],
+ "223": [
+  "Compatibilidad de tarifas, distribución de huéspedes y validación",
+  "Compatibilidade de tarifas, distribuição de hóspedes e validação",
+  "Ratenkompatibilität, Gästeverteilung und Validierung"
+ ],
+ "224": [
+  "Carrito V2 en escritorio y móvil",
+  "Carrinho V2 no desktop e no mobile",
+  "Warenkorb V2 auf Desktop und mobil"
+ ],
+ "225": [
+  "Prevención de errores y caminos de recuperación",
+  "Prevenção de erros e caminhos de recuperação",
+  "Fehlervermeidung und Wege zur Behebung"
+ ],
+ "227": [
+  "Orientación de diseño, revisiones, discusiones sobre mis recomendaciones y el análisis de los experimentos conmigo.",
+  "Orientação de design, revisões, discussões das minhas recomendações e a análise dos experimentos comigo.",
+  "Design-Begleitung, Reviews, Diskussionen meiner Empfehlungen und die Auswertung der Experimente mit mir."
+ ],
+ "229": [
+  "La línea con los hoteles",
+  "A ponte com os hotéis",
+  "Die Verbindung zu den Hotels"
+ ],
+ "230": [
+  "Tests con usuarios, comentarios y peticiones de los hoteles, y apoyo a la investigación.",
+  "Testes com usuários, feedback e pedidos dos hotéis, e apoio à pesquisa.",
+  "Nutzertests, Feedback und Wünsche der Hotels und Unterstützung der Recherche."
+ ],
+ "231": [
+  "El equipo de producto",
+  "O time de produto",
+  "Das Produktteam"
+ ],
+ "232": [
+  "Multidisciplinar",
+  "Multidisciplinar",
+  "Multidisziplinär"
+ ],
+ "233": [
+  "Definió las reglas de negocio y construyó las soluciones elegidas.",
+  "Definiu as regras de negócio e construiu as soluções escolhidas.",
+  "Legte die Geschäftsregeln fest und baute die ausgewählten Lösungen."
+ ],
+ "234": [
+  "Las seis mejoras basadas en los benchmarks",
+  "As seis melhorias baseadas nos benchmarks",
+  "Die sechs Verbesserungen auf Basis der Benchmarks"
+ ],
+ "235": [
+  "Tarjetas de habitación en lugar de la tabla, con todas las tarifas desplegadas",
+  "Cards de quarto no lugar da tabela, com todas as tarifas expandidas",
+  "Zimmerkarten statt der Tabelle, mit allen Raten aufgeklappt"
+ ],
+ "236": [
+  "Compatibilidad de tarifas",
+  "Compatibilidade de tarifas",
+  "Ratenkompatibilität"
+ ],
+ "237": [
+  "Ventanas de distribución de huéspedes y de validación",
+  "Modais de distribuição de hóspedes e de validação",
+  "Modals für Gästeverteilung und Validierung"
+ ],
+ "238": [
+  "Los experimentos se realizaron y las soluciones elegidas se implementaron. Los resultados históricos no están disponibles, así que no se afirman cifras de conversión, ingresos ni tests.",
+  "Os experimentos foram feitos e as soluções escolhidas foram implementadas. Os resultados históricos não estão disponíveis, então nenhum número de conversão, receita ou teste é afirmado.",
+  "Die Experimente liefen, und die ausgewählten Lösungen wurden umgesetzt. Die historischen Ergebnisse sind nicht verfügbar, daher werden keine Zahlen zu Conversion, Umsatz oder Tests behauptet."
+ ],
+ "239": [
+  "Transparencia de precios",
+  "Transparência de preços",
+  "Preistransparenz"
+ ],
+ "240": [
+  "Un resumen, de la primera habitación al pago.",
+  "Um resumo, do primeiro quarto ao pagamento.",
+  "Eine Zusammenfassung, vom ersten Zimmer bis zur Zahlung."
+ ],
+ "241": [
+  "El carrito tenía que explicar precios por noche, noches, impuestos, ahorros y qué pagar ahora o en el hotel, en escritorio y en la app. La versión 2 nombra el hotel, su dirección y las fechas en lugar de un “Carrito” genérico, multiplica el precio de cada habitación por sus noches y mantiene el mismo carrito hasta el final de la compra en la web, como ya ocurría en móvil.",
+  "O carrinho precisava explicar preços por noite, noites, impostos, economias e o que pagar agora ou no hotel, no desktop e no app. A versão 2 traz o nome do hotel, o endereço e as datas em vez de um “Carrinho” genérico, multiplica o preço de cada quarto pelas noites e mantém o mesmo carrinho até o fim da compra na web, como já acontecia no mobile.",
+  "Der Warenkorb musste Preise pro Nacht, Nächte, Steuern, Ersparnisse und was jetzt oder im Hotel zu zahlen ist erklären, auf dem Desktop und in der App. Version 2 nennt Hotel, Adresse und Daten statt eines generischen „Warenkorbs“, multipliziert den Preis jedes Zimmers mit seinen Nächten und behält denselben Warenkorb im Web bis zum Ende des Kaufs, wie es mobil schon war."
+ ],
+ "242": [
+  "Carrito, web V1",
+  "Carrinho, web V1",
+  "Warenkorb, Web V1"
+ ],
+ "243": [
+  "Dos versiones del primer carrito web: habitaciones con sus huéspedes y precios, el total, los ahorros y el número de personas ubicadas.",
+  "Duas versões do primeiro carrinho web: quartos com seus hóspedes e preços, o total, as economias e a contagem de pessoas alocadas.",
+  "Zwei Versionen des ersten Web-Warenkorbs: Zimmer mit ihren Gästen und Preisen, die Summe, die Ersparnis und die Anzahl der verteilten Personen."
+ ],
+ "244": [
+  "Carrito, web V2, impuestos con su importe",
+  "Carrinho, web V2, impostos com seu valor",
+  "Warenkorb, Web V2, Steuern mit Betrag"
+ ],
+ "245": [
+  "El segundo carrito web para Hotel Wood: dos habitaciones, cada una R$ 500,00 × 3 noites, una línea de impuestos con su importe y el total.",
+  "O segundo carrinho web para o Hotel Wood: dois quartos, cada um R$ 500,00 × 3 noites, uma linha de impostos com o valor e o total.",
+  "Der zweite Web-Warenkorb für Hotel Wood: zwei Zimmer, je R$ 500,00 × 3 noites, eine Steuerzeile mit Betrag und die Summe."
+ ],
+ "246": [
+  "Carrito, web V2, total con una nota",
+  "Carrinho, web V2, total com uma nota",
+  "Warenkorb, Web V2, Summe mit Hinweis"
+ ],
+ "247": [
+  "El mismo carrito sin la línea de impuestos: el total con un asterisco y una nota de que los impuestos están incluidos.",
+  "O mesmo carrinho sem a linha de impostos: o total com um asterisco e uma nota de que os impostos estão incluídos.",
+  "Derselbe Warenkorb ohne Steuerzeile: die Summe mit Sternchen und dem Hinweis, dass Steuern enthalten sind."
+ ],
+ "248": [
+  "¿Qué forma de mostrar los impuestos convierte mejor? Creemos que los usuarios prefieren ver los importes desglosados desde el principio.",
+  "Qual forma de mostrar os impostos converte melhor? Acreditamos que os usuários preferem os valores discriminados desde o início.",
+  "Welche Darstellung der Steuern konvertiert besser? Wir glauben, dass Nutzer die Beträge lieber von Anfang an aufgeschlüsselt sehen."
+ ],
+ "249": [
+  "Ambos tratamientos se diseñaron para el test. Cuál se publicó no consta en los materiales, así que no se marca ninguno.",
+  "Os dois tratamentos foram desenhados para o teste. Qual foi ao ar não está registrado nos materiais, então nenhum é marcado.",
+  "Beide Varianten wurden für den Test gestaltet. Welche live ging, ist in den Unterlagen nicht vermerkt, daher ist keine markiert."
+ ],
+ "250": [
+  "Flexible",
+  "Flexível",
+  "Flexibel"
+ ],
+ "251": [
+  "Una parte antes, otra después",
+  "Parte antes, parte depois",
+  "Ein Teil vorher, ein Teil danach"
+ ],
+ "252": [
+  "50 % pagado en el hotel, más 50 % ahora en hasta 6 plazos",
+  "50% pago no hotel, mais 50% agora em até 6 parcelas",
+  "50 % im Hotel bezahlt, dazu 50 % jetzt in bis zu 6 Raten"
+ ],
+ "253": [
+  "Flexible, opcional",
+  "Flexível, opcional",
+  "Flexibel, optional"
+ ],
+ "254": [
+  "División opcional",
+  "Divisão opcional",
+  "Optional aufgeteilt"
+ ],
+ "255": [
+  "En el hotel, o 50 % ahora",
+  "No hotel, ou 50% agora",
+  "Im Hotel oder 50 % jetzt"
+ ],
+ "256": [
+  "Opcional",
+  "Opcional",
+  "Optional"
+ ],
+ "257": [
+  "Antes o después",
+  "Antes ou depois",
+  "Vorher oder danach"
+ ],
+ "258": [
+  "En el hotel, o ahora en hasta 6 plazos",
+  "No hotel, ou agora em até 6 parcelas",
+  "Im Hotel oder jetzt in bis zu 6 Raten"
+ ],
+ "259": [
+  "Carrito, app V1",
+  "Carrinho, app V1",
+  "Warenkorb, App V1"
+ ],
+ "260": [
+  "El primer carrito de la app, oscuro, con dos habitaciones, impuestos y un total.",
+  "O primeiro carrinho do app, escuro, com dois quartos, impostos e um total.",
+  "Der erste App-Warenkorb, dunkel, mit zwei Zimmern, Steuern und einer Summe."
+ ],
+ "261": [
+  "Carrito, app V2",
+  "Carrinho, app V2",
+  "Warenkorb, App V2"
+ ],
+ "262": [
+  "El carrito de la app rediseñado, más cerca de la web: el hotel y las fechas en la cabecera, habitaciones con sus noches y los dos tratamientos de impuestos.",
+  "O carrinho do app redesenhado, mais próximo da web: o hotel e as datas no cabeçalho, quartos com suas noites e os dois tratamentos de impostos.",
+  "Der neu gestaltete App-Warenkorb, näher am Web: Hotel und Daten im Header, Zimmer mit ihren Nächten und die beiden Steuervarianten."
+ ],
+ "263": [
+  "La versión de la app se acercó a la web, incluidos los colores por los que habían preguntado algunos clientes.",
+  "A versão do app ficou mais próxima da web, incluindo as cores sobre as quais alguns clientes tinham perguntado.",
+  "Die App-Version wurde an das Web angeglichen, einschließlich Farben, nach denen manche Kunden gefragt hatten."
+ ],
+ "264": [
+  "Flujo de reserva en móvil",
+  "Fluxo de reserva no mobile",
+  "Mobiler Buchungsflow"
+ ],
+ "265": [
+  "Cinco pantallas de móvil: el carrito como estimación para 6 personas, resultados de búsqueda que avisan de que 6 personas necesitan más de una habitación, una habitación elegida con 4 de 6 personas ubicadas y el formulario de huéspedes de cada habitación.",
+  "Cinco telas de celular: o carrinho como estimativa para 6 pessoas, resultados de busca avisando que 6 pessoas precisam de mais de um quarto, um quarto escolhido com 4 de 6 pessoas alocadas e o formulário de hóspedes de cada quarto.",
+  "Fünf Smartphone-Screens: der Warenkorb als Schätzung für 6 Personen, Suchergebnisse mit dem Hinweis, dass 6 Personen mehr als ein Zimmer brauchen, ein gewähltes Zimmer mit 4 von 6 verteilten Personen und das Gästeformular für jedes Zimmer."
+ ],
+ "266": [
+  "Pago fallido",
+  "Pagamento recusado",
+  "Zahlung fehlgeschlagen"
+ ],
+ "267": [
+  "Un resumen de reserva con una etiqueta roja de pago fallido, un código de reserva y la nota de que la reserva esperará un pago válido hasta una hora indicada antes de cancelarse.",
+  "Um resumo de reserva com uma tag vermelha de pagamento recusado, um código de reserva e a nota de que a reserva vai aguardar um pagamento válido até um horário informado antes de ser cancelada.",
+  "Eine Buchungsübersicht mit rotem Tag für die fehlgeschlagene Zahlung, einem Buchungscode und dem Hinweis, dass die Buchung bis zu einer genannten Uhrzeit auf eine gültige Zahlung wartet, bevor sie storniert wird."
+ ],
+ "268": [
+  "Cuando falla un pago, la reserva se mantiene con su código, y el resumen dice hasta cuándo esperará un pago válido.",
+  "Quando um pagamento falha, a reserva fica guardada com o código, e o resumo diz até quando ela vai esperar um pagamento válido.",
+  "Schlägt eine Zahlung fehl, wird die Buchung mit ihrem Code gehalten, und die Übersicht sagt, bis wann sie auf eine gültige Zahlung wartet."
+ ],
+ "269": [
+  "La evolución de un motor de reservas directas",
+  "Evoluindo um motor de reservas diretas",
+  "Eine Direktbuchungs-Engine weiterentwickeln"
+ ],
+ "270": [
+  "Un motor de reservas que permite a los hoteles vender habitaciones en sus propias webs. Como diseñadora principal responsable en Pmweb, investigué a viajeros y competidores, estructuré cómo se elegían las mejoras y probé decisiones clave con experimentos A/B.",
+  "Um motor de reservas que permite aos hotéis vender quartos nos próprios sites. Como designer principal responsável por ele na Pmweb, pesquisei viajantes e concorrentes, estruturei como as melhorias eram escolhidas e testei decisões-chave com experimentos A/B.",
+  "Eine Buchungsengine, mit der Hotels Zimmer auf ihren eigenen Websites verkaufen. Als hauptverantwortliche Designerin bei Pmweb erforschte ich Reisende und Wettbewerber, strukturierte, wie Verbesserungen ausgewählt wurden, und testete zentrale Entscheidungen mit A/B-Experimenten."
+ ],
+ "271": [
+  "Plataformas",
+  "Plataformas",
+  "Plattformen"
+ ],
+ "272": [
+  "Selección de habitación, diseño final de escritorio",
+  "Seleção de quarto, design final desktop",
+  "Zimmerauswahl, finales Desktop-Design"
+ ],
+ "273": [
+  "Una página de selección de habitación de Letsbook para Enotel Convention & Spa en Porto de Galinhas: la cabecera verde azulada con la búsqueda, las fotos y el resumen del hotel y la primera tarjeta de habitación bajo el título de sugerencias.",
+  "Uma página de seleção de quarto do Letsbook para o Enotel Convention & Spa em Porto de Galinhas: o cabeçalho verde-azulado com a busca, as fotos e o resumo do hotel e o primeiro card de quarto abaixo do título de sugestões.",
+  "Eine Letsbook-Zimmerauswahlseite für das Enotel Convention & Spa in Porto de Galinhas: der petrolfarbene Header mit der Suche, Fotos und Übersicht des Hotels und die erste Zimmerkarte unter der Überschrift mit den Vorschlägen."
+ ],
+ "274": [
+  "Selección de habitación, diseño final móvil",
+  "Seleção de quarto, design final mobile",
+  "Zimmerauswahl, finales mobiles Design"
+ ],
+ "275": [
+  "El mismo paso en un móvil: bajo “Nossas sugestões para você”, la tarjeta de la habitación Luxo | Individual con su carrusel de fotos, capacidad y descripción.",
+  "A mesma etapa no celular: em “Nossas sugestões para você”, o card do quarto Luxo | Individual com carrossel de fotos, capacidade e descrição.",
+  "Derselbe Schritt auf dem Smartphone: unter „Nossas sugestões para você“ die Zimmerkarte Luxo | Individual mit Fotoslider, Kapazität und Beschreibung."
+ ],
+ "276": [
+  "Interactivo",
+  "Interativo",
+  "Interaktiv"
+ ],
+ "277": [
+  "Explora la lógica de reserva",
+  "Explore a lógica de reserva",
+  "Die Buchungslogik erkunden"
+ ],
+ "278": [
+  "Cambia el número de adultos y niños, elige habitaciones y tarifas y continúa. La primera tarifa que eliges fija las condiciones de pago y reembolso de toda la reserva, cada habitación necesita un adulto y las habitaciones deben alojar a todas las personas de la búsqueda. La interfaz sigue en portugués, tal como se lanzó; un panel debajo explica cada regla en español cuando se activa.",
+  "Mude o número de adultos e crianças, escolha quartos e tarifas e continue. A primeira tarifa escolhida define as condições de pagamento e reembolso da reserva inteira, todo quarto precisa de um adulto e os quartos precisam acomodar todas as pessoas da busca. A interface continua em português, como foi lançada; um painel abaixo explica cada regra em português quando ela é acionada.",
+  "Ändern Sie die Zahl der Erwachsenen und Kinder, wählen Sie Zimmer und Raten und fahren Sie fort. Die erste gewählte Rate legt die Zahlungs- und Erstattungsbedingungen der ganzen Buchung fest, jedes Zimmer braucht einen Erwachsenen, und die Zimmer müssen alle Personen der Suche aufnehmen. Die Oberfläche bleibt auf Portugiesisch, wie ausgeliefert; ein Panel darunter erklärt jede Regel auf Deutsch, sobald sie greift."
+ ],
+ "279": [
+  "Elige una tarifa y después una con otras condiciones",
+  "Escolha uma tarifa e depois uma com outras condições",
+  "Eine Rate wählen, dann eine mit anderen Bedingungen"
+ ],
+ "280": [
+  "Elige más habitaciones que adultos",
+  "Escolha mais quartos do que adultos",
+  "Mehr Zimmer als Erwachsene wählen"
+ ],
+ "281": [
+  "Continúa antes de que todos tengan habitación",
+  "Continue antes de todos terem um quarto",
+  "Fortfahren, bevor alle ein Zimmer haben"
+ ],
+ "282": [
+  "Simplificar las reglas de reserva",
+  "Simplificando as regras de reserva",
+  "Buchungsregeln vereinfachen"
+ ],
+ "283": [
+  "Reglas que los huéspedes nunca deberían tener que aprender.",
+  "Regras que os hóspedes nunca deveriam precisar aprender.",
+  "Regeln, die Gäste nie lernen sollten müssen."
+ ],
+ "284": [
+  "Detrás de cada reserva había reglas definidas por el equipo de producto. Las habitaciones de una reserva deben compartir condiciones de pago y reembolso. Cada habitación necesita un adulto. Las habitaciones elegidas deben alojar a todas las personas de la búsqueda. Mi parte fue hacer que la interfaz llevara esas reglas, para que un huésped se las encuentre como elecciones claras y no como errores al final.",
+  "Por trás de cada reserva havia regras definidas pelo time de produto. Os quartos de uma reserva precisam compartilhar condições de pagamento e reembolso. Todo quarto precisa de um adulto. Os quartos escolhidos precisam acomodar todas as pessoas da busca. Meu papel foi fazer a interface carregar essas regras, para que o hóspede as encontre como escolhas claras e não como erros no final.",
+  "Hinter jeder Buchung standen Regeln, die das Produktteam festgelegt hatte. Zimmer einer Reservierung müssen dieselben Zahlungs- und Erstattungsbedingungen haben. Jedes Zimmer braucht einen Erwachsenen. Die gewählten Zimmer müssen alle Personen der Suche aufnehmen. Mein Teil war, die Oberfläche diese Regeln tragen zu lassen, damit Gäste ihnen als klare Wahlmöglichkeiten begegnen statt als Fehler am Ende."
+ ],
+ "285": [
+  "Pruébalas abajo, en un prototipo retrospectivo que construí en 2026 con código y herramientas de IA a partir de las reglas y pantallas originales.",
+  "Teste-as abaixo, em um protótipo retrospectivo que construí em 2026 com código e ferramentas de IA a partir das regras e telas originais.",
+  "Probieren Sie sie unten aus, in einem retrospektiven Prototyp, den ich 2026 mit Code und KI-Tools aus den ursprünglichen Regeln und Screens gebaut habe."
+ ],
+ "286": [
+  "Las habitaciones de una reserva comparten condiciones de pago y reembolso",
+  "Os quartos de uma reserva compartilham condições de pagamento e reembolso",
+  "Zimmer einer Buchung teilen Zahlungs- und Erstattungsbedingungen"
+ ],
+ "287": [
+  "La primera tarifa elegida fija las condiciones; las tarifas distintas se desactivan, con el motivo en un tooltip.",
+  "A primeira tarifa escolhida define as condições; as tarifas diferentes ficam desativadas, com o motivo em um tooltip.",
+  "Die erste gewählte Rate legt die Bedingungen fest; abweichende Raten werden deaktiviert, mit dem Grund im Tooltip."
+ ],
+ "288": [
+  "Al menos un adulto en cada habitación",
+  "Pelo menos um adulto em cada quarto",
+  "Mindestens ein Erwachsener in jedem Zimmer"
+ ],
+ "289": [
+  "Elegir más habitaciones que adultos pregunta si se quieren añadir adultos, mostrando el cambio.",
+  "Escolher mais quartos do que adultos pergunta se deseja adicionar adultos, mostrando a mudança.",
+  "Wer mehr Zimmer als Erwachsene wählt, wird gefragt, ob Erwachsene hinzugefügt werden sollen, mit der Änderung angezeigt."
+ ],
+ "290": [
+  "Las habitaciones deben alojar a todas las personas buscadas",
+  "Os quartos precisam acomodar todas as pessoas buscadas",
+  "Die Zimmer müssen alle gesuchten Personen aufnehmen"
+ ],
+ "291": [
+  "Un recuento continuo de las personas ubicadas; continuar sin completarlo ofrece dos salidas: cambiar la búsqueda o elegir más habitaciones.",
+  "Uma contagem contínua das pessoas alocadas; continuar faltando gente oferece duas saídas: mudar a busca ou escolher mais quartos.",
+  "Eine laufende Zählung der verteilten Personen; wer zu früh fortfährt, bekommt zwei Auswege: die Suche ändern oder mehr Zimmer wählen."
+ ],
+ "292": [
+  "Los huéspedes se ubican en las habitaciones en el paso siguiente",
+  "Os hóspedes são alocados nos quartos na etapa seguinte",
+  "Gäste werden im nächsten Schritt auf die Zimmer verteilt"
+ ],
+ "293": [
+  "Hasta entonces, el total se muestra como una estimación para el grupo.",
+  "Até lá, o total aparece como uma estimativa para o grupo.",
+  "Bis dahin wird die Summe als Schätzung für die Gruppe gezeigt."
+ ],
+ "294": [
+  "La tarifa sugerida, fijada",
+  "A tarifa sugerida, fixada",
+  "Die vorgeschlagene Rate, angeheftet"
+ ],
+ "295": [
+  "Una tarjeta de habitación: Luxo | Individual, la Tarifa Normal sugerida fijada con una marca que indica dos tarifas seleccionadas, el selector Nº de quartos y la pestaña Tarifas.",
+  "Um card de quarto: Luxo | Individual, a Tarifa Normal sugerida fixada com uma marca mostrando duas tarifas selecionadas, o seletor Nº de quartos e a aba Tarifas.",
+  "Eine Zimmerkarte: Luxo | Individual, die vorgeschlagene Tarifa Normal angeheftet mit einer Markierung für zwei gewählte Raten, der Nº-de-quartos-Wähler und der Tab Tarifas."
+ ],
+ "296": [
+  "Al menos un adulto por habitación",
+  "Pelo menos um adulto por quarto",
+  "Mindestens ein Erwachsener pro Zimmer"
+ ],
+ "297": [
+  "Una ventana que dice que cada habitación necesita al menos un adulto y pregunta si subir el número de adultos de 2 a 3, con botones para aumentar o no.",
+  "Um modal dizendo que todo quarto precisa de pelo menos um adulto e perguntando se quer aumentar o número de adultos de 2 para 3, com botões para aumentar ou não.",
+  "Ein Modal, das sagt, dass jedes Zimmer mindestens einen Erwachsenen braucht, und fragt, ob die Zahl der Erwachsenen von 2 auf 3 erhöht werden soll, mit Buttons zum Erhöhen oder nicht."
+ ],
+ "298": [
+  "No caben todos",
+  "Nem todos cabem",
+  "Nicht alle passen hinein"
+ ],
+ "299": [
+  "Una ventana que dice que la búsqueda era para 6 personas pero las habitaciones elegidas solo alojan a 4, con dos opciones: cambiar la búsqueda o elegir más habitaciones.",
+  "Um modal dizendo que a busca era para 6 pessoas, mas os quartos escolhidos só acomodam 4, com duas opções: mudar a busca ou escolher mais quartos.",
+  "Ein Modal, das sagt, dass die Suche für 6 Personen war, die gewählten Zimmer aber nur 4 aufnehmen, mit zwei Optionen: die Suche ändern oder mehr Zimmer wählen."
+ ],
+ "300": [
+  "Ubicar a todos",
+  "Alocando todos",
+  "Alle unterbringen"
+ ],
+ "301": [
+  "Dos estados del carrito: 3 de 7 personas ubicadas, con una barra parcial, y después todas ubicadas.",
+  "Dois estados do carrinho: 3 de 7 pessoas alocadas, com uma barra parcial, depois todas alocadas.",
+  "Zwei Zustände des Warenkorbs: 3 von 7 Personen verteilt, mit Teilleiste, dann alle verteilt."
+ ],
+ "302": [
+  "De los archivos de diseño, tal como se lanzó la interfaz, en portugués: la tarifa sugerida fijada, las dos ventanas de validación y el recuento continuo.",
+  "Dos arquivos de design, como a interface foi lançada, em português: a tarifa sugerida fixada, os dois modais de validação e a contagem contínua.",
+  "Aus den Designdateien, wie die Oberfläche ausgeliefert wurde, auf Portugiesisch: die angeheftete vorgeschlagene Rate, die beiden Validierungs-Modals und die laufende Zählung."
+ ],
+ "303": [
+  "Las mismas reglas en móvil",
+  "As mesmas regras no mobile",
+  "Dieselben Regeln mobil"
+ ],
+ "304": [
+  "Las dos ventanas de validación en un móvil, sobre los resultados de búsqueda.",
+  "Os dois modais de validação no celular, sobre os resultados da busca.",
+  "Die beiden Validierungs-Modals auf dem Smartphone, über den Suchergebnissen."
+ ],
+ "305": [
+  "Comparar habitaciones",
+  "Comparando quartos",
+  "Zimmer vergleichen"
+ ],
+ "306": [
+  "Una comparación de hasta cuatro habitaciones, con reglas propias: los elementos en un orden fijo, los que no tiene ninguna habitación se ocultan, los que faltan en la mayoría van al final, y no se compara nada que varíe según la tarifa.",
+  "Uma comparação de até quatro quartos, com regras próprias: itens em ordem fixa, itens que nenhum quarto tem ficam ocultos, os que faltam na maioria vão para o fim, e nada que varie por tarifa é comparado.",
+  "Ein Vergleich von bis zu vier Zimmern, mit eigenen Regeln: Punkte in fester Reihenfolge, was kein Zimmer hat, wird ausgeblendet, was den meisten fehlt, rückt nach unten, und nichts, was je nach Rate variiert, wird verglichen."
+ ],
+ "307": [
+  "Comparación de habitaciones",
+  "Comparação de quartos",
+  "Zimmervergleich"
+ ],
+ "308": [
+  "Una ventana de comparación con cuatro habitaciones una al lado de otra, la recomendada destacada, y filas para tamaño, capacidad, niños, camas, aire acondicionado, accesibilidad, balcón y bañera.",
+  "Um modal de comparação com quatro quartos lado a lado, o recomendado em destaque, e linhas para tamanho, capacidade, crianças, camas, ar-condicionado, acessibilidade, varanda e banheira.",
+  "Ein Vergleichs-Modal mit vier Zimmern nebeneinander, das empfohlene hervorgehoben, und Zeilen für Größe, Kapazität, Kinder, Betten, Klimaanlage, Barrierefreiheit, Balkon und Badewanne."
+ ],
+ "309": [
+  "Estructurar el desarrollo de producto",
+  "Estruturando o desenvolvimento de produto",
+  "Die Produktentwicklung strukturieren"
+ ],
+ "310": [
+  "Decidir qué entra en el producto.",
+  "Decidindo o que entra no produto.",
+  "Entscheiden, was ins Produkt kommt."
+ ],
+ "311": [
+  "Las ideas llegaban al producto desde muchas direcciones: Customer Success, el equipo comercial, los hoteles clientes y el mercado. Mi propuesta nombró el problema con claridad: muchas de esas ideas se perdían o se convertían en prioridades sin un método definido.",
+  "As ideias chegavam ao produto de muitas direções: Customer Success, o time comercial, os hotéis clientes e o mercado. Minha proposta nomeou o problema com clareza: muitas dessas ideias se perdiam ou viravam prioridade sem um método definido.",
+  "Ideen erreichten das Produkt aus vielen Richtungen: Customer Success, Vertrieb, Hotelkunden und der Markt. Mein Vorschlag benannte das Problem klar: Viele dieser Ideen gingen verloren oder wurden ohne definierte Methode zu Prioritäten."
+ ],
+ "312": [
+  "Propuse una estructura que sopesa tres miradas antes de que nada llegue al backlog —la del cliente, la de la empresa y la del usuario—, alimentada por lo que oyen Customer Success y el equipo comercial. Estudios de benchmark, una propuesta de valor y estudios separados con viajeros y con hoteles comparan lo que la gente dice querer con lo que realmente usa o compra. Lean Startup era su columna vertebral: hasta que se prueba, todo es una hipótesis.",
+  "Propus uma estrutura que pesa três visões antes de qualquer coisa chegar ao backlog — a do cliente, a da empresa e a do usuário —, alimentada pelo que o Customer Success e o time comercial escutam. Estudos de benchmark, uma proposta de valor e estudos separados com viajantes e com hotéis comparam o que as pessoas dizem querer com o que de fato usam ou compram. O Lean Startup era a espinha dorsal: até ser testado, tudo é hipótese.",
+  "Ich schlug eine Struktur vor, die drei Sichtweisen abwägt, bevor etwas ins Backlog kommt – die des Kunden, des Unternehmens und der Nutzer –, gespeist von dem, was Customer Success und Vertrieb hören. Benchmark-Studien, ein Wertversprechen und getrennte Studien mit Reisenden und mit Hotels vergleichen, was Menschen sagen zu wollen, mit dem, was sie tatsächlich nutzen oder kaufen. Lean Startup war das Rückgrat: Bis es getestet ist, ist alles eine Hypothese."
+ ],
+ "313": [
+  "La propuesta para decidir qué entra en el producto",
+  "A proposta para decidir o que entra no produto",
+  "Der Vorschlag, um zu entscheiden, was ins Produkt kommt"
+ ],
+ "314": [
+  "La primera fase de la propuesta: la mirada del cliente (Product Manager), la de la empresa (Product Owner) y la del usuario (UX Strategy), con aportaciones de Customer Success y del equipo comercial, que confluyen en estudios de benchmark, una propuesta de valor y estudios con viajeros y con hoteles, junto a cinco métodos de investigación Lean Startup.",
+  "A primeira fase da proposta: a visão do cliente (Product Manager), a da empresa (Product Owner) e a do usuário (UX Strategy), com contribuições do Customer Success e do time comercial, que se juntam em estudos de benchmark, uma proposta de valor e estudos com viajantes e com hotéis, ao lado de cinco métodos de pesquisa Lean Startup.",
+  "Die erste Phase des Vorschlags: die Sicht des Kunden (Product Manager), des Unternehmens (Product Owner) und der Nutzer (UX Strategy), mit Input von Customer Success und Vertrieb, zusammengeführt in Benchmark-Studien, ein Wertversprechen und Studien mit Reisenden und mit Hotels, neben fünf Lean-Startup-Forschungsmethoden."
+ ],
+ "315": [
+  "Mi propuesta, reproducida en inglés a partir del tablero original: la planificación previa al backlog, los roles de ejecución, el esqueleto Lean Startup y los primeros pasos en Pmweb. Se muestra como propuesta: no se afirma su adopción en toda la empresa.",
+  "Minha proposta, reproduzida em inglês a partir do quadro original: o planejamento pré-backlog, os papéis de execução, o esqueleto Lean Startup e os primeiros passos na Pmweb. Ela aparece como proposta: a adoção pela empresa inteira não é afirmada.",
+  "Mein Vorschlag, aus dem Original-Board ins Englische übertragen: die Planung vor dem Backlog, die Rollen der Umsetzung, das Lean-Startup-Gerüst und die ersten Schritte bei Pmweb. Er wird als Vorschlag gezeigt: Eine unternehmensweite Einführung wird nicht behauptet."
+ ],
+ "317": [
+  "La propuesta original en portugués, en cuatro páginas, con sus diagramas.",
+  "A proposta original em português, em quatro páginas, com seus diagramas.",
+  "Der ursprüngliche Vorschlag auf Portugiesisch, auf vier Seiten, mit seinen Diagrammen."
+ ],
+ "318": [
+  "El nombre de un compañero está oculto en dos lugares.",
+  "O primeiro nome de um colega está oculto em dois lugares.",
+  "Der Vorname einer Kollegin oder eines Kollegen ist an zwei Stellen verdeckt."
+ ],
+ "319": [
+  "Fase 1 · Planificación previa al backlog",
+  "Fase 1 · Planejamento pré-backlog",
+  "Phase 1 · Planung vor dem Backlog"
+ ],
+ "320": [
+  "La primera fase original: las miradas del cliente, de la empresa y del usuario, las aportaciones de Customer Success y del equipo comercial, los cuatro estudios y los métodos Lean Startup, en portugués.",
+  "A primeira fase original: as visões do cliente, da empresa e do usuário, as contribuições do Customer Success e do time comercial, os quatro estudos e os métodos Lean Startup, em português.",
+  "Die ursprüngliche erste Phase: die Sichten von Kunde, Unternehmen und Nutzern, der Input von Customer Success und Vertrieb, die vier Studien und die Lean-Startup-Methoden, auf Portugiesisch."
+ ],
+ "321": [
+  "Fase 2 · Ejecución",
+  "Fase 2 · Execução",
+  "Phase 2 · Umsetzung"
+ ],
+ "322": [
+  "La segunda fase original: Project Manager, UX Designer, Dev y Quality Assurance, cada uno con sus responsabilidades, en portugués.",
+  "A segunda fase original: Project Manager, UX Designer, Dev e Quality Assurance, cada um com suas responsabilidades, em português.",
+  "Die ursprüngliche zweite Phase: Project Manager, UX Designer, Dev und Quality Assurance, jeweils mit ihren Aufgaben, auf Portugiesisch."
+ ],
+ "323": [
+  "Esqueleto metodológico",
+  "Esqueleto metodológico",
+  "Methodisches Gerüst"
+ ],
+ "324": [
+  "El esqueleto Lean Startup original: tres principios, el MVP y dónde entran UX y UX Strategy, en portugués.",
+  "O esqueleto Lean Startup original: três princípios, o MVP e onde entram UX e UX Strategy, em português.",
+  "Das ursprüngliche Lean-Startup-Gerüst: drei Prinzipien, das MVP und wo UX und UX Strategy ins Spiel kommen, auf Portugiesisch."
+ ],
+ "325": [
+  "Primeros pasos en Pmweb",
+  "Primeiros passos na Pmweb",
+  "Erste Schritte bei Pmweb"
+ ],
+ "326": [
+  "Los primeros pasos originales en Pmweb, cinco recuadros con sus descripciones, en portugués.",
+  "Os primeiros passos originais na Pmweb, cinco caixas com suas descrições, em português.",
+  "Die ursprünglichen ersten Schritte bei Pmweb, fünf Kästen mit ihren Beschreibungen, auf Portugiesisch."
+ ],
+ "327": [
+  "¿Cómo podemos elegir mejor lo que entra en el producto?",
+  "Como podemos escolher melhor o que entra no produto?",
+  "Wie können wir besser wählen, was ins Produkt kommt?"
+ ],
+ "328": [
+  "La pregunta en el centro de mi propuesta, traducida del portugués.",
+  "A pergunta no centro da minha proposta, traduzida do português.",
+  "Die Frage im Zentrum meines Vorschlags, aus dem Portugiesischen übersetzt."
+ ],
+ "329": [
+  "Propuse el método y estructuré con él el proyecto de reposicionamiento. Su adopción formal en toda la empresa no está documentada, así que no se afirma.",
+  "Propus o método e estruturei com ele o projeto de reposicionamento. A adoção formal pela empresa inteira não está documentada, então não é afirmada.",
+  "Ich schlug die Methode vor und strukturierte damit das Repositionierungsprojekt. Ihre formelle Einführung im ganzen Unternehmen ist nicht dokumentiert und wird daher nicht behauptet."
+ ],
+ "330": [
+  "La mirada del cliente",
+  "A visão do cliente",
+  "Die Sicht des Kunden"
+ ],
+ "332": [
+  "Negocio, tecnología y UX juntos: la estrategia y la hoja de ruta.",
+  "Negócio, tecnologia e UX juntos: a estratégia e o roadmap.",
+  "Business, Technologie und UX zusammen: die Strategie und die Roadmap."
+ ],
+ "333": [
+  "La mirada de la empresa",
+  "A visão da empresa",
+  "Die Sicht des Unternehmens"
+ ],
+ "335": [
+  "La solución y el backlog: cómo se definen y aceptan las historias.",
+  "A solução e o backlog: como as histórias são definidas e aceitas.",
+  "Die Lösung und das Backlog: wie Stories definiert und abgenommen werden."
+ ],
+ "336": [
+  "La mirada del usuario",
+  "A visão do usuário",
+  "Die Sicht der Nutzer"
+ ],
+ "338": [
+  "Estrategia de negocio, innovación de valor e investigación con usuarios validada.",
+  "Estratégia de negócio, inovação de valor e pesquisa com usuários validada.",
+  "Geschäftsstrategie, Wertinnovation und validierte Nutzerforschung."
+ ],
+ "339": [
+  "Aportaciones de los clientes",
+  "Contribuições dos clientes",
+  "Input von Kunden"
+ ],
+ "340": [
+  "Customer Success, comercial",
+  "Customer Success, comercial",
+  "Customer Success, Vertrieb"
+ ],
+ "341": [
+  "En contacto directo con los hoteles y con el mercado.",
+  "Em contato direto com os hotéis e com o mercado.",
+  "Im direkten Kontakt mit Hotels und dem Markt."
+ ],
+ "342": [
+  "El proyecto de reposicionamiento",
+  "O projeto de reposicionamento",
+  "Das Repositionierungsprojekt"
+ ],
+ "343": [
+  "Estructuré el proyecto de reposicionamiento en cinco fases. Los tableros de investigación y benchmark que siguen llevan las etiquetas de las fases 1, 3 y 4.",
+  "Estruturei o projeto de reposicionamento em cinco fases. Os quadros de pesquisa e de benchmark a seguir trazem os rótulos das fases 1, 3 e 4.",
+  "Ich strukturierte das Repositionierungsprojekt in fünf Phasen. Die folgenden Research- und Benchmark-Boards tragen die Labels der Phasen 1, 3 und 4."
+ ],
+ "344": [
+  "Fase 1",
+  "Fase 1",
+  "Phase 1"
+ ],
+ "345": [
+  "Hipótesis sobre perfiles de viajero; una encuesta enviada para validarlas.",
+  "Hipóteses sobre perfis de viajante; uma pesquisa enviada para validá-las.",
+  "Hypothesen zu Reisendenprofilen; eine Umfrage zur Validierung verschickt."
+ ],
+ "346": [
+  "Fase 2",
+  "Fase 2",
+  "Phase 2"
+ ],
+ "347": [
+  "Afinar los perfiles; revisar Letsbook tal como era.",
+  "Refinar os perfis; revisar o Letsbook como era.",
+  "Die Profile verfeinern; Letsbook, wie es war, überprüfen."
+ ],
+ "348": [
+  "Fase 3",
+  "Fase 3",
+  "Phase 3"
+ ],
+ "349": [
+  "Investigación centrada en los perfiles, comparada con el producto.",
+  "Pesquisa focada nos perfis, comparada com o produto.",
+  "Auf die Profile fokussierte Recherche, mit dem Produkt verglichen."
+ ],
+ "350": [
+  "Fase 4",
+  "Fase 4",
+  "Phase 4"
+ ],
+ "351": [
+  "Un benchmark de motores de turismo y de negocios; optimización de la conversión.",
+  "Um benchmark de motores de turismo e de negócios; otimização de conversão.",
+  "Ein Benchmark von Tourismus- und Business-Engines; Conversion-Optimierung."
+ ],
+ "352": [
+  "Fase 5",
+  "Fase 5",
+  "Phase 5"
+ ],
+ "353": [
+  "Revisar el backlog; planificar las siguientes acciones.",
+  "Revisar o backlog; planejar as próximas ações.",
+  "Das Backlog überprüfen; die nächsten Schritte planen."
+ ],
+ "354": [
+  "De la página de Figma del proyecto de reposicionamiento, traducido del portugués.",
+  "Da página do Figma do projeto de reposicionamento, traduzido do português.",
+  "Von der Figma-Seite des Repositionierungsprojekts, aus dem Portugiesischen übersetzt."
+ ],
+ "355": [
+  "Customer Success, la línea con los hoteles",
+  "Customer Success, a ponte com os hotéis",
+  "Customer Success, die Verbindung zu den Hotels"
+ ],
+ "356": [
+  "Customer Success era nuestra conexión directa con los hoteles clientes. Participaban en los tests con usuarios, traían comentarios de los hoteles existentes y peticiones de los nuevos, nos ayudaban a entender lo que necesitaban los clientes y apoyaban la investigación. A través de ellos, el lado de los hoteles y el de los viajeros se encontraban en las mismas decisiones.",
+  "O Customer Success era nossa conexão direta com os hotéis clientes. Eles participavam dos testes com usuários, traziam feedback dos hotéis atuais e pedidos dos novos, nos ajudavam a entender o que os clientes precisavam e apoiavam a pesquisa. Por meio deles, o lado dos hotéis e o dos viajantes se encontravam nas mesmas decisões.",
+  "Customer Success war unsere direkte Verbindung zu den Hotelkunden. Das Team nahm an Nutzertests teil, brachte Feedback bestehender Hotels und Wünsche neuer, half uns zu verstehen, was Kunden brauchten, und unterstützte die Recherche. Über das Team trafen sich die Seite der Hotels und die der Reisenden in denselben Entscheidungen."
+ ]
+}

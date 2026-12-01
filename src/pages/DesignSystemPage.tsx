@@ -105,7 +105,7 @@ export function DesignSystemPage() {
         </Container>
       </Section>
 
-      <GridSection label="Card on the grid" rowsAbove={2} rowsBelow={2}>
+      <GridSection label="Card on the grid" rowsAbove={3} rowsBelow={3}>
         <div className={styles.card}>
           <MediaPlaceholder media={{ aspectRatio: '16 / 10', placeholder: 'Project image' }} className={styles.cardMedia} />
           <CardCaption title="Project name" href="/work" meta="User Experience" />

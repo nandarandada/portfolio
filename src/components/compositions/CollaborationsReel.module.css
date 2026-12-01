@@ -1,0 +1,180 @@
+/* Previous collaborations: the heading on the heading edge, then the endless row of cards */
+.section {
+  overflow: clip;
+}
+
+.heading {
+  font-size: var(--fs-section);
+  line-height: var(--lh-heading);
+}
+
+@media (min-width: 600px) {
+  .heading {
+    margin-left: var(--heading-start);
+    max-width: min(var(--measure-heading), calc(100% - var(--heading-start)));
+  }
+}
+
+.viewport {
+  margin-top: clamp(40px, 5vw, 72px);
+  outline: none;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+}
+
+.row {
+  display: flex;
+  gap: var(--card-gap);
+  padding-right: var(--card-gap);
+}
+
+.section {
+  --card-gap: clamp(14px, 1.6vw, 24px);
+  --card-w: clamp(250px, 26vw, 360px);
+}
+
+/* one client: outlined, its logo at the top, its name and what we did at the foot; the whole
+   card is the link to its case study */
+.card {
+  --on: var(--color-white);
+  display: flex;
+}
+
+.link {
+  flex: 1;
+  display: flex;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--color-white);
+  outline-offset: 4px;
+  border-radius: 14px;
+}
+
+.link {
+  flex-direction: column;
+  /* logo at the top, then the name at one fixed distance below it, so every title lines up */
+  justify-content: flex-start;
+  gap: clamp(44px, 5vw, 72px);
+  width: var(--card-w);
+  /* 3 : 2, growing only when a description needs the room */
+  min-height: calc(var(--card-w) * 2 / 3);
+  padding: clamp(20px, 2vw, 28px);
+  border: 1px solid rgb(255 255 255 / 0.32);
+  border-radius: 14px;
+  background-color: transparent;
+  color: var(--color-white);
+  transition:
+    background-color 450ms var(--ease-out),
+    border-color 450ms var(--ease-out),
+    color 450ms var(--ease-out);
+}
+
+.card[data-on='ink'] {
+  --on: var(--color-ink);
+}
+
+.logo {
+  height: clamp(28px, 2.6vw, 38px);
+}
+
+/* every logo drawn in one colour: white on the ink, then the card's own text colour on its brand */
+.logo img {
+  display: block;
+  height: 100%;
+  width: auto;
+  max-width: 70%;
+  object-fit: contain;
+  object-position: left center;
+  filter: brightness(0) invert(1);
+  transition: filter 450ms var(--ease-out);
+}
+
+.wordmark {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 1.5rem;
+  line-height: 1.3;
+}
+
+.copy {
+  display: grid;
+  gap: 6px;
+}
+
+.name {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: var(--fs-ui);
+}
+
+.text {
+  font-size: var(--fs-small);
+  line-height: 1.45;
+  opacity: 0.72;
+}
+
+/* hover or keyboard focus: the card fills with the brand colour; its border goes, its logo and
+   text take the colour that reads on that brand */
+.card:hover .link,
+.card:focus-within .link {
+  background-color: var(--brand);
+  border-color: transparent;
+  color: var(--on);
+}
+
+.card[data-on='ink']:hover .logo img,
+.card[data-on='ink']:focus-within .logo img {
+  filter: brightness(0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* the row runs on its own, slowly, and stops while it is pointed at or focused */
+  .track {
+    animation: reel 70s linear infinite;
+  }
+
+  .viewport:hover .track,
+  .viewport:focus-within .track {
+    animation-play-state: paused;
+  }
+
+  @keyframes reel {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* first appearance: the cards slide in from the right, one after another */
+  .card {
+    transition:
+      background-color 450ms var(--ease-out),
+      border-color 450ms var(--ease-out),
+      color 450ms var(--ease-out),
+      opacity 700ms var(--ease-out) calc(var(--i) * 70ms),
+      translate 900ms var(--ease-out) calc(var(--i) * 70ms);
+  }
+
+  .viewport:not([data-inview='true']) .card {
+    opacity: 0;
+    translate: 80px 0;
+  }
+}
+
+/* still: the row scrolls by hand instead, from the page's left gutter */
+@media (prefers-reduced-motion: reduce) {
+  .viewport {
+    overflow-x: auto;
+    padding-left: var(--gutter);
+  }
+
+  .copyRow {
+    display: none;
+  }
+}

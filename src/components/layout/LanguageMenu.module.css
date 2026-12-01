@@ -1,0 +1,94 @@
+/* the language switcher: as quiet as the menu links, its list a small ink card below */
+.menu {
+  position: relative;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 0 4px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+.chevron {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: rotate 200ms var(--ease-out);
+}
+
+.button[aria-expanded='true'] .chevron {
+  rotate: 180deg;
+}
+
+.button:focus-visible,
+.item:focus-visible {
+  outline: 2px solid var(--color-red);
+  outline-offset: 3px;
+}
+
+.list {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  z-index: 20;
+  display: grid;
+  min-width: 168px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border-radius: 10px;
+  background: var(--color-ink);
+  color: var(--color-white);
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.12),
+    0 18px 40px -16px rgb(0 0 0 / 0.6);
+}
+
+.item {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font-family: var(--font-ui);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.item:hover {
+  background: rgb(255 255 255 / 0.08);
+}
+
+.code {
+  width: 2.2em;
+  font-size: var(--fs-meta);
+  font-weight: 700;
+  letter-spacing: var(--tracking-label);
+  opacity: 0.6;
+}
+
+/* the current language: a small red square, as the current page in the menu */
+.item[aria-current='true'] {
+  font-weight: 700;
+}
+
+.item[aria-current='true'] .code {
+  opacity: 1;
+  color: var(--color-red);
+}

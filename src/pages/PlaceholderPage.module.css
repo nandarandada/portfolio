@@ -1,10 +1,10 @@
 .page {
-  min-height: calc(var(--cell) * 10);
+  min-height: calc(var(--cell) * 13);
 }
 
 .inner {
-  padding-top: calc(var(--cell) * 4.3);
-  padding-bottom: calc(var(--cell) * 2);
+  padding-top: calc(var(--cell) * 5.3);
+  padding-bottom: calc(var(--cell) * 3);
 }
 
 .note {

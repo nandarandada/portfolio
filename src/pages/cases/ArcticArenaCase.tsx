@@ -29,8 +29,12 @@ import {
   identity,
   logoStages,
   project,
+  identityProcess,
 } from '../../content/cases/arcticArena';
 import styles from '../../components/case/Case.module.css';
+import processStyles from './ArcticProcess.module.css';
+import { CaseSwitch } from '../../components/case/CaseMotion';
+import { t } from '../../i18n/translate';
 
 /**
  * Arctic Arena (2021): brand identity and website for a new gaming event in Svalbard.
@@ -56,6 +60,7 @@ export function ArcticArenaCase() {
         media={project.hero}
         sky={project.heroSky}
         art={<CaseHeroArt load={loadHeroArt} ratio="1200 / 594" background="#13032A" label={project.hero.alt} />}
+        download={{ href: '/work/arctic-arena/arctic-arena-brand-guidelines.pdf', note: t('Brand guidelines, PDF, 12 MB') }}
       />
 
       {/* The challenge: the white editorial page, purple grid in the margins */}
@@ -81,6 +86,20 @@ export function ArcticArenaCase() {
         <KeywordStrip items={challenge.brief.words} label={challenge.brief.label} motion="loop" duration={40} className={styles.briefStrip} />
         <Container className={styles.stack}>
           <CaseIntro id="aa-identity" label={identity.label} heading={identity.heading} body={identity.body} />
+
+          {/* the process behind the emblem: the grouped study, then the three concepts (original decks) */}
+          <div className={processStyles.process}>
+            <div className={processStyles.block}>
+              <p className={processStyles.label}>{identityProcess.studyLabel}</p>
+              <CaseSwitch label={identityProcess.studyLabel} options={identityProcess.study} />
+              <p className={processStyles.note}>{identityProcess.studyNote}</p>
+            </div>
+            <div className={processStyles.block}>
+              <p className={processStyles.label}>{identityProcess.conceptsLabel}</p>
+              <CaseSwitch label={identityProcess.conceptsLabel} options={identityProcess.concepts} />
+              <p className={processStyles.note}>{identityProcess.conceptsNote}</p>
+            </div>
+          </div>
 
           <div className={styles.logos}>
             <CaseFigure media={identity.concept} />
@@ -116,7 +135,7 @@ export function ArcticArenaCase() {
         <CaseGridLines region={{ left: 0, top: 3, width: 3, height: 8 }} hideBelow="desktop" />
         <Container className={styles.stack}>
           <CaseIntro id="aa-explore" label={explore.label} heading={explore.heading} body={[explore.text]} />
-          <CaseScreenNavigator pages={screenPages} site="Arctic Arena" label={explore.navigatorLabel} note={explore.navigatorNote} badge="Fictional sample logos" />
+          <CaseScreenNavigator pages={screenPages} site="Arctic Arena" label={explore.navigatorLabel} note={explore.navigatorNote} badge={t("Fictional sample logos")} />
         </Container>
       </CaseSection>
 
@@ -135,7 +154,7 @@ export function ArcticArenaCase() {
               caption={experience.sitemapTree.caption}
             />
           </Surface>
-          {/* the three decisions, in the same narrow column as the text */}
+          {/* the four decisions, in the same narrow column as the text */}
           <Surface snap className={`${styles.narrow} ${styles.editorial}`}>
             <CaseDecisions items={experience.decisions} />
           </Surface>
@@ -151,7 +170,7 @@ export function ArcticArenaCase() {
 
 
       {/* Closing */}
-      <CaseSection tone="base" label="Closing">
+      <CaseSection tone="base" label={t("Closing")}>
         <Container>
           <CaseClosing statement={explore.closing} link={explore.next} />
         </Container>

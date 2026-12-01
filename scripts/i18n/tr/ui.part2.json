@@ -1,0 +1,557 @@
+{
+ "176": [
+  "; {names} las comparte y sigue disponible",
+  "; {names} tem as mesmas e continua disponível",
+  "; {names} teilt sie und bleibt verfügbar"
+ ],
+ "177": [
+  "Manual de marca, PDF, 12 MB",
+  "Manual da marca, PDF, 12 MB",
+  "Markenrichtlinien, PDF, 12 MB"
+ ],
+ "178": [
+  "Elige un número de habitaciones en cualquier tarifa. La primera tarifa que elijas fija las condiciones de pago y reembolso de toda la reserva.",
+  "Escolha um número de quartos em qualquer tarifa. A primeira tarifa escolhida define as condições de pagamento e reembolso de toda a reserva.",
+  "Wählen Sie eine Zimmeranzahl für eine beliebige Rate. Die erste gewählte Rate legt die Zahlungs- und Erstattungsbedingungen für die ganze Buchung fest."
+ ],
+ "179": [
+  "Condiciones fijadas: {conditions}. Las habitaciones de una misma reserva deben compartir condiciones de pago y reembolso, así que las tarifas con otras condiciones dejan de estar disponibles en todas las habitaciones{rest}.",
+  "Condições definidas: {conditions}. Os quartos de uma mesma reserva precisam ter as mesmas condições de pagamento e reembolso, então tarifas com outras condições ficam indisponíveis em todos os quartos{rest}.",
+  "Bedingungen festgelegt: {conditions}. Zimmer in einer Buchung müssen dieselben Zahlungs- und Erstattungsbedingungen haben, daher sind Raten mit anderen Bedingungen jetzt in allen Zimmern nicht verfügbar{rest}."
+ ],
+ "180": [
+  "Diseñado a 1440 píxeles de ancho.",
+  "Desenhado com 1440 pixels de largura.",
+  "Gestaltet in 1440 Pixeln Breite."
+ ],
+ "181": [
+  "Diseñado a 320 píxeles de ancho.",
+  "Desenhado com 320 pixels de largura.",
+  "Gestaltet in 320 Pixeln Breite."
+ ],
+ "182": [
+  "Cada habitación necesita al menos un adulto: si hay más habitaciones que adultos, se pregunta antes de seguir.",
+  "Cada quarto precisa de pelo menos um adulto: com mais quartos do que adultos, a reserva pergunta antes de seguir.",
+  "Jedes Zimmer braucht mindestens einen Erwachsenen: Bei mehr Zimmern als Erwachsenen wird vor dem Weitergehen nachgefragt."
+ ],
+ "183": [
+  "Todos tienen sitio. En el siguiente paso los huéspedes se reparten entre las habitaciones y la estimación pasa a ser el precio final.",
+  "Todos estão acomodados. Na próxima etapa os hóspedes são distribuídos entre os quartos, e a estimativa vira o preço final.",
+  "Alle sind untergebracht. Im nächsten Schritt werden die Gäste auf die Zimmer verteilt, und aus der Schätzung wird der Endpreis."
+ ],
+ "184": [
+  "Logotipos de ejemplo ficticios",
+  "Logos de exemplo fictícios",
+  "Fiktive Beispiellogos"
+ ],
+ "185": [
+  "Interactivo · haz clic en los enlaces de la pantalla para moverte por el sitio",
+  "Interativo · clique nos links da tela para navegar pelo site",
+  "Interaktiv · klicken Sie auf die Links im Bildschirm, um sich durch die Website zu bewegen"
+ ],
+ "186": [
+  "Interactivo · desplaza la pantalla o elige una página arriba",
+  "Interativo · role a tela ou escolha uma página acima",
+  "Interaktiv · scrollen Sie im Bildschirm oder wählen Sie oben eine Seite"
+ ],
+ "187": [
+  "Diseño móvil aún no añadido",
+  "Design mobile ainda não adicionado",
+  "Mobiles Design noch nicht hinzugefügt"
+ ],
+ "188": [
+  "No ha cambiado nada: la habitación no se añadió, así que cada habitación sigue teniendo un adulto.",
+  "Nada mudou: o quarto não foi adicionado, então cada quarto continua com um adulto.",
+  "Nichts hat sich geändert: Das Zimmer wurde nicht hinzugefügt, also hat jedes Zimmer weiterhin einen Erwachsenen."
+ ],
+ "189": [
+  "Proyecto provisional, usado mientras se añade el trabajo real.",
+  "Projeto provisório, usado enquanto o trabalho real é adicionado.",
+  "Platzhalterprojekt, solange echte Arbeiten ergänzt werden."
+ ],
+ "190": [
+  "Pregunta planteada",
+  "Pergunta levantada",
+  "Aufgeworfene Frage"
+ ],
+ "191": [
+  "El carrito está vacío, así que todas las tarifas vuelven a estar disponibles.",
+  "O carrinho está vazio, então todas as tarifas voltam a ficar disponíveis.",
+  "Der Warenkorb ist leer, also sind wieder alle Raten verfügbar."
+ ],
+ "192": [
+  "El carrito se ha actualizado: {count} × {rate}, {nights} noches cada una.",
+  "O carrinho foi atualizado: {count} × {rate}, {nights} noites cada.",
+  "Der Warenkorb wurde aktualisiert: {count} × {rate}, je {nights} Nächte."
+ ],
+ "193": [
+  "Las habitaciones deben alojar a todas las personas de la búsqueda. En lugar de un error, dos caminos para seguir.",
+  "Os quartos precisam acomodar todas as pessoas da busca. Em vez de um erro, dois caminhos para seguir.",
+  "Die Zimmer müssen alle Personen aus der Suche aufnehmen. Statt einer Fehlermeldung gibt es zwei Wege weiter."
+ ],
+ "194": [
+  "Esta página está en preparación.",
+  "Esta página está em construção.",
+  "Diese Seite ist in Arbeit."
+ ],
+ "195": [
+  "Qué hicieron las reglas",
+  "O que as regras fizeram",
+  "Was die Regeln bewirkt haben"
+ ],
+ "196": [
+  "cancelación gratuita",
+  "cancelamento grátis",
+  "kostenlose Stornierung"
+ ],
+ "197": [
+  "no reembolsable",
+  "não reembolsável",
+  "nicht erstattbar"
+ ],
+ "198": [
+  "la nueva estructura",
+  "a nova estrutura",
+  "die neue Struktur"
+ ],
+ "199": [
+  "pagar ahora o en el hotel",
+  "pagar agora ou no hotel",
+  "jetzt oder im Hotel bezahlen"
+ ],
+ "200": [
+  "pagar ahora",
+  "pagar agora",
+  "jetzt bezahlen"
+ ],
+ "201": [
+  "pagar en el hotel",
+  "pagar no hotel",
+  "im Hotel bezahlen"
+ ],
+ "202": [
+  "Jerárquico",
+  "Hierárquico",
+  "Hierarchisch"
+ ],
+ "203": [
+  "Una estructura vertical: las decisiones vienen de arriba en una cadena de mando clara, con una división rígida de funciones y un control centralizado.",
+  "Uma estrutura vertical: as decisões vêm de cima, numa cadeia de comando clara, com divisão rígida de funções e controle centralizado.",
+  "Eine vertikale Struktur: Entscheidungen kommen von oben über eine klare Befehlskette, mit starrer Rollenverteilung und zentraler Kontrolle."
+ ],
+ "204": [
+  "Los cuatro niveles, en un orden fijo: divisiones bajo la dirección, departamentos dentro de ellas, luego sectores y equipos.",
+  "Os quatro níveis, numa ordem fixa: divisões sob a liderança, departamentos dentro delas, depois setores e times.",
+  "Alle vier Ebenen in fester Reihenfolge: Divisionen unter der Leitung, Abteilungen darin, dann Bereiche und Teams."
+ ],
+ "205": [
+  "El modelo para el que se creó la estructura original de Appose: los niveles fijos lo describen bien.",
+  "O modelo para o qual a estrutura original da Appose foi criada: níveis fixos o descrevem bem.",
+  "Das Modell, für das die ursprüngliche Struktur von Appose gebaut wurde: Feste Ebenen beschreiben es gut."
+ ],
+ "206": [
+  "Tecnología",
+  "Tecnologia",
+  "Technologie"
+ ],
+ "207": [
+  "División",
+  "Divisão",
+  "Division"
+ ],
+ "208": [
+  "Infraestructura",
+  "Infraestrutura",
+  "Infrastruktur"
+ ],
+ "209": [
+  "Desarrollo",
+  "Desenvolvimento",
+  "Entwicklung"
+ ],
+ "210": [
+  "Departamento",
+  "Departamento",
+  "Abteilung"
+ ],
+ "211": [
+  "API",
+  "APIs",
+  "APIs"
+ ],
+ "212": [
+  "Integración",
+  "Integração",
+  "Integration"
+ ],
+ "213": [
+  "Front-end",
+  "Front-end",
+  "Frontend"
+ ],
+ "214": [
+  "Back-end",
+  "Back-end",
+  "Backend"
+ ],
+ "215": [
+  "Dividido por función: Marketing, Finanzas, RR. HH., TI. Favorece la especialización, pero puede crear silos entre departamentos.",
+  "Dividido por função: Marketing, Finanças, RH, TI. Favorece a especialização, mas pode criar silos entre departamentos.",
+  "Nach Funktion gegliedert: Marketing, Finanzen, Personal, IT. Fördert Spezialisierung, kann aber Silos zwischen Abteilungen schaffen."
+ ],
+ "216": [
+  "Los departamentos son los bloques principales; las divisiones son menos comunes. Sectores y equipos están dentro de los departamentos.",
+  "Os departamentos são os blocos principais; divisões são menos comuns. Setores e times ficam dentro dos departamentos.",
+  "Abteilungen sind die Hauptblöcke; Divisionen sind seltener. Bereiche und Teams liegen innerhalb der Abteilungen."
+ ],
+ "217": [
+  "Una empresa puede empezar en los departamentos, sin divisiones: los niveles tienen que ser opcionales.",
+  "Uma empresa pode começar nos departamentos, sem divisões: os níveis precisam ser opcionais.",
+  "Ein Unternehmen kann bei den Abteilungen beginnen, ohne Divisionen: Ebenen müssen optional sein."
+ ],
+ "218": [
+  "TI",
+  "TI",
+  "IT"
+ ],
+ "219": [
+  "Soporte técnico",
+  "Helpdesk",
+  "Helpdesk"
+ ],
+ "220": [
+  "Soporte",
+  "Suporte",
+  "Support"
+ ],
+ "221": [
+  "Soporte de infraestructura",
+  "Suporte de infraestrutura",
+  "Infrastruktur-Support"
+ ],
+ "222": [
+  "RR. HH.",
+  "RH",
+  "Personal"
+ ],
+ "223": [
+  "Divisional",
+  "Divisional",
+  "Divisional"
+ ],
+ "224": [
+  "Dividido por productos, regiones o mercados. Cada división funciona casi como una pequeña empresa.",
+  "Dividido por produtos, regiões ou mercados. Cada divisão funciona quase como uma pequena empresa.",
+  "Nach Produkten, Regionen oder Märkten gegliedert. Jede Division arbeitet fast wie ein eigenes kleines Unternehmen."
+ ],
+ "225": [
+  "Las divisiones son las unidades principales; cada una tiene sus propios departamentos (finanzas, marketing, RR. HH.), luego sectores y equipos.",
+  "As divisões são as unidades principais; cada uma tem seus próprios departamentos (finanças, marketing, RH), depois setores e times.",
+  "Divisionen sind die Haupteinheiten; jede hat eigene Abteilungen (Finanzen, Marketing, Personal), dann Bereiche und Teams."
+ ],
+ "226": [
+  "Los mismos nombres de departamento se repiten en cada división, así que una unidad se define por su lugar, no por su nombre.",
+  "Os mesmos nomes de departamento se repetem em cada divisão, então uma unidade é definida pelo seu lugar, não pelo nome.",
+  "Dieselben Abteilungsnamen wiederholen sich in jeder Division, also wird eine Einheit durch ihren Platz bestimmt, nicht durch ihren Namen."
+ ],
+ "227": [
+  "Europa",
+  "Europa",
+  "Europa"
+ ],
+ "228": [
+  "Latinoamérica",
+  "América Latina",
+  "Lateinamerika"
+ ],
+ "229": [
+  "Operaciones",
+  "Operações",
+  "Betrieb"
+ ],
+ "230": [
+  "Cuentas corporativas",
+  "Contas corporativas",
+  "Firmenkunden"
+ ],
+ "231": [
+  "Soporte a grandes cuentas",
+  "Suporte a grandes contas",
+  "Großkunden-Support"
+ ],
+ "232": [
+  "Asia",
+  "Ásia",
+  "Asien"
+ ],
+ "233": [
+  "Matricial",
+  "Matricial",
+  "Matrix"
+ ],
+ "234": [
+  "Funcional y divisional a la vez, con varias líneas de reporte: los equipos trabajan con más de un líder, funcional y de proyecto.",
+  "Funcional e divisional ao mesmo tempo, com várias linhas de reporte: os times trabalham com mais de uma liderança, funcional e de projeto.",
+  "Funktional und divisional zugleich, mit mehreren Berichtslinien: Teams arbeiten mit mehr als einer Führungskraft, fachlich und im Projekt."
+ ],
+ "235": [
+  "Las divisiones son proyectos o mercados, en vertical; los departamentos son funciones, en horizontal; los equipos están donde se cruzan.",
+  "As divisões são projetos ou mercados, na vertical; os departamentos são funções, na horizontal; os times ficam onde eles se cruzam.",
+  "Divisionen sind Projekte oder Märkte, vertikal angeordnet; Abteilungen sind Funktionen, horizontal angeordnet; Teams sitzen an den Kreuzungspunkten."
+ ],
+ "236": [
+  "Un equipo pertenece a dos unidades superiores. Un árbol anidado solo puede mostrar una: el principal límite del enfoque.",
+  "Um time pertence a duas unidades superiores. Uma árvore aninhada só consegue mostrar uma delas: o principal limite da abordagem.",
+  "Ein Team gehört zu zwei übergeordneten Einheiten. Ein verschachtelter Baum kann nur eine davon zeigen: die größte Grenze des Ansatzes."
+ ],
+ "237": [
+  "Proyecto",
+  "Projeto",
+  "Projekt"
+ ],
+ "238": [
+  "Proyecto A",
+  "Projeto A",
+  "Projekt A"
+ ],
+ "239": [
+  "Proyecto B",
+  "Projeto B",
+  "Projekt B"
+ ],
+ "240": [
+  "Proyecto C",
+  "Projeto C",
+  "Projekt C"
+ ],
+ "241": [
+  "Equipo de TI 1",
+  "Time de TI 1",
+  "IT-Team 1"
+ ],
+ "242": [
+  "Equipo de TI 2",
+  "Time de TI 2",
+  "IT-Team 2"
+ ],
+ "243": [
+  "Equipo de TI 3",
+  "Time de TI 3",
+  "IT-Team 3"
+ ],
+ "244": [
+  "Finanzas",
+  "Finanças",
+  "Finanzen"
+ ],
+ "245": [
+  "Equipo de Finanzas 1",
+  "Time de Finanças 1",
+  "Finanzteam 1"
+ ],
+ "246": [
+  "Equipo de Finanzas 2",
+  "Time de Finanças 2",
+  "Finanzteam 2"
+ ],
+ "247": [
+  "Equipo de Finanzas 3",
+  "Time de Finanças 3",
+  "Finanzteam 3"
+ ],
+ "248": [
+  "Equipo de RR. HH. 1",
+  "Time de RH 1",
+  "Personalteam 1"
+ ],
+ "249": [
+  "Equipo de RR. HH. 2",
+  "Time de RH 2",
+  "Personalteam 2"
+ ],
+ "250": [
+  "Equipo de RR. HH. 3",
+  "Time de RH 3",
+  "Personalteam 3"
+ ],
+ "251": [
+  "En red",
+  "Em rede",
+  "Netzwerk"
+ ],
+ "252": [
+  "Un modelo flexible, con colaboración entre equipos internos y externos. Equipos autónomos, con una coordinación más horizontal.",
+  "Um modelo flexível, com colaboração entre times internos e externos. Times autônomos, com coordenação mais horizontal.",
+  "Ein flexibles Modell mit Zusammenarbeit zwischen internen und externen Teams. Autonome Teams mit stärker horizontaler Abstimmung."
+ ],
+ "253": [
+  "Las divisiones trabajan de forma independiente pero colaboran en la red; los departamentos dan apoyo a todas; los equipos reúnen miembros de varias unidades.",
+  "As divisões trabalham de forma independente, mas colaboram na rede; os departamentos apoiam todas elas; os times reúnem membros de várias unidades.",
+  "Divisionen arbeiten unabhängig, kooperieren aber im Netzwerk; Abteilungen unterstützen alle; Teams setzen sich aus Mitgliedern mehrerer Einheiten zusammen."
+ ],
+ "254": [
+  "Personas y equipos cruzan los límites de las unidades: la estructura tiene que permitir vínculos más allá de una sola unidad superior.",
+  "Pessoas e times atravessam os limites das unidades: a estrutura precisa permitir vínculos além de uma única unidade superior.",
+  "Menschen und Teams überschreiten Einheitsgrenzen: Die Struktur muss Verbindungen über eine einzige übergeordnete Einheit hinaus erlauben."
+ ],
+ "255": [
+  "Squads / Ágil",
+  "Squads / Ágil",
+  "Squads / Agil"
+ ],
+ "256": [
+  "Equipos pequeños y multidisciplinares, centrados en la agilidad, la innovación y los resultados rápidos.",
+  "Times pequenos e multidisciplinares, focados em agilidade, inovação e resultados rápidos.",
+  "Kleine, interdisziplinäre Teams mit Fokus auf Agilität, Innovation und schnelle Ergebnisse."
+ ],
+ "257": [
+  "Un vocabulario propio: las tribus agrupan squads; los squads son equipos autónomos; los chapters conectan la misma habilidad entre squads; los guilds conectan intereses comunes.",
+  "Um vocabulário próprio: tribos agrupam squads; squads são times autônomos; chapters conectam a mesma habilidade entre squads; guildas conectam interesses em comum.",
+  "Ein eigenes Vokabular: Tribes bündeln Squads; Squads sind autonome Teams; Chapters verbinden dieselbe Fähigkeit über Squads hinweg; Gilden verbinden gemeinsame Interessen."
+ ],
+ "258": [
+  "Los niveles necesitan nombres que elija la empresa (tribu, squad, chapter, guild), no división y departamento.",
+  "Os níveis precisam de nomes escolhidos pela empresa (tribo, squad, chapter, guilda), não divisão e departamento.",
+  "Ebenen brauchen Namen, die das Unternehmen wählt (Tribe, Squad, Chapter, Gilde), nicht Division und Abteilung."
+ ],
+ "259": [
+  "Squad",
+  "Squad",
+  "Squad"
+ ],
+ "260": [
+  "Chapter",
+  "Chapter",
+  "Chapter"
+ ],
+ "261": [
+  "Desarrollo de funcionalidades",
+  "Desenvolvimento de funcionalidades",
+  "Feature-Entwicklung"
+ ],
+ "262": [
+  "Desarrollo",
+  "Desenvolvimento",
+  "Entwicklung"
+ ],
+ "263": [
+  "Diseño",
+  "Design",
+  "Design"
+ ],
+ "264": [
+  "Soporte técnico",
+  "Suporte técnico",
+  "Technischer Support"
+ ],
+ "265": [
+  "Ingeniería",
+  "Engenharia",
+  "Engineering"
+ ],
+ "266": [
+  "Responsable de soporte",
+  "Liderança de suporte",
+  "Support-Leitung"
+ ],
+ "267": [
+  "Circular",
+  "Circular",
+  "Zirkulär"
+ ],
+ "268": [
+  "El liderazgo en el centro y los equipos alrededor, fomentando una comunicación directa y horizontal.",
+  "A liderança no centro e os times ao redor, incentivando uma comunicação direta e horizontal.",
+  "Die Leitung in der Mitte und die Teams drumherum, was direkte und horizontale Kommunikation fördert."
+ ],
+ "269": [
+  "Las divisiones son grandes áreas de actividad; los departamentos son apoyo transversal; los equipos son la unidad principal, en el borde.",
+  "As divisões são grandes áreas de atuação; os departamentos são apoio transversal; os times são a unidade principal, na borda.",
+  "Divisionen sind große Tätigkeitsfelder; Abteilungen sind übergreifende Unterstützung; Teams sind die Haupteinheit, am Rand."
+ ],
+ "270": [
+  "El orden de los niveles va hacia fuera, no hacia abajo: el anidamiento sigue funcionando, pero «arriba» y «abajo» son solo una forma de dibujarlo.",
+  "A ordem dos níveis vai para fora, não para baixo: o aninhamento continua funcionando, mas “em cima” e “embaixo” são só uma forma de desenhar.",
+  "Die Reihenfolge der Ebenen verläuft nach außen, nicht nach unten: Verschachtelung funktioniert weiterhin, aber „oben“ und „unten“ sind nur eine Art, sie zu zeichnen."
+ ],
+ "271": [
+  "Por proyectos",
+  "Por projetos",
+  "Projektbasiert"
+ ],
+ "272": [
+  "Equipos formados temporalmente para proyectos concretos. Equipos autónomos con un liderazgo más participativo.",
+  "Times montados temporariamente para projetos específicos. Times autônomos com liderança mais participativa.",
+  "Teams, die vorübergehend für bestimmte Projekte gebildet werden. Autonome Teams mit stärker partizipativer Führung."
+ ],
+ "273": [
+  "Los proyectos son la unidad principal, agrupados en divisiones por tipo de entregable; los departamentos les dan apoyo; los equipos son temporales y multidisciplinares.",
+  "Os projetos são a unidade principal, agrupados em divisões por tipo de entrega; os departamentos dão apoio; os times são temporários e multidisciplinares.",
+  "Projekte sind die Haupteinheit, in Divisionen nach Art des Ergebnisses gruppiert; Abteilungen unterstützen sie; Teams sind temporär und interdisziplinär."
+ ],
+ "274": [
+  "Las unidades se crean y se cierran con el tiempo: los temas de la presentación piden equipos temporales «con fecha de cierre».",
+  "Unidades são criadas e encerradas com o tempo: os tópicos da apresentação pedem times temporários “com tempo para morrer”.",
+  "Einheiten entstehen und enden mit der Zeit: Die Themen der Präsentation verlangen temporäre Teams „mit Ablaufdatum“."
+ ],
+ "275": [
+  "Producto digital",
+  "Produto digital",
+  "Digitales Produkt"
+ ],
+ "276": [
+  "Nueva app de e-commerce",
+  "Novo app de e-commerce",
+  "Neue E-Commerce-App"
+ ],
+ "277": [
+  "Programación",
+  "Programação",
+  "Programmierung"
+ ],
+ "278": [
+  "Pruebas",
+  "Testes",
+  "Testing"
+ ],
+ "279": [
+  "Expansión internacional",
+  "Expansão internacional",
+  "Internationale Expansion"
+ ],
+ "280": [
+  "Horizontal / Plano",
+  "Horizontal / Plana",
+  "Horizontal / Flach"
+ ],
+ "281": [
+  "Pocas o ninguna capa jerárquica. Equipos autónomos con un liderazgo más participativo.",
+  "Poucas ou nenhuma camada hierárquica. Times autônomos com liderança mais participativa.",
+  "Wenige oder keine Hierarchieebenen. Autonome Teams mit stärker partizipativer Führung."
+ ],
+ "282": [
+  "Los equipos son la base operativa; puede haber departamentos con un papel más ligero; los sectores normalmente no existen.",
+  "Os times são a base operacional; departamentos podem existir com um papel mais leve; setores geralmente não.",
+  "Teams sind die operative Basis; Abteilungen können mit kleinerer Rolle bestehen; Bereiche meist nicht."
+ ],
+ "283": [
+  "Algunas empresas solo necesitan uno o dos niveles: la estructura debe seguir siendo sencilla cuando es poco profunda.",
+  "Algumas empresas precisam de só um ou dois níveis: a estrutura tem que continuar simples quando é rasa.",
+  "Manche Unternehmen brauchen nur ein oder zwei Ebenen: Die Struktur muss einfach bleiben, wenn sie flach ist."
+ ],
+ "284": [
+  "Desarrollo de producto",
+  "Desenvolvimento de produto",
+  "Produktentwicklung"
+ ],
+ "285": [
+  "Atención al cliente",
+  "Atendimento ao cliente",
+  "Kundensupport"
+ ],
+ "286": [
+  "Recursos humanos",
+  "Recursos humanos",
+  "Personalwesen"
+ ]
+}

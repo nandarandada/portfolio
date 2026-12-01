@@ -2,7 +2,7 @@
 .section {
   --band: 36px;
   --column: 306px;
-  padding-block: clamp(96px, calc(var(--cell) * 2), 130px);
+  padding-block: clamp(96px, calc(var(--cell) * 2.67), 130px);
 }
 
 .band {
@@ -21,7 +21,7 @@
   max-width: var(--column);
   margin-inline: auto;
   display: grid;
-  gap: clamp(72px, calc(var(--cell) * 1.6), 104px);
+  gap: clamp(72px, calc(var(--cell) * 2.13), 104px);
 }
 
 .item {

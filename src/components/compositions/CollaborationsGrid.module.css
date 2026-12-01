@@ -1,21 +1,24 @@
-/* Figma: heading at column 3; logos one row below; copy two rows below logos; columns 6 cells apart */
+/* Figma: heading at column 4; logos one row below; copy two rows below logos; columns 8 cells apart */
+/* two squares of grid at each side (balanced), so the third column's text ends two full squares
+   from the grid on the right (rule: text never next to the grid) */
 .wrap {
   margin-left: calc(var(--cell) * 2);
-  width: calc(var(--cell) * 17);
+  width: calc(var(--cell) * 24);
   /* one row of white above the title and below the texts; text inset 16px from the line */
-  padding: calc(var(--cell) * 0.6) var(--space-md);
+  padding: calc(var(--cell) * 0.8) var(--space-md);
 }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(3, calc(var(--cell) * 6));
-  margin-top: calc(var(--cell) * 1.3);
+  grid-template-columns: repeat(3, calc(var(--cell) * 8));
+  row-gap: calc(var(--cell) * 2);
+  margin-top: calc(var(--cell) * 1.73);
 }
 
 .item {
   display: flex;
   flex-direction: column;
-  gap: calc(var(--cell) * 1.3);
+  gap: calc(var(--cell) * 1.73);
 }
 
 /* One logo row height, so every description starts on the same line. Above the white
@@ -34,8 +37,49 @@
   max-width: 100%;
 }
 
+/* a logo in its own colours, the full row height */
+.logoPlain {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.logoPlain img {
+  display: block;
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+/* a light logo on its brand colour: a small tile, the logo inset */
+.logoTile {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 8px 12px;
+  border-radius: 4px;
+}
+
+.logoTile img {
+  display: block;
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+/* no logo file: the name, set plainly (never a made-up logo) */
+.wordmark {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+
 .text {
-  max-width: calc(var(--cell) * 4.4);
+  max-width: calc(var(--cell) * 5.87);
   font-size: var(--fs-body);
   line-height: var(--lh-body);
   letter-spacing: var(--tracking-body);

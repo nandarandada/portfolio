@@ -1,0 +1,331 @@
+.models {
+  display: grid;
+  gap: 20px;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  /* one row: the nine models need a hair more than the 1040px column, so the row sizes to its
+     tabs (a few px past the column at most) and only wraps on smaller screens */
+  width: max-content;
+  max-width: min(100vw - 2 * var(--gutter), 100% + 24px);
+}
+
+.panel {
+  display: grid;
+  gap: 20px;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px clamp(20px, 3vw, 36px);
+  margin: 0;
+}
+
+.facts dt {
+  margin-bottom: 6px;
+  font-family: var(--font-ui);
+  font-size: var(--fs-meta);
+  font-weight: 700;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: #8f8bff;
+}
+
+.facts dd {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  line-height: 1.6;
+}
+
+.counter {
+  font-family: var(--font-ui);
+  font-size: var(--fs-meta);
+  opacity: 0.72;
+}
+
+/* network: a hub with peers side by side */
+.network {
+  display: grid;
+  justify-items: center;
+  gap: 22px;
+}
+
+.hub {
+  padding: 8px 14px;
+  border-radius: 6px;
+  background: #fff;
+  color: #0a0a0a;
+  font-weight: 600;
+}
+
+.peers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  padding-top: 18px;
+  border-top: 1px dashed rgb(255 255 255 / 0.35);
+}
+
+/* circular: rings around the leader */
+.circle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, 420px);
+  aspect-ratio: 1;
+  margin-inline: auto;
+}
+
+.ring3,
+.ring2,
+.ring1 {
+  position: absolute;
+  display: grid;
+  place-items: start center;
+  border-radius: 50%;
+  text-align: center;
+}
+
+.ring3 {
+  inset: 0;
+  padding-top: 7%;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.35);
+}
+
+.ring2 {
+  inset: 20%;
+  padding-top: 9%;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.55);
+}
+
+.ring1 {
+  inset: 39%;
+  place-items: center;
+  background: #fff;
+  color: #0a0a0a;
+  font-weight: 700;
+  font-size: 0.75rem;
+}
+
+.ring3 i,
+.ring2 i {
+  max-width: 70%;
+  font-style: normal;
+  font-size: 0.75rem;
+  opacity: 0.8;
+}
+
+.ringKey {
+  position: absolute;
+  bottom: -34px;
+  font-size: var(--fs-meta);
+  opacity: 0.8;
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ringKey {
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+.diagram {
+  overflow-x: auto;
+  padding-bottom: clamp(36px, 5vw, 56px) !important;
+  padding: clamp(20px, 4vw, 48px);
+  border-radius: 12px;
+  /* a panel darker than the page, so the quieter boxes and lines read clearly on it */
+  background: rgb(0 0 0 / 0.45);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12);
+  animation: fadeIn 0.4s ease both;
+  font-family: var(--font-ui);
+  font-size: var(--fs-caption);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+/* a top-down tree with connector lines; the whole tree is as wide as it needs, centred when it
+   fits and scrolling from its left edge when it does not */
+.diagram > .tree {
+  width: max-content;
+  margin-inline: auto;
+}
+
+.tree,
+.tree ul {
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tree ul {
+  position: relative;
+  padding-top: 22px;
+}
+
+.tree li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 22px 8px 0;
+}
+
+.tree > li {
+  padding-top: 0;
+}
+
+/* the horizontal bar and the tick down to each child */
+.tree ul > li::before,
+.tree ul > li::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  height: 22px;
+  border-top: 1px solid rgb(255 255 255 / 0.35);
+}
+
+.tree ul > li::before {
+  right: 50%;
+  left: 0;
+  border-right: 1px solid rgb(255 255 255 / 0.35);
+}
+
+.tree ul > li::after {
+  right: 0;
+  left: 50%;
+}
+
+.tree ul > li:first-child::before,
+.tree ul > li:last-child::after {
+  border-top: 0;
+}
+
+.tree ul > li:only-child::before {
+  border-top: 0;
+}
+
+.tree ul::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 22px;
+  border-left: 1px solid rgb(255 255 255 / 0.35);
+}
+
+.on,
+.off {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.on {
+  background: #fff;
+  color: #0a0a0a;
+  font-weight: 600;
+}
+
+.off {
+  /* the units off the path: quieter than the white path, but readable (≈ 9:1 on the panel) */
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.3);
+  color: rgb(255 255 255 / 0.72);
+}
+
+.level {
+  font-style: normal;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #625df5;
+}
+
+/* matrix and squads */
+.matrix {
+  display: grid;
+  gap: 8px;
+  min-width: 520px;
+}
+
+.mRow {
+  display: grid;
+  grid-template-columns: 1.2fr repeat(3, 1fr);
+  gap: 8px;
+}
+
+.mCorner,
+.mHead,
+.mCell {
+  padding: 10px 12px;
+  border-radius: 6px;
+}
+
+.mCorner em {
+  font-style: normal;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #625df5;
+}
+
+.mHead {
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.3);
+}
+
+.mCell {
+  background: #fff;
+  color: #0a0a0a;
+  font-weight: 600;
+}
+
+.mNote {
+  margin-top: 8px;
+  opacity: 0.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .diagram {
+    animation: none;
+  }
+}
+
+@media (max-width: 599px) {
+  .tree li {
+    padding: 18px 4px 0;
+  }
+
+  .on,
+  .off {
+    padding: 6px 9px;
+    font-size: var(--fs-meta);
+  }
+
+  .matrix {
+    min-width: 440px;
+  }
+}

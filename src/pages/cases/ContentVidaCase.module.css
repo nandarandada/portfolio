@@ -1,0 +1,547 @@
+/*
+ * Content Vida: compositions specific to this case. Column, type, rhythm and grid come from the
+ * shared case system and FROSA_DESIGN_SYSTEM.md. The identity's own colours (brand guidelines,
+ * checked against the artwork), Hubballi, its dots and circular emblem give the page its character.
+ */
+
+.page {
+  --cv-deep: #00073f;
+  --cv-trench: #032e77;
+  --cv-pacific: #0e4572;
+  --cv-pink: #ed7296;
+  --cv-foam: #f5f5f5;
+  --cv-media: 1120px;
+}
+
+:global(html[data-header-tone='ink']) :global(header:not(main header)) {
+  color: #00073f;
+}
+
+/*
+ * Deep Ocean is nearly black, so the shared multiply grain disappears on it. Here the grain is
+ * laid in soft-light over a slightly deeper blue: the texture shows and the colour still reads
+ * as Deep Ocean (#00073F).
+ */
+.grain.grain {
+  --surface-bg: #00031a var(--texture-grain) center / var(--texture-size);
+  --surface-blend: soft-light;
+}
+
+/* ── 01 Hero: the portrait on Sea Foam ───────────────────────────────── */
+
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: clip;
+  min-height: min(100svh, 980px);
+  margin-bottom: clamp(72px, 9vw, 128px);
+  padding: calc(clamp(88px, 8vw, 120px) + clamp(16px, 3vw, 40px)) var(--gutter) clamp(40px, 6vw, 88px);
+  background: var(--cv-foam);
+}
+
+/* the brand's background graphic: pink dots in two sizes */
+.stageDots {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.stageLogo {
+  position: relative;
+  width: min(46vw, 260px);
+}
+
+.stagePortrait {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* the circular emblem, beside the portrait's head, as in the guidelines' special variation */
+.stageEmblem {
+  position: absolute;
+  top: -2%;
+  left: 92%;
+  width: 46%;
+  height: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stageEmblem {
+    animation: settle 1.4s var(--ease-out, ease) 0.2s both;
+  }
+
+  @keyframes settle {
+    from {
+      opacity: 0;
+      transform: rotate(-24deg);
+    }
+  }
+}
+
+.lead {
+  margin-top: clamp(72px, 9vw, 128px);
+}
+
+.live {
+  display: grid;
+  gap: 4px;
+  margin-top: clamp(24px, 3vw, 36px);
+}
+
+.liveLink {
+  font-family: var(--font-ui);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.liveNote {
+  font-family: var(--font-ui);
+  font-size: var(--fs-caption);
+  opacity: var(--opacity-muted);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.headline {
+  color: var(--case-accent);
+}
+
+/* ── Shared small parts ──────────────────────────────────────────────── */
+
+.blockLabel {
+  margin-bottom: 14px;
+  font-family: var(--font-ui);
+  font-size: var(--fs-meta);
+  font-weight: 700;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  opacity: var(--opacity-soft);
+}
+
+.wide {
+  width: min(100%, var(--cv-media));
+  margin-inline: auto;
+}
+
+.full {
+  width: 100%;
+}
+
+.flat > :first-child {
+  overflow: clip;
+  border-radius: clamp(4px, 0.6vw, 8px);
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 3vw, 40px);
+  align-items: start;
+}
+
+.subTitle {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: var(--fs-subtitle);
+  line-height: 1.3;
+}
+
+.subText {
+  max-width: var(--measure-narrow);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+.quote,
+.quoteLight {
+  margin: clamp(40px, 5vw, 64px) 0 0;
+}
+
+.quote blockquote,
+.quoteLight blockquote {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-statement);
+  line-height: var(--lh-display);
+  color: var(--cv-deep);
+}
+
+/* ── 02 The brief ────────────────────────────────────────────────────── */
+
+.briefLists {
+  display: grid;
+  gap: 32px;
+  margin-top: clamp(40px, 5vw, 64px);
+}
+
+.traits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.traits li {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--cv-deep);
+  color: #fff;
+  font-family: var(--font-ui);
+  font-size: var(--fs-caption);
+  font-weight: 600;
+}
+
+
+.directions {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 1.25em;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+.directions li::marker {
+  color: var(--cv-pink);
+  font-weight: 700;
+}
+
+/* ── 03 Visual research ──────────────────────────────────────────────── */
+
+.studyPanel {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
+  gap: clamp(24px, 5vw, 72px);
+  align-items: start;
+}
+
+.studyText {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+  animation: fadeIn 0.35s ease both;
+}
+
+.point {
+  display: grid;
+  gap: 4px;
+}
+
+.pointLabel {
+  font-family: var(--font-ui);
+  font-size: var(--fs-meta);
+  font-weight: 700;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  opacity: var(--opacity-soft);
+}
+
+/* the deck's own colour dots, as live colour */
+.dots {
+  display: flex;
+  gap: 8px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dots li {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.2);
+}
+
+.studyMedia {
+  display: grid;
+  gap: clamp(16px, 2vw, 24px);
+}
+
+.studyImage {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 84svh;
+  border-radius: clamp(4px, 0.6vw, 8px);
+  animation: fadeIn 0.35s ease both;
+}
+
+.diagram {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.diagram img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: clamp(4px, 0.6vw, 8px);
+  background: #fff;
+}
+
+.best {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
+  gap: clamp(24px, 5vw, 72px);
+  align-items: start;
+}
+
+.bestText {
+  display: grid;
+  gap: 16px;
+}
+
+.questions {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-width: var(--measure-narrow);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+.questions li {
+  padding-left: 16px;
+  border-left: 2px solid var(--cv-pink);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ── 04 Four concepts ────────────────────────────────────────────────── */
+
+.conceptPanel {
+  display: grid;
+  gap: 16px;
+}
+
+.conceptImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: clamp(4px, 0.6vw, 8px);
+  animation: fadeIn 0.35s ease both;
+}
+
+.conceptText {
+  display: grid;
+  gap: 6px;
+}
+
+.idea {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: var(--fs-subtitle);
+  line-height: 1.3;
+}
+
+.chosen {
+  max-width: var(--measure-statement);
+  font-family: var(--font-ui);
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  color: var(--cv-trench);
+}
+
+/* ── 05 The final identity: on Sea Foam, like the guidelines ────────── */
+
+/* the visual payoff: the approved logo, large, on the section's own Sea Foam */
+.finalStage {
+  display: grid;
+  justify-items: center;
+  gap: clamp(20px, 3vw, 32px);
+  margin: 0;
+  padding-block: clamp(24px, 5vw, 72px);
+}
+
+.finalStage img {
+  display: block;
+  width: auto;
+  height: clamp(420px, 62vw, 860px);
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.finalStage figcaption {
+  max-width: var(--measure-narrow);
+  text-align: center;
+}
+
+.foam {
+  background: var(--cv-foam);
+}
+
+/* ── 06 Visual language ──────────────────────────────────────────────── */
+
+.band {
+  margin: clamp(72px, 9vw, 144px) 0;
+}
+
+/* the band keeps its size; the artwork is the guidelines page widened with its own gradient,
+   so the portrait sits smaller in it, whole, with the gradient continuing below it */
+.band {
+  height: clamp(320px, 52vw, 820px);
+  overflow: clip;
+  background: #01063e;
+}
+
+.band img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 100%;
+}
+
+.typeBlock {
+  display: grid;
+  gap: 12px;
+}
+
+.typeHero {
+  font-size: clamp(3.5rem, 2rem + 8vw, 9rem);
+  line-height: 0.95;
+  color: var(--cv-pink);
+}
+
+.typeAlphabet {
+  max-width: 34ch;
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+/* ── 08 Brand guidelines ─────────────────────────────────────────────── */
+
+.usage {
+  width: min(100%, 820px);
+  margin-inline: auto;
+}
+
+.rules {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
+.ruleImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 20px;
+}
+
+.sizes {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-ui);
+  font-size: var(--fs-small);
+}
+
+.sizes th,
+.sizes td {
+  padding: 10px 8px 10px 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+}
+
+.sizes thead th {
+  font-size: var(--fs-meta);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  opacity: var(--opacity-soft);
+}
+
+.misuse {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+.misuse li {
+  padding-left: 16px;
+  border-left: 2px solid #e5484d;
+}
+
+.voiceNarrow {
+  width: min(100%, var(--measure-statement));
+  margin-inline: auto;
+}
+
+.voiceNarrow .traits {
+  margin-bottom: 32px;
+}
+
+.voiceIntro {
+  max-width: var(--measure-narrow);
+  margin-bottom: 32px;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+.credits {
+  width: min(100%, 880px);
+  margin-inline: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studyText,
+  .studyImage,
+  .conceptImage {
+    animation: none;
+  }
+}
+
+/* ── Narrow screens ──────────────────────────────────────────────────── */
+
+@media (max-width: 899px) {
+  .studyPanel,
+  .best,
+  .usage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 599px) {
+  .pair,
+  .rules {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stageEmblem {
+    left: 84%;
+    width: 40%;
+  }
+}

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import type { CaseScreenPage } from '../../content/cases/types';
 import styles from './CaseScreenNavigator.module.css';
+import { t } from '../../i18n/translate';
 
 const cx = (...names: Array<string | false | undefined>) => names.filter(Boolean).join(' ');
 
@@ -92,7 +93,7 @@ export function CaseScreenNavigator({ pages, site, label, note, badge }: CaseScr
                           className={cx(styles.pageButton, p.id === page.id && styles.current)}
                           aria-pressed={p.id === page.id}
                           disabled={unavailable}
-                          title={unavailable ? 'Mobile design not added yet' : undefined}
+                          title={unavailable ? t('Mobile design not added yet') : undefined}
                           onClick={() => go(p.id)}
                         >
                           {p.label}
@@ -105,7 +106,7 @@ export function CaseScreenNavigator({ pages, site, label, note, badge }: CaseScr
           ))}
         </div>
         <div className={styles.deviceBlock}>
-        <div className={styles.devices} role="group" aria-label="Screen size">
+        <div className={styles.devices} role="group" aria-label={t("Screen size")}>
           {(['desktop', 'mobile'] as Device[]).map((d) => (
             <button key={d} type="button" className={cx(styles.device, device === d && styles.current)} aria-pressed={device === d} onClick={() => switchDevice(d)}>
               {d === 'desktop' ? 'Desktop' : 'Mobile'}
@@ -114,7 +115,7 @@ export function CaseScreenNavigator({ pages, site, label, note, badge }: CaseScr
         </div>
           {mobile && pages.some((p) => !p.mobile) && (
             <p className={styles.legend}>
-              <span className={styles.legendSwatch} aria-hidden="true" /> Dimmed pages: mobile design not added yet
+              <span className={styles.legendSwatch} aria-hidden="true" />{' '}{t("Dimmed pages: mobile design not added yet")}
             </p>
           )}
         </div>
@@ -124,7 +125,7 @@ export function CaseScreenNavigator({ pages, site, label, note, badge }: CaseScr
         <div className={styles.windowWrap}>
         <p className={styles.interactive}>
           <span className={styles.pulse} aria-hidden="true" />
-          {mobile ? 'Interactive · scroll the screen, or pick a page above' : 'Interactive · click the links on the screen to move around the site'}
+          {mobile ? t('Interactive · scroll the screen, or pick a page above') : t('Interactive · click the links on the screen to move around the site')}
         </p>
         <div className={cx(styles.window, mobile && styles.phone)}>
           {!mobile && (
@@ -166,7 +167,7 @@ export function CaseScreenNavigator({ pages, site, label, note, badge }: CaseScr
                       type="button"
                       className={styles.hotspot}
                       style={style}
-                      aria-label={`Go to ${to.label}`}
+                      aria-label={`${t('Go to')} ${to.label}`}
                       onClick={() => {
                         go(target);
                         // keep keyboard focus on the screen, which then announces the new page
@@ -185,7 +186,7 @@ export function CaseScreenNavigator({ pages, site, label, note, badge }: CaseScr
           <p className={styles.notesLabel}>{page.label}</p>
           {page.notes?.length ? (
             <>
-              <p className={styles.notesSource}>From the design documentation</p>
+              <p className={styles.notesSource}>{t("From the design documentation")}</p>
               <ul className={styles.notesList}>
                 {page.notes.map((note) => (
                   <li key={note}>{note}</li>
@@ -193,7 +194,7 @@ export function CaseScreenNavigator({ pages, site, label, note, badge }: CaseScr
               </ul>
             </>
           ) : (
-            <p className={styles.notesSource}>{mobile ? 'Designed at 320 pixels wide.' : 'Designed at 1440 pixels wide.'}</p>
+            <p className={styles.notesSource}>{mobile ? t('Designed at 320 pixels wide.') : t('Designed at 1440 pixels wide.')}</p>
           )}
         </aside>
       </div>

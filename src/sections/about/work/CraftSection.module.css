@@ -1,72 +1,85 @@
 .inner {
   display: grid;
   justify-items: center;
-  gap: clamp(56px, calc(var(--cell) * 1.4), 96px);
-  padding-block: clamp(16px, calc(var(--cell) * 0.5), 48px);
+  gap: clamp(56px, calc(var(--cell) * 1.87), 96px);
+  padding-block: clamp(16px, calc(var(--cell) * 0.67), 48px);
 }
 
 /* Heading centered, the text in a narrow centered column beneath it */
 .statement {
   display: grid;
   justify-items: center;
-  gap: clamp(28px, calc(var(--cell) * 0.65), 40px);
+  gap: clamp(28px, calc(var(--cell) * 0.87), 40px);
   width: 100%;
 }
 
-.heading {
-  font-size: var(--fs-section);
-  line-height: var(--lh-heading);
-  text-align: center;
-}
-
-.text {
-  display: grid;
-  width: 100%;
-  max-width: 35rem;
-  text-align: left;
-}
-
-/* Same treatment as the section introductions (process, tools) */
-.paragraph {
-  font-family: var(--font-body);
-  font-weight: 400;
-  font-size: var(--fs-intro);
-  line-height: 1.6;
-  letter-spacing: var(--tracking-body);
+/* a small tracked label on the heading edge, then the word itself, as large as a hero title */
+.eyebrow {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: var(--fs-meta);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
   opacity: var(--opacity-soft);
-  text-wrap: pretty;
 }
 
-.paragraph + .paragraph {
-  margin-top: calc(var(--lh-body) * 1em);
+.word {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-style: italic;
+  font-size: clamp(3.25rem, 1.6rem + 6.6vw, 7rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+/* the dictionary entry, in the narrow column: grammar, then the definition */
+.entry {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+}
+
+.grammar {
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: var(--fs-meta);
+  letter-spacing: 0.08em;
+  opacity: var(--opacity-soft);
+}
+
+.definition {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-step);
+  line-height: 1.3;
+  text-wrap: balance;
 }
 
 .closing {
   display: grid;
   justify-items: center;
-  gap: clamp(20px, calc(var(--cell) * 0.5), 28px);
+  gap: clamp(20px, calc(var(--cell) * 0.67), 28px);
   text-align: center;
 }
 
 .rule {
   width: 1px;
-  height: clamp(40px, calc(var(--cell) * 1), 64px);
+  height: clamp(40px, calc(var(--cell) * 1.33), 64px);
   background: rgb(255 255 255 / 0.6);
   transform-origin: top;
   transform: scaleY(var(--draw, 1));
   transition: transform 800ms var(--ease-in-out);
 }
 
-.capricho {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-style: italic;
-  font-size: var(--fs-coda);
-  line-height: 1.3;
-  text-wrap: balance;
+/* the closing sentence lands while the line is still drawing, so there is no pause */
+.closingText {
+  max-width: var(--measure-narrow);
+  font-size: var(--fs-reading);
+  line-height: var(--lh-reading);
+  text-align: left;
+  text-wrap: pretty;
   opacity: var(--show, 1);
   transform: translate3d(0, var(--rise, 0), 0);
-  /* starts while the line is still landing, so there is no pause */
   transition:
     opacity 900ms var(--ease-out) 500ms,
     transform 900ms var(--ease-out) 500ms;
@@ -77,5 +90,31 @@
     --draw: 0;
     --show: 0;
     --rise: 12px;
+  }
+}
+
+/* Alignment rule (all pages): heading and narrow body centred on one axis, both left-aligned */
+@media (min-width: 600px) {
+  .statement > .eyebrow,
+  .statement > .word {
+    justify-self: start;
+    margin-left: var(--heading-start);
+  }
+}
+
+.statement > .entry {
+  max-width: var(--measure-narrow);
+}
+
+/* Phones: one left edge for everything, on the gutter (as in the introduction) */
+@media (max-width: 599px) {
+  .statement,
+  .closing {
+    justify-items: start;
+  }
+
+  .statement > .entry,
+  .closingText {
+    max-width: 22rem;
   }
 }

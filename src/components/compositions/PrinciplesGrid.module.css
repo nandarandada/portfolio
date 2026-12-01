@@ -1,7 +1,7 @@
 .grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(40px, calc(var(--cell) * 1), 64px) clamp(24px, calc(var(--cell) * 0.75), 48px);
+  gap: clamp(40px, calc(var(--cell) * 1.33), 64px) clamp(24px, calc(var(--cell) * 1), 48px);
 }
 
 .item {

@@ -28,7 +28,7 @@ export function TimelineSection({ id, label, items }: TimelineSectionProps) {
   return (
     <Section tone="red" spacing="none" id={id} aria-label={label} className={styles.section}>
       <div className={styles.band} aria-hidden="true" />
-      <EditorialGridBackground region={{ right: 0, top: 13, width: 6, height: 5 }} hideBelow="desktop" fade="right" />
+      <EditorialGridBackground region={{ right: 0, top: 17, width: 8, height: 7 }} hideBelow="desktop" fade="right" />
       <Container>
         <ol className={styles.list}>
           {items.map((item) => (

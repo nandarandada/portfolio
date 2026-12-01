@@ -4,31 +4,18 @@
   --column: 306px;
 }
 
-/* Title and subtitle, centred above the column */
-.head {
-  display: grid;
-  justify-items: center;
-  gap: var(--space-xl);
-  padding-top: clamp(96px, calc(var(--cell) * 2), 130px);
-  padding-bottom: clamp(56px, calc(var(--cell) * 1.2), 88px);
-  text-align: center;
-}
-
-.intro {
-  max-width: 28rem;
-  opacity: var(--opacity-soft);
-}
-
-/* The band starts a little above the first milestone and runs to the bottom of the section */
+/* The band runs the full height of the section, from its top edge to its bottom edge
+   (Figma Rectangle 1476 starts at y=1). The timeline carries the section's top padding. */
 .timeline {
+  --pad: clamp(96px, calc(var(--cell) * 2.67), 130px);
   position: relative;
-  padding-bottom: clamp(96px, calc(var(--cell) * 2), 130px);
+  padding-block: var(--pad);
 }
 
 .band {
   position: absolute;
   z-index: 0;
-  top: -40px;
+  top: 0;
   bottom: 0;
   left: calc(50% - var(--column) / 2);
   width: var(--band);
@@ -43,7 +30,7 @@
   max-width: var(--column);
   margin-inline: auto;
   display: grid;
-  gap: clamp(72px, calc(var(--cell) * 1.6), 104px);
+  gap: clamp(72px, calc(var(--cell) * 2.13), 104px);
 }
 
 .item {

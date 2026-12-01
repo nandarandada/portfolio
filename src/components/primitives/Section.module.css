@@ -8,6 +8,12 @@
   --cell: calc(100cqw / var(--grid-cols));
   /* distance from the section edge to the content column (centred container + gutter) */
   --container-offset: calc((100cqw - min(100cqw, var(--container) + 2 * var(--gutter))) / 2 + var(--gutter));
+  /* whole grid cells that fit between the section edge and the content column (0 when none
+     fit): margin grid blocks never grow past this */
+  --margin-cells: max(0px, round(down, var(--container-offset), var(--cell)));
+  /* grid style 1 for narrow-text sections: faint grid at both sides, a wide white space between
+     (desktop 5 of 28 squares per side, so 18 squares of white; tablet 3 of 18) */
+  --side-cells: calc(var(--cell) * 5);
   background: var(--surface-bg);
   background-blend-mode: var(--surface-blend, normal);
   color: var(--surface-fg);
@@ -22,8 +28,10 @@
   --grid-line: var(--color-red);
 }
 
+/* Rule: dark backgrounds always carry the grain (no flat dark sections) */
 .ink {
-  --surface-bg: var(--color-ink);
+  --surface-bg: var(--color-ink) var(--texture-grain) center / var(--texture-size);
+  --surface-blend: color-burn;
   --surface-fg: var(--color-white);
   --grid-line: var(--color-red);
 }
@@ -84,19 +92,38 @@
 }
 
 .space-compact {
-  padding-block: clamp(48px, calc(var(--cell) * 1.5), 96px);
+  padding-block: clamp(48px, calc(var(--cell) * 2), 96px);
 }
 
 .space-regular {
-  padding-block: clamp(72px, calc(var(--cell) * 2.5), 160px);
+  padding-block: clamp(72px, calc(var(--cell) * 3.33), 160px);
 }
 
 .space-spacious {
-  padding-block: clamp(96px, calc(var(--cell) * 3.5), 220px);
+  padding-block: clamp(96px, calc(var(--cell) * 4.67), 220px);
 }
 
 /* Two paper sections in a row: overlap by 1px so the first section's closing grid line and
    the next section's first line coincide, instead of drawing a double line */
 :global([data-tone='light'] + [data-tone='light']) {
   margin-top: -1px;
+}
+
+/* A block with a GridBackdrop: its own stacking layer above the grid, and the snapped
+   panels inside it (captions) drop their own backdrop: the host's already covers them, and a
+   second one would hide the host's edge lines. The block reads as one clean white area. */
+:global([data-snap-host]) {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+}
+
+:global([data-snap-host]) [data-snapped] > .backdrop {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .section {
+    --side-cells: calc(var(--cell) * 3);
+  }
 }

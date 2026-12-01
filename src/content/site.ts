@@ -17,11 +17,11 @@ export type FooterLink = {
 export const footer = {
   signature: 'Frosa 2026',
   links: [
-    { label: 'f.rosa.design@gmail.com', href: 'mailto:f.rosa.design@gmail.com' },
-    // TODO(assets): Instagram and LinkedIn URLs were not supplied.
-    { label: 'Instagram', href: undefined },
-    { label: 'LinkedIn', href: undefined },
+    // the email is shown as plain text, not a link
+    { label: 'f.rosa.design@gmail.com', href: undefined },
+    { label: 'Instagram', href: 'https://www.instagram.com/frosa.design/' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/arandadarosa/' },
   ] satisfies FooterLink[],
   description:
-    'I’m Fernanda Rosa, a designer working across digital products, UX strategy and visual design. Bachelor of Design, more than 12 years of experience. Based in Heidelberg, Germany, originally from Brazil.',
+    'Frosa is the personal studio of designer Fernanda Rosa, working across user experience and brand identity. With over ten years of experience in global projects, she specializes in enterprise SaaS products and brands for small and medium-sized businesses. Based in Heidelberg, Germany, and originally from Brazil.',
 };
