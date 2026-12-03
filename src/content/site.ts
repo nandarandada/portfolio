@@ -15,7 +15,8 @@ export type FooterLink = {
 };
 
 export const footer = {
-  signature: 'Frosa 2026',
+  // the current year, so the footer never goes out of date
+  signature: `Frosa ${new Date().getFullYear()}`,
   links: [
     // the email is shown as plain text, not a link
     { label: 'f.rosa.design@gmail.com', href: undefined },

@@ -141,7 +141,7 @@
  ],
  "204": [
   "Los cuatro niveles, en un orden fijo: divisiones bajo la dirección, departamentos dentro de ellas, luego sectores y equipos.",
-  "Os quatro níveis, numa ordem fixa: divisões sob a liderança, departamentos dentro delas, depois setores e times.",
+  "Os quatro níveis, numa ordem fixa: divisões sob a liderança, departamentos dentro delas, depois setores e equipes.",
   "Alle vier Ebenen in fester Reihenfolge: Divisionen unter der Leitung, Abteilungen darin, dann Bereiche und Teams."
  ],
  "205": [
@@ -201,7 +201,7 @@
  ],
  "216": [
   "Los departamentos son los bloques principales; las divisiones son menos comunes. Sectores y equipos están dentro de los departamentos.",
-  "Os departamentos são os blocos principais; divisões são menos comuns. Setores e times ficam dentro dos departamentos.",
+  "Os departamentos são os blocos principais; divisões são menos comuns. Setores e equipes ficam dentro dos departamentos.",
   "Abteilungen sind die Hauptblöcke; Divisionen sind seltener. Bereiche und Teams liegen innerhalb der Abteilungen."
  ],
  "217": [
@@ -246,7 +246,7 @@
  ],
  "225": [
   "Las divisiones son las unidades principales; cada una tiene sus propios departamentos (finanzas, marketing, RR. HH.), luego sectores y equipos.",
-  "As divisões são as unidades principais; cada uma tem seus próprios departamentos (finanças, marketing, RH), depois setores e times.",
+  "As divisões são as unidades principais; cada uma tem seus próprios departamentos (finanças, marketing, RH), depois setores e equipes.",
   "Divisionen sind die Haupteinheiten; jede hat eigene Abteilungen (Finanzen, Marketing, Personal), dann Bereiche und Teams."
  ],
  "226": [
@@ -291,17 +291,17 @@
  ],
  "234": [
   "Funcional y divisional a la vez, con varias líneas de reporte: los equipos trabajan con más de un líder, funcional y de proyecto.",
-  "Funcional e divisional ao mesmo tempo, com várias linhas de reporte: os times trabalham com mais de uma liderança, funcional e de projeto.",
+  "Funcional e divisional ao mesmo tempo, com várias linhas de reporte: as equipes trabalham com mais de uma liderança, funcional e de projeto.",
   "Funktional und divisional zugleich, mit mehreren Berichtslinien: Teams arbeiten mit mehr als einer Führungskraft, fachlich und im Projekt."
  ],
  "235": [
   "Las divisiones son proyectos o mercados, en vertical; los departamentos son funciones, en horizontal; los equipos están donde se cruzan.",
-  "As divisões são projetos ou mercados, na vertical; os departamentos são funções, na horizontal; os times ficam onde eles se cruzam.",
+  "As divisões são projetos ou mercados, na vertical; os departamentos são funções, na horizontal; as equipes ficam onde eles se cruzam.",
   "Divisionen sind Projekte oder Märkte, vertikal angeordnet; Abteilungen sind Funktionen, horizontal angeordnet; Teams sitzen an den Kreuzungspunkten."
  ],
  "236": [
   "Un equipo pertenece a dos unidades superiores. Un árbol anidado solo puede mostrar una: el principal límite del enfoque.",
-  "Um time pertence a duas unidades superiores. Uma árvore aninhada só consegue mostrar uma delas: o principal limite da abordagem.",
+  "Uma equipe pertence a duas unidades superiores. Uma árvore aninhada só consegue mostrar uma delas: o principal limite da abordagem.",
   "Ein Team gehört zu zwei übergeordneten Einheiten. Ein verschachtelter Baum kann nur eine davon zeigen: die größte Grenze des Ansatzes."
  ],
  "237": [
@@ -326,17 +326,17 @@
  ],
  "241": [
   "Equipo de TI 1",
-  "Time de TI 1",
+  "Equipe de TI 1",
   "IT-Team 1"
  ],
  "242": [
   "Equipo de TI 2",
-  "Time de TI 2",
+  "Equipe de TI 2",
   "IT-Team 2"
  ],
  "243": [
   "Equipo de TI 3",
-  "Time de TI 3",
+  "Equipe de TI 3",
   "IT-Team 3"
  ],
  "244": [
@@ -346,32 +346,32 @@
  ],
  "245": [
   "Equipo de Finanzas 1",
-  "Time de Finanças 1",
+  "Equipe de Finanças 1",
   "Finanzteam 1"
  ],
  "246": [
   "Equipo de Finanzas 2",
-  "Time de Finanças 2",
+  "Equipe de Finanças 2",
   "Finanzteam 2"
  ],
  "247": [
   "Equipo de Finanzas 3",
-  "Time de Finanças 3",
+  "Equipe de Finanças 3",
   "Finanzteam 3"
  ],
  "248": [
   "Equipo de RR. HH. 1",
-  "Time de RH 1",
+  "Equipe de RH 1",
   "Personalteam 1"
  ],
  "249": [
   "Equipo de RR. HH. 2",
-  "Time de RH 2",
+  "Equipe de RH 2",
   "Personalteam 2"
  ],
  "250": [
   "Equipo de RR. HH. 3",
-  "Time de RH 3",
+  "Equipe de RH 3",
   "Personalteam 3"
  ],
  "251": [
@@ -381,17 +381,17 @@
  ],
  "252": [
   "Un modelo flexible, con colaboración entre equipos internos y externos. Equipos autónomos, con una coordinación más horizontal.",
-  "Um modelo flexível, com colaboração entre times internos e externos. Times autônomos, com coordenação mais horizontal.",
+  "Um modelo flexível, com colaboração entre equipes internas e externas. Equipes autônomas, com coordenação mais horizontal.",
   "Ein flexibles Modell mit Zusammenarbeit zwischen internen und externen Teams. Autonome Teams mit stärker horizontaler Abstimmung."
  ],
  "253": [
   "Las divisiones trabajan de forma independiente pero colaboran en la red; los departamentos dan apoyo a todas; los equipos reúnen miembros de varias unidades.",
-  "As divisões trabalham de forma independente, mas colaboram na rede; os departamentos apoiam todas elas; os times reúnem membros de várias unidades.",
+  "As divisões trabalham de forma independente, mas colaboram na rede; os departamentos apoiam todas elas; as equipes reúnem membros de várias unidades.",
   "Divisionen arbeiten unabhängig, kooperieren aber im Netzwerk; Abteilungen unterstützen alle; Teams setzen sich aus Mitgliedern mehrerer Einheiten zusammen."
  ],
  "254": [
   "Personas y equipos cruzan los límites de las unidades: la estructura tiene que permitir vínculos más allá de una sola unidad superior.",
-  "Pessoas e times atravessam os limites das unidades: a estrutura precisa permitir vínculos além de uma única unidade superior.",
+  "Pessoas e equipes atravessam os limites das unidades: a estrutura precisa permitir vínculos além de uma única unidade superior.",
   "Menschen und Teams überschreiten Einheitsgrenzen: Die Struktur muss Verbindungen über eine einzige übergeordnete Einheit hinaus erlauben."
  ],
  "255": [
@@ -401,12 +401,12 @@
  ],
  "256": [
   "Equipos pequeños y multidisciplinares, centrados en la agilidad, la innovación y los resultados rápidos.",
-  "Times pequenos e multidisciplinares, focados em agilidade, inovação e resultados rápidos.",
+  "Equipes pequenas e multidisciplinares, focadas em agilidade, inovação e resultados rápidos.",
   "Kleine, interdisziplinäre Teams mit Fokus auf Agilität, Innovation und schnelle Ergebnisse."
  ],
  "257": [
   "Un vocabulario propio: las tribus agrupan squads; los squads son equipos autónomos; los chapters conectan la misma habilidad entre squads; los guilds conectan intereses comunes.",
-  "Um vocabulário próprio: tribos agrupam squads; squads são times autônomos; chapters conectam a mesma habilidade entre squads; guildas conectam interesses em comum.",
+  "Um vocabulário próprio: tribos agrupam squads; squads são equipes autônomas; chapters conectam a mesma habilidade entre squads; guildas conectam interesses em comum.",
   "Ein eigenes Vokabular: Tribes bündeln Squads; Squads sind autonome Teams; Chapters verbinden dieselbe Fähigkeit über Squads hinweg; Gilden verbinden gemeinsame Interessen."
  ],
  "258": [
@@ -461,12 +461,12 @@
  ],
  "268": [
   "El liderazgo en el centro y los equipos alrededor, fomentando una comunicación directa y horizontal.",
-  "A liderança no centro e os times ao redor, incentivando uma comunicação direta e horizontal.",
+  "A liderança no centro e as equipes ao redor, incentivando uma comunicação direta e horizontal.",
   "Die Leitung in der Mitte und die Teams drumherum, was direkte und horizontale Kommunikation fördert."
  ],
  "269": [
   "Las divisiones son grandes áreas de actividad; los departamentos son apoyo transversal; los equipos son la unidad principal, en el borde.",
-  "As divisões são grandes áreas de atuação; os departamentos são apoio transversal; os times são a unidade principal, na borda.",
+  "As divisões são grandes áreas de atuação; os departamentos são apoio transversal; as equipes são a unidade principal, na borda.",
   "Divisionen sind große Tätigkeitsfelder; Abteilungen sind übergreifende Unterstützung; Teams sind die Haupteinheit, am Rand."
  ],
  "270": [
@@ -481,17 +481,17 @@
  ],
  "272": [
   "Equipos formados temporalmente para proyectos concretos. Equipos autónomos con un liderazgo más participativo.",
-  "Times montados temporariamente para projetos específicos. Times autônomos com liderança mais participativa.",
+  "Equipes montadas temporariamente para projetos específicos. Equipes autônomas com liderança mais participativa.",
   "Teams, die vorübergehend für bestimmte Projekte gebildet werden. Autonome Teams mit stärker partizipativer Führung."
  ],
  "273": [
   "Los proyectos son la unidad principal, agrupados en divisiones por tipo de entregable; los departamentos les dan apoyo; los equipos son temporales y multidisciplinares.",
-  "Os projetos são a unidade principal, agrupados em divisões por tipo de entrega; os departamentos dão apoio; os times são temporários e multidisciplinares.",
+  "Os projetos são a unidade principal, agrupados em divisões por tipo de entrega; os departamentos dão apoio; as equipes são temporárias e multidisciplinares.",
   "Projekte sind die Haupteinheit, in Divisionen nach Art des Ergebnisses gruppiert; Abteilungen unterstützen sie; Teams sind temporär und interdisziplinär."
  ],
  "274": [
   "Las unidades se crean y se cierran con el tiempo: los temas de la presentación piden equipos temporales «con fecha de cierre».",
-  "Unidades são criadas e encerradas com o tempo: os tópicos da apresentação pedem times temporários “com tempo para morrer”.",
+  "Unidades são criadas e encerradas com o tempo: os tópicos da apresentação pedem equipes temporárias “com tempo para morrer”.",
   "Einheiten entstehen und enden mit der Zeit: Die Themen der Präsentation verlangen temporäre Teams „mit Ablaufdatum“."
  ],
  "275": [
@@ -526,12 +526,12 @@
  ],
  "281": [
   "Pocas o ninguna capa jerárquica. Equipos autónomos con un liderazgo más participativo.",
-  "Poucas ou nenhuma camada hierárquica. Times autônomos com liderança mais participativa.",
+  "Poucas ou nenhuma camada hierárquica. Equipes autônomas com liderança mais participativa.",
   "Wenige oder keine Hierarchieebenen. Autonome Teams mit stärker partizipativer Führung."
  ],
  "282": [
   "Los equipos son la base operativa; puede haber departamentos con un papel más ligero; los sectores normalmente no existen.",
-  "Os times são a base operacional; departamentos podem existir com um papel mais leve; setores geralmente não.",
+  "As equipes são a base operacional; departamentos podem existir com um papel mais leve; setores geralmente não.",
   "Teams sind die operative Basis; Abteilungen können mit kleinerer Rolle bestehen; Bereiche meist nicht."
  ],
  "283": [

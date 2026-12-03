@@ -15,18 +15,34 @@ export function BackToTop() {
   const [colours, setColours] = useState<CSSProperties>({});
   const { pathname } = useLocation();
 
-  // the button lives on <body>, outside the case's colour scope: read the palette from the page
+  // the button lives on <body>, outside the case's colour scope: read the palette from the page.
+  // Case studies download on demand, so the theme may arrive after the route changes: read it
+  // again when the case appears and whenever the button is shown.
   useEffect(() => {
-    const id = requestAnimationFrame(() => {
+    const read = () => {
       const theme = document.querySelector<HTMLElement>('[data-case-theme]');
-      if (!theme) return setColours({});
+      if (!theme) return false;
       const css = getComputedStyle(theme);
       const accent = css.getPropertyValue('--case-accent').trim();
       const onAccent = css.getPropertyValue('--case-on-accent').trim();
       setColours(accent ? ({ '--btt-bg': accent, '--btt-fg': onAccent || undefined } as CSSProperties) : {});
+      return true;
+    };
+    setColours({});
+    const id = requestAnimationFrame(() => {
+      if (read()) return;
+      // not there yet: wait for the case to render
+      observer.observe(document.body, { childList: true, subtree: true });
     });
-    return () => cancelAnimationFrame(id);
+    const observer = new MutationObserver(() => {
+      if (read()) observer.disconnect();
+    });
+    return () => {
+      cancelAnimationFrame(id);
+      observer.disconnect();
+    };
   }, [pathname]);
+
   useEffect(() => {
     const onScroll = () => setShown(window.scrollY > window.innerHeight * 1.5);
     onScroll();
