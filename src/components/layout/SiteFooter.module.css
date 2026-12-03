@@ -67,6 +67,17 @@
   opacity: 0.75;
 }
 
+/* the touch area reaches past the text (at least 24px tall) without moving it */
+.legal a {
+  position: relative;
+}
+
+.legal a::after {
+  content: '';
+  position: absolute;
+  inset: -6px -4px;
+}
+
 .legal a:hover,
 .legal a:focus-visible {
   opacity: 1;

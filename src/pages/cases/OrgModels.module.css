@@ -110,14 +110,14 @@
   background: #fff;
   color: #0a0a0a;
   font-weight: 700;
-  font-size: 0.75rem;
+  font-size: var(--fs-meta); /* 13px: the smallest size outside product rebuilds */
 }
 
 .ring3 i,
 .ring2 i {
   max-width: 70%;
   font-style: normal;
-  font-size: 0.75rem;
+  font-size: var(--fs-meta); /* 13px: the smallest size outside product rebuilds */
   opacity: 0.8;
 }
 
@@ -256,7 +256,7 @@
 
 .level {
   font-style: normal;
-  font-size: 0.6875rem;
+  font-size: var(--fs-meta); /* 13px: the smallest size outside product rebuilds */
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -285,7 +285,7 @@
 
 .mCorner em {
   font-style: normal;
-  font-size: 0.6875rem;
+  font-size: var(--fs-meta); /* 13px: the smallest size outside product rebuilds */
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;

@@ -17,6 +17,17 @@
   cursor: pointer;
 }
 
+/* the touch area reaches past the text (at least 24px tall) without moving it */
+.button {
+  position: relative;
+}
+
+.button::after {
+  content: '';
+  position: absolute;
+  inset: -6px -4px;
+}
+
 .chevron {
   fill: none;
   stroke: currentColor;

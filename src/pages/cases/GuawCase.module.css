@@ -784,6 +784,19 @@
   animation: hotspotPulse 2.2s ease-in-out infinite;
 }
 
+.hotspot::before {
+  /* the touch area: at least 24 × 24px around the drawn link, however small the screen draws it;
+     the visible outline stays the size of the link itself */
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100%, 24px);
+  height: max(100%, 24px);
+  translate: -50% -50%;
+}
+
+
 .hotspot:hover {
   background: rgb(253 200 72 / 0.14);
   animation: none;

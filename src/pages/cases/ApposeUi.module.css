@@ -67,7 +67,7 @@
   padding: 3px 10px;
   border-radius: 999px;
   color: #fff;
-  font-size: 0.75rem;
+  font-size: var(--fs-meta); /* 13px: the smallest size outside product rebuilds */
   text-align: center;
 }
 

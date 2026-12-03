@@ -448,10 +448,11 @@ export function StructureExplorer({ content }: { content: ExplorerContent }) {
             const both = Boolean(area.items?.length && area.pages?.length);
             return (
               <li key={area.label} className={cx(styles.area, area.pages && area.pages.length > 4 && styles.areaWide, stateClass(area.state))}>
-                <h4 className={styles.areaName}>
+                {/* h3: the map sits directly under the section's h2 */}
+                <h3 className={styles.areaName}>
                   {area.label}
                   {view === 'after' && area.state && area.state !== 'kept' && <span className={styles.badge}>{content.legend[area.state]}</span>}
-                </h4>
+                </h3>
                 {renderItems(area.items, areaLive, both ? content.linksLabel : undefined)}
                 {renderPages(area.pages, areaLive, both ? content.pagesLabel : undefined)}
               </li>

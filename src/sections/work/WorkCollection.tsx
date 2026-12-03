@@ -120,6 +120,8 @@ export function WorkCollection({ projects, label }: { projects: Project[]; label
         // left margin: the first feature's caption sits on the right, its image starts on the left
         grids={[{ region: { left: 0, top: 3, width: 3, height: 8 }, hideBelow: 'desktop', fitMargin: true }]}
       >
+        {/* the collection's heading, for screen readers: the project titles under it are h3 */}
+        <h2 className="visually-hidden">{label}</h2>
         <div className={styles.stack}>
           {opening.map((band, k) => (
             <BandGrid key={k} band={band} onDark />

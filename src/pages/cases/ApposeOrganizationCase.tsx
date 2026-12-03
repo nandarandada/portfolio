@@ -1,5 +1,6 @@
 import { useState, type CSSProperties } from 'react';
 import { usePageTitle } from '../usePageTitle';
+import { findProject } from '../../content/projects';
 import { Container } from '../../components/primitives/Container';
 import { BodyText, DisplayHeading, EditorialHeading } from '../../components/primitives/Typography';
 import { Reveal } from '../../motion/Reveal';
@@ -114,7 +115,8 @@ function Turning({ t }: { t: TurningPoint }) {
  * with an annotated rebuild of the final layered navigation.
  */
 export function ApposeOrganizationCase() {
-  usePageTitle(project.subtitle);
+  // the tab carries the project's name as on the Work page, like every other case
+  usePageTitle(findProject('appose-organization')?.title ?? project.title);
   const [note, setNote] = useState<AnnotationKey>('overview');
   const [touched, setTouched] = useState(false);
   const a = annotations[note];

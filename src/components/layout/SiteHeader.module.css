@@ -16,6 +16,9 @@
 
 .home {
   display: block;
+  /* a taller touch area than the 26px-high wordmark, without moving it */
+  padding-block: 10px;
+  margin-block: -10px;
   color: inherit;
 }
 
@@ -38,6 +41,14 @@
   /* the shared Frosa underline (drawn in from the left on hover and focus) */
   composes: link from '../primitives/TextLink.module.css';
   padding-bottom: 4px;
+  /* the touch area reaches past the text (at least 24px tall) without moving the link */
+  position: relative;
+}
+
+.link::after {
+  content: '';
+  position: absolute;
+  inset: -6px -4px;
 }
 
 .active {
