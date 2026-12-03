@@ -3,6 +3,7 @@ import { useReducedMotion } from '../../motion/useInView';
 import type { CaseMedia } from '../../content/cases/types';
 import { Zoomable } from './CaseMedia';
 import styles from './CaseMotion.module.css';
+import { responsive } from '../primitives/responsive';
 
 const cx = (...names: Array<string | false | undefined>) => names.filter(Boolean).join(' ');
 
@@ -102,7 +103,7 @@ export function CaseBleed({
       <div className={styles.bleedTrack} style={trackStyle}>
         {items.map((m, i) => (
           <div key={m.id} className={styles.bleedItem} style={{ '--i': i % 2 ? -1 : 1, ...(fitted ? { flexGrow: ratio(m) } : {}) } as CSSProperties}>
-            <img src={m.src} alt={m.alt ?? ''} loading="lazy" decoding="async" className={styles.bleedImage} />
+            <img src={m.src} {...responsive(m.src)} alt={m.alt ?? ''} loading="lazy" decoding="async" className={styles.bleedImage} />
           </div>
         ))}
       </div>
@@ -135,9 +136,9 @@ export function CaseCompare({
   return (
     <figure className={cx(styles.compare, className)} style={{ '--ratio': after.aspectRatio, '--pos': `${pos}%` } as CSSProperties}>
       <div className={styles.compareFrame}>
-        <img src={after.src} alt={after.alt ?? ''} loading="lazy" decoding="async" className={styles.compareImage} />
+        <img src={after.src} {...responsive(after.src)} alt={after.alt ?? ''} loading="lazy" decoding="async" className={styles.compareImage} />
         <div className={styles.compareTop} aria-hidden={pos < 2}>
-          <img src={before.src} alt={before.alt ?? ''} loading="lazy" decoding="async" className={styles.compareImage} />
+          <img src={before.src} {...responsive(before.src)} alt={before.alt ?? ''} loading="lazy" decoding="async" className={styles.compareImage} />
         </div>
         <span className={styles.compareHandle} aria-hidden="true" />
         <span className={cx(styles.compareTag, styles.compareTagLeft)}>{beforeLabel}</span>
@@ -209,7 +210,7 @@ export function CaseSwitch({
       </div>
       <div role="tabpanel" id={`${base}-panel`} aria-labelledby={`${base}-tab-${active}`} className={styles.switchPanel} style={{ '--ratio': current.media.aspectRatio } as CSSProperties}>
         <Zoomable key={current.media.id} media={current.media} className={styles.switchZoom}>
-          <img src={current.media.src} alt={current.media.alt ?? ''} decoding="async" className={styles.switchImage} />
+          <img src={current.media.src} {...responsive(current.media.src)} alt={current.media.alt ?? ''} decoding="async" className={styles.switchImage} />
         </Zoomable>
       </div>
     </div>

@@ -4,6 +4,7 @@ import { TextLink } from '../primitives/TextLink';
 import type { CaseMetaItem } from '../../content/cases/types';
 import styles from './CaseCredits.module.css';
 import { t } from '../../i18n/translate';
+import { responsive } from '../primitives/responsive';
 
 const cx = (...names: Array<string | false | undefined>) => names.filter(Boolean).join(' ');
 
@@ -67,7 +68,7 @@ export function CaseCredits({
                   style={{ '--logo': `url("${logo.src}")`, aspectRatio: logo.ratio } as CSSProperties}
                 />
               ) : (
-                <img src={logo.src} alt={logo.name} style={{ aspectRatio: logo.ratio }} loading="lazy" decoding="async" />
+                <img src={logo.src} {...responsive(logo.src)} alt={logo.name} style={{ aspectRatio: logo.ratio }} loading="lazy" decoding="async" />
               )}
             </li>
           ))}

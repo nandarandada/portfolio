@@ -3,6 +3,7 @@ import type { BookingPayment, BookingRate, BookingRoom } from '../../content/cas
 import { booking as bookingData } from '../../content/cases/letsBook';
 import styles from './LetsBookCase.module.css';
 import { t, tf } from '../../i18n/translate';
+import { responsive } from '../../components/primitives/responsive';
 
 const cx = (...names: Array<string | false | undefined>) => names.filter(Boolean).join(' ');
 
@@ -208,7 +209,7 @@ export function LetsBookBookingExplorer() {
               return (
                 <article key={room.id} className={styles.bkRoom} aria-labelledby={`${listId}-name`}>
                   <header className={styles.bkRoomHead}>
-                    <img src={room.photo} alt={room.photoAlt} className={styles.bkPhoto} loading="lazy" decoding="async" />
+                    <img src={room.photo} {...responsive(room.photo)} alt={room.photoAlt} className={styles.bkPhoto} loading="lazy" decoding="async" />
                     <div className={styles.bkRoomInfo}>
                       <h4 id={`${listId}-name`} className={styles.bkRoomName}>
                         {room.name}

@@ -6,8 +6,9 @@ import { AboutPage } from './pages/AboutPage';
 import { HomePage } from './pages/HomePage';
 import { WorkPage } from './pages/WorkPage';
 import { NotFoundPage, ProjectPage } from './pages/routes';
-import { caseFooterColors, caseStudies } from './pages/cases';
+import { caseFooterColors, caseStudies, preloadCase } from './pages/cases';
 import { ContactPage } from './pages/ContactPage';
+import { LegalPage } from './pages/LegalPage';
 import { DesignSystemPage } from './pages/DesignSystemPage';
 import { useNoWidows } from './motion/useNoWidows';
 import { LocaleProvider } from './i18n/LocaleContext';
@@ -28,6 +29,23 @@ function Shell() {
   const slug = matchPath('/work/:slug', pathname)?.params.slug;
   const onCase = slug !== undefined && slug in caseStudies;
   const footerColor = onCase ? caseFooterColors[slug] : undefined;
+
+  // A case study downloads on its own: start it as soon as a link to it is hovered or focused,
+  // so it is usually ready by the time of the click.
+  useEffect(() => {
+    const warm = (e: Event) => {
+      const link = (e.target as Element | null)?.closest?.('a[href]');
+      const href = link?.getAttribute('href');
+      const match = href && /\/work\/([\w-]+)/.exec(href);
+      if (match) preloadCase(match[1]);
+    };
+    document.addEventListener('pointerover', warm, { passive: true });
+    document.addEventListener('focusin', warm);
+    return () => {
+      document.removeEventListener('pointerover', warm);
+      document.removeEventListener('focusin', warm);
+    };
+  }, []);
 
   // A new page opens at the top. Coming back to a page (Back, Forward, or a reload after leaving
   // it) returns to where the visitor was: the position is kept per path for the session, and
@@ -102,6 +120,8 @@ function Shell() {
           <Route path="/work/:slug" element={<ProjectPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="/imprint" element={<LegalPage kind="imprint" />} />
+          <Route path="/privacy" element={<LegalPage kind="privacy" />} />
           {import.meta.env.DEV && <Route path="/design-system" element={<DesignSystemPage />} />}
           <Route path="*" element={<NotFoundPage />} />
         </Routes>

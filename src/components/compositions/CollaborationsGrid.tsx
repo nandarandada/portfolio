@@ -4,6 +4,7 @@ import { Surface } from '../primitives/Section';
 import { ItemTitle } from '../primitives/Typography';
 import { Reveal } from '../../motion/Reveal';
 import styles from './CollaborationsGrid.module.css';
+import { responsive } from '../primitives/responsive';
 
 export type Collaboration = {
   name: string;
@@ -44,7 +45,7 @@ export function CollaborationsGrid({ heading, headingId, items }: { heading: str
                 <p className={styles.wordmark}>{item.wordmark}</p>
               ) : item.logo.src ? (
                 <span className={item.logoBackground ? styles.logoTile : styles.logoPlain} style={item.logoBackground ? { background: item.logoBackground } : undefined}>
-                  <img src={item.logo.src} alt={item.logo.alt ?? item.name} loading="lazy" decoding="async" />
+                  <img src={item.logo.src} {...responsive(item.logo.src)} alt={item.logo.alt ?? item.name} loading="lazy" decoding="async" />
                 </span>
               ) : (
                 <MediaPlaceholder media={{ ...item.logo, alt: item.logo.alt ?? item.name }} />

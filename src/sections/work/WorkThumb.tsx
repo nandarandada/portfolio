@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from 're
 import type { ThumbElement, WorkThumb as Thumb } from '../../content/projects';
 import { CaseHeroArt } from '../../components/case/CaseHeroArt';
 import styles from './WorkThumb.module.css';
+import { responsive } from '../../components/primitives/responsive';
 
 const cx = (...names: Array<string | false | undefined>) => names.filter(Boolean).join(' ');
 
@@ -62,7 +63,7 @@ function ScrollingPage({ thumb, on, pace = 1 }: { thumb: Extract<Thumb, { kind: 
       <div ref={frame} className={styles.viewport}>
         <img
           ref={img}
-          src={thumb.src}
+          src={thumb.src} {...responsive(thumb.src)}
           alt={thumb.alt}
           width={thumb.width}
           height={thumb.height}
@@ -150,7 +151,7 @@ function LogoLoop({ src, alt, on, every = 6000, slow = 1 }: { src: string; alt: 
       alive = false;
     };
   }, [src, slow]);
-  if (!markup) return <img src={src} alt={alt} className={styles.logo} decoding="async" />;
+  if (!markup) return <img src={src} {...responsive(src)} alt={alt} className={styles.logo} decoding="async" />;
   return <div key={n} role="img" aria-label={alt} className={cx(styles.logo, styles.logoInline)} dangerouslySetInnerHTML={{ __html: markup }} />;
 }
 
@@ -204,7 +205,7 @@ function Elements({ items, behind }: { items: ThumbElement[]; behind: boolean })
           return (
             <img
               key={e.src}
-              src={e.src}
+              src={e.src} {...responsive(e.src)}
               alt=""
               aria-hidden="true"
               decoding="async"
@@ -236,7 +237,7 @@ function ScreenSequence({ thumb, on }: { thumb: Extract<Thumb, { kind: 'screens'
         {thumb.frames.map((f, i) => (
           <img
             key={f.src}
-            src={f.src}
+            src={f.src} {...responsive(f.src)}
             alt={i === 0 ? f.alt : ''}
             aria-hidden={i === 0 ? undefined : true}
             loading="lazy"
@@ -271,10 +272,10 @@ function LogoSequence({ thumb, on, every = 2600, wide = false }: { thumb: Extrac
             data-active={i === index ? 'true' : undefined}
             style={{ '--ratio': thumb.ratio } as CSSProperties}
           >
-            <img src={f.src} alt={i === 0 ? f.alt : ''} aria-hidden={i === 0 ? undefined : true} decoding="async" />
+            <img src={f.src} {...responsive(f.src)} alt={i === 0 ? f.alt : ''} aria-hidden={i === 0 ? undefined : true} decoding="async" />
             {f.overlay && (
               <img
-                src={f.overlay.src}
+                src={f.overlay.src} {...responsive(f.overlay.src)}
                 alt=""
                 aria-hidden="true"
                 className={styles.overlay}
@@ -291,7 +292,7 @@ function LogoSequence({ thumb, on, every = 2600, wide = false }: { thumb: Extrac
       {thumb.frames.map((f, i) => (
         <img
           key={f.src}
-          src={f.src}
+          src={f.src} {...responsive(f.src)}
           alt={i === 0 ? f.alt : ''}
           aria-hidden={i === 0 ? undefined : true}
           loading={wide ? 'eager' : 'lazy'}
@@ -320,7 +321,7 @@ export function WorkThumb({ thumb, pace, wide = false }: { thumb: Thumb; pace?: 
       {thumb.kind === 'page' && <ScrollingPage thumb={thumb} on={on} pace={pace} />}
       {thumb.kind === 'scene' && (
         <img
-          src={thumb.src}
+          src={thumb.src} {...responsive(thumb.src)}
           alt={thumb.alt}
           className={frame ? styles.sceneFramed : styles.scene}
           decoding="async"
@@ -332,7 +333,7 @@ export function WorkThumb({ thumb, pace, wide = false }: { thumb: Thumb; pace?: 
         />
       )}
       {thumb.kind === 'screens' && <ScreenSequence thumb={thumb} on={on} />}
-      {thumb.kind === 'pan' && <img src={thumb.src} alt={thumb.alt} className={styles.pan} loading="lazy" decoding="async" />}
+      {thumb.kind === 'pan' && <img src={thumb.src} {...responsive(thumb.src)} alt={thumb.alt} className={styles.pan} loading="lazy" decoding="async" />}
     </div>
   );
 }

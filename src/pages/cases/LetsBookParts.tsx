@@ -8,6 +8,7 @@ import { MapViewer } from './GreatPetCareParts';
 import styles from './LetsBookCase.module.css';
 import tabStyles from '../../components/primitives/Tabs.module.css';
 import { t } from '../../i18n/translate';
+import { responsive } from '../../components/primitives/responsive';
 
 const cx = (...names: Array<string | false | undefined>) => names.filter(Boolean).join(' ');
 
@@ -111,7 +112,7 @@ export function Shot({ media, ratio, label, className, delay = 0 }: { media: Cas
       {label && <figcaption className={styles.shotLabel}>{label}</figcaption>}
       <ImageReveal delay={delay}>
         <button ref={v.opener} type="button" className={styles.shotButton} style={{ aspectRatio: ratio ?? media.aspectRatio }} onClick={() => v.setOpen(true)} aria-label={`${t('Enlarge')}: ${media.title}`}>
-          <img src={media.src} alt={media.alt ?? ''} loading="lazy" decoding="async" />
+          <img src={media.src} {...responsive(media.src)} alt={media.alt ?? ''} loading="lazy" decoding="async" />
           <span className={styles.shotIcon} aria-hidden="true">
             <ZoomIcon />
           </span>

@@ -6,6 +6,7 @@ import { ImageReveal } from '../../motion/ImageReveal';
 import { Reveal } from '../../motion/Reveal';
 import { practiceOverview } from '../../content/home';
 import styles from './HomeSections.module.css';
+import { responsive } from '../../components/primitives/responsive';
 
 /* Geometry of the circular diagram, in viewBox units (1000 × 580). */
 const RING = { cx: 700, cy: 290, r: 200 };
@@ -162,7 +163,7 @@ export function PracticeOverview() {
             {practiceOverview.mosaic.map((photo, i) => (
               <img
                 key={photo.src}
-                src={photo.src}
+                src={photo.src} {...responsive(photo.src)}
                 alt={photo.alt}
                 loading="lazy"
                 decoding="async"

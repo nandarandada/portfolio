@@ -44,6 +44,34 @@
   letter-spacing: var(--tracking-body);
 }
 
+/* "Frosa 2026" and, on the same line, the imprint and privacy links: smaller and softer */
+.signatureRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 24px;
+}
+
+.legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-size: var(--fs-meta);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: var(--tracking-body);
+}
+
+.legal a {
+  color: inherit;
+  opacity: 0.75;
+}
+
+.legal a:hover,
+.legal a:focus-visible {
+  opacity: 1;
+}
+
 /* Petal pattern: flipped horizontally, anchored right, bleeding off the bottom edge */
 .petals {
   position: absolute;

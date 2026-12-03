@@ -19,7 +19,17 @@ export function SiteFooter({ tone = 'red', color }: { tone?: 'red' | 'dark'; col
     <Section as="footer" tone={tone} spacing="none" style={style} className={`${styles.footer} ${tone === 'dark' ? styles.dark : ''}`}>
       <img className={styles.petals} src="/brand/petal-pattern.svg" alt="" aria-hidden="true" />
       <Container className={styles.top}>
-        <p className={styles.signature}>{footer.signature}</p>
+        {/* the signature, with the imprint and privacy links quietly on the same line */}
+        <div className={styles.signatureRow}>
+          <p className={styles.signature}>{footer.signature}</p>
+          <ul className={styles.legal}>
+            {footer.legal.map((link) => (
+              <li key={link.href}>
+                <TextLink href={link.href}>{link.label}</TextLink>
+              </li>
+            ))}
+          </ul>
+        </div>
         <ul className={styles.links}>
           {footer.links.map((link) => (
             <li key={link.label}>{link.href ? <TextLink href={link.href}>{link.label}</TextLink> : <span>{link.label}</span>}</li>

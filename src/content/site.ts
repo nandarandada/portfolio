@@ -22,6 +22,11 @@ export const footer = {
     { label: 'Instagram', href: 'https://www.instagram.com/frosa.design/' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/arandadarosa/' },
   ] satisfies FooterLink[],
+  /** the imprint and privacy policy (src/content/legal.ts) */
+  legal: [
+    { label: 'Imprint', href: '/imprint' },
+    { label: 'Privacy', href: '/privacy' },
+  ] satisfies FooterLink[],
   description:
     'Frosa is the personal studio of designer Fernanda Rosa, working across user experience and brand identity. With over ten years of experience in global projects, she specializes in enterprise SaaS products and brands for small and medium-sized businesses. Based in Heidelberg, Germany, and originally from Brazil.',
 };

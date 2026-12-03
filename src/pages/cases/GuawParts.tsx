@@ -6,6 +6,7 @@ import { MapViewer } from './GreatPetCareParts';
 import { CaseScrollShot } from '../../components/case/CaseScrollShot';
 import styles from './GuawCase.module.css';
 import { t } from '../../i18n/translate';
+import { responsive } from '../../components/primitives/responsive';
 
 const cx = (...names: Array<string | false | undefined>) => names.filter(Boolean).join(' ');
 
@@ -49,7 +50,7 @@ export function ZoomFigure({
           onClick={() => setOpen(true)}
           aria-label={`${t('Enlarge')}: ${media.title}`}
         >
-          <img src={media.src} alt={media.alt ?? ''} loading="lazy" decoding="async" className={styles.zoomImage} />
+          <img src={media.src} {...responsive(media.src)} alt={media.alt ?? ''} loading="lazy" decoding="async" className={styles.zoomImage} />
           <span className={styles.zoomLabel} aria-hidden="true">
             <svg viewBox="0 0 20 20" width="16" height="16">
               <circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" strokeWidth="1.8" />

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useReducedMotion } from '../../motion/useInView';
 import styles from './CaseLogoStages.module.css';
+import { responsive } from '../primitives/responsive';
 
 export type CaseLogoStage = {
   id: string;
@@ -68,7 +69,7 @@ export function CaseLogoStages({ stages, ratio, background, hold = 3.2, label }:
             key={stage.id}
             className={styles.layer}
             data-active={i === active}
-            src={stage.src}
+            src={stage.src} {...responsive(stage.src)}
             alt={i === active ? stage.alt : ''}
             aria-hidden={i !== active}
             loading="lazy"

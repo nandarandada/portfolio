@@ -15,6 +15,7 @@ import caseStyles from '../../components/case/Case.module.css';
 import motionStyles from '../../components/case/CaseMotion.module.css';
 import styles from './RanCase.module.css';
 import { t } from '../../i18n/translate';
+import { responsive } from '../../components/primitives/responsive';
 
 const cx = (...names: Array<string | false | undefined>) => names.filter(Boolean).join(' ');
 
@@ -42,9 +43,9 @@ export function RanCase() {
         {/* 01 — Rån: the Sea Salts header from the website, alive — the goddess swims, kelp sways, the wordmark writes itself in */}
         <CaseSection tone="base" labelledBy="case-title" className={caseStyles.hero}>
           <div className={styles.header}>
-            <img src={project.header.background.src} alt="" className={styles.headerLayer} />
-            <img src={project.header.illustration.src} alt="" className={cx(styles.headerLayer, styles.headerGoddess)} />
-            <img src={project.header.wordmark.src} alt={project.header.wordmark.alt} className={cx(styles.headerLayer, styles.headerWordmark)} />
+            <img src={project.header.background.src} {...responsive(project.header.background.src)} alt="" className={styles.headerLayer} />
+            <img src={project.header.illustration.src} {...responsive(project.header.illustration.src)} alt="" className={cx(styles.headerLayer, styles.headerGoddess)} />
+            <img src={project.header.wordmark.src} {...responsive(project.header.wordmark.src)} alt={project.header.wordmark.alt} className={cx(styles.headerLayer, styles.headerWordmark)} />
           </div>
           <CaseGridLines region={{ right: 0, bottom: 4, width: 3, height: 15 }} hideBelow="desktop" />
           <Container>
@@ -79,10 +80,10 @@ export function RanCase() {
           </Container>
           {/* the Seaweed logo, alive, on the kelp photo from the website: the goddess and her whale drift, the wordmark writes itself in */}
           <div className={styles.stage}>
-            <img src={project.hero.backdrop.src} alt={project.hero.backdrop.alt} className={styles.backdrop} />
+            <img src={project.hero.backdrop.src} {...responsive(project.hero.backdrop.src)} alt={project.hero.backdrop.alt} className={styles.backdrop} />
             <div className={styles.logo} role="img" aria-label={project.hero.wordmark.alt}>
-              <img src={project.hero.illustration.src} alt="" className={styles.logoIllustration} />
-              <img src={project.hero.wordmark.src} alt="" className={styles.logoWordmark} />
+              <img src={project.hero.illustration.src} {...responsive(project.hero.illustration.src)} alt="" className={styles.logoIllustration} />
+              <img src={project.hero.wordmark.src} {...responsive(project.hero.wordmark.src)} alt="" className={styles.logoWordmark} />
             </div>
           </div>
         </CaseSection>
@@ -171,7 +172,7 @@ export function RanCase() {
               <ul className={styles.logos}>
                 {identity.logos.map((media) => (
                   <li key={media.id}>
-                    <img src={media.src} alt={media.alt} loading="lazy" decoding="async" style={{ aspectRatio: media.aspectRatio } as CSSProperties} />
+                    <img src={media.src} {...responsive(media.src)} alt={media.alt} loading="lazy" decoding="async" style={{ aspectRatio: media.aspectRatio } as CSSProperties} />
                     <span>{media.caption}</span>
                   </li>
                 ))}
@@ -231,7 +232,7 @@ export function RanCase() {
               <ul className={styles.phoneRow} tabIndex={0} aria-label={t("The website on phones, scroll sideways")}>
                 {website.mobile.map((media) => (
                   <li key={media.id}>
-                    <Zoomable media={media}><img src={media.src} alt={media.alt} loading="lazy" decoding="async" style={{ aspectRatio: media.aspectRatio } as CSSProperties} /></Zoomable>
+                    <Zoomable media={media}><img src={media.src} {...responsive(media.src)} alt={media.alt} loading="lazy" decoding="async" style={{ aspectRatio: media.aspectRatio } as CSSProperties} /></Zoomable>
                   </li>
                 ))}
               </ul>
@@ -370,7 +371,7 @@ function StudySwitch() {
             </div>
           )}
         </div>
-        <Zoomable media={g.media}><img key={g.media.id} src={g.media.src} alt={g.media.alt} decoding="async" className={styles.studyImage} style={{ aspectRatio: g.media.aspectRatio } as CSSProperties} /></Zoomable>
+        <Zoomable media={g.media}><img key={g.media.id} src={g.media.src} {...responsive(g.media.src)} alt={g.media.alt} decoding="async" className={styles.studyImage} style={{ aspectRatio: g.media.aspectRatio } as CSSProperties} /></Zoomable>
       </div>
     </div>
   );

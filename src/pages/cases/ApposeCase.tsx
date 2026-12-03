@@ -17,6 +17,7 @@ import caseStyles from '../../components/case/Case.module.css';
 import motionStyles from '../../components/case/CaseMotion.module.css';
 import styles from './ApposeCase.module.css';
 import { t } from '../../i18n/translate';
+import { responsive } from '../../components/primitives/responsive';
 
 const cx = (...names: Array<string | false | undefined>) => names.filter(Boolean).join(' ');
 
@@ -86,7 +87,7 @@ export function ApposeCase() {
               {[symbol.before, symbol.after].map((m, i) => (
                 <Reveal as="figure" key={m.id} delay={i * 120} className={styles.logoFrame}>
                   <span className={styles.logoTag}>{i === 0 ? 'Before' : 'After'}</span>
-                  <img src={m.src} alt={m.alt} loading="lazy" decoding="async" style={{ aspectRatio: m.aspectRatio } as CSSProperties} />
+                  <img src={m.src} {...responsive(m.src)} alt={m.alt} loading="lazy" decoding="async" style={{ aspectRatio: m.aspectRatio } as CSSProperties} />
                   <figcaption className={caseStyles.caption}>{m.caption}</figcaption>
                 </Reveal>
               ))}
@@ -278,7 +279,7 @@ export function ApposeCase() {
                 {inUse.posts.map((m) => (
                   <li key={m.id}>
                     <Zoomable media={m}>
-                      <img src={m.src} alt={m.alt} loading="lazy" decoding="async" style={{ aspectRatio: m.aspectRatio } as CSSProperties} />
+                      <img src={m.src} {...responsive(m.src)} alt={m.alt} loading="lazy" decoding="async" style={{ aspectRatio: m.aspectRatio } as CSSProperties} />
                     </Zoomable>
                   </li>
                 ))}
@@ -346,7 +347,7 @@ function ColourSwitch() {
         ))}
       </div>
       <div role="tabpanel" id={`${base}-panel`} aria-labelledby={`${base}-tab-${active}`} className={styles.colourPanel}>
-        <img key={o.media.id} src={o.media.src} alt={o.media.alt} decoding="async" className={styles.colourImage} style={{ aspectRatio: o.media.aspectRatio } as CSSProperties} />
+        <img key={o.media.id} src={o.media.src} {...responsive(o.media.src)} alt={o.media.alt} decoding="async" className={styles.colourImage} style={{ aspectRatio: o.media.aspectRatio } as CSSProperties} />
         <dl key={o.name} className={styles.proscons}>
           <div>
             <dt>{t("Pros")}</dt>

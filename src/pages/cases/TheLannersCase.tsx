@@ -31,6 +31,7 @@ import { lannersLogoPaths, lannersLogoViewBox } from '../../content/cases/theLan
 import caseStyles from '../../components/case/Case.module.css';
 import styles from './TheLannersCase.module.css';
 import { t } from '../../i18n/translate';
+import { responsive } from '../../components/primitives/responsive';
 
 const cx = (...names: Array<string | false | undefined>) => names.filter(Boolean).join(' ');
 
@@ -49,7 +50,7 @@ export function TheLannersCase() {
   useEffect(() => {
     const link = document.createElement('link');
     link.rel = 'stylesheet';
-    link.href = 'https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,300;125,400;125,600;125,800&display=swap';
+    link.href = '/fonts/cases/the-lanners.css';
     document.head.appendChild(link);
     return () => link.remove();
   }, []);
@@ -69,8 +70,8 @@ export function TheLannersCase() {
         {/* 01 — The project: the approved landing page on the brand's white, then the title */}
         <CaseSection tone="base" labelledBy="case-title" className={caseStyles.hero}>
           <div className={styles.stage}>
-            <img src={strokes.yellow} alt="" aria-hidden="true" className={cx(styles.stroke, styles.strokeHeroA)} />
-            <img src={strokes.blue} alt="" aria-hidden="true" className={cx(styles.stroke, styles.strokeHeroB)} />
+            <img src={strokes.yellow} {...responsive(strokes.yellow)} alt="" aria-hidden="true" className={cx(styles.stroke, styles.strokeHeroA)} />
+            <img src={strokes.blue} {...responsive(strokes.blue)} alt="" aria-hidden="true" className={cx(styles.stroke, styles.strokeHeroB)} />
             <div className={styles.heroComposition}>
               <CaseFigure media={project.desktop} reveal={false} priority hideCaption className={styles.heroDesktop} />
               <ScrollDrift amount={36} className={styles.heroMobile}>
@@ -218,7 +219,7 @@ export function TheLannersCase() {
 
         {/* 06 — The landing page: the approved V1, whole, then up close */}
         <CaseSection tone="paper" labelledBy="tl-landing">
-          <img src={strokes.green} alt="" aria-hidden="true" className={cx(styles.stroke, styles.strokeLanding)} />
+          <img src={strokes.green} {...responsive(strokes.green)} alt="" aria-hidden="true" className={cx(styles.stroke, styles.strokeLanding)} />
           <Container className={caseStyles.stack}>
             <CaseIntro id="tl-landing" label={landing.label} heading={landing.heading} body={landing.body}>
               <p className={cx(styles.statusLine, styles.statusV1)}>{landing.status}</p>
@@ -288,7 +289,7 @@ export function TheLannersCase() {
 
         {/* 08 — E-commerce proposal: V2, set apart and labelled as never launched */}
         <CaseSection tone="paper" labelledBy="tl-shop" className={styles.proposal}>
-          <img src={strokes.red} alt="" aria-hidden="true" className={cx(styles.stroke, styles.strokeShop)} />
+          <img src={strokes.red} {...responsive(strokes.red)} alt="" aria-hidden="true" className={cx(styles.stroke, styles.strokeShop)} />
           <Container className={caseStyles.stack}>
             <CaseIntro id="tl-shop" label={shop.label} heading={shop.heading} body={shop.body}>
               <p className={styles.proposalTag}>{shop.tag}</p>

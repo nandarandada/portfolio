@@ -38,7 +38,7 @@ export const ranTheme: CaseTheme = {
   artDeep: '#123238',
 };
 
-export const ranFonts = 'https://fonts.googleapis.com/css2?family=Aladin&family=Quicksand:wght@400;600&display=swap';
+export const ranFonts = '/fonts/cases/ran.css';
 
 export const project = {
   title: 'Rån',

@@ -38,6 +38,7 @@ import {
 import caseStyles from '../../components/case/Case.module.css';
 import styles from './GreatPetLivingCase.module.css';
 import { t } from '../../i18n/translate';
+import { responsive } from '../../components/primitives/responsive';
 
 const cx = (...names: Array<string | false | undefined>) => names.filter(Boolean).join(' ');
 
@@ -267,7 +268,7 @@ function Shot({ media, className, priority = false, zoom = !priority }: { media:
     <img
       ref={ref}
       className={cx(styles.shot, loaded && styles.loaded, className)}
-      src={media.src}
+      src={media.src} {...responsive(media.src)}
       alt={media.alt ?? ''}
       width={media.width}
       height={media.height}
@@ -389,7 +390,7 @@ function ScrollShot({ media, ratio, className, auto = true }: { media: ShotMedia
     <img
       ref={imgRef}
       className={styles.scrollImage}
-      src={media.src}
+      src={media.src} {...responsive(media.src)}
       alt={media.alt ?? ''}
       width={media.width}
       height={media.height}

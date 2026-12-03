@@ -2,7 +2,8 @@ import { BackToTop } from '../components/layout/BackToTop';
 import { useParams } from 'react-router-dom';
 import { PlaceholderPage } from './PlaceholderPage';
 import { findProject, workTypeLabels } from '../content/projects';
-import { caseStudies } from './cases';
+import { Suspense } from 'react';
+import { caseFooterColors, caseStudies } from './cases';
 import { t } from '../i18n/translate';
 
 /** /work/[slug]: the designed case study when there is one, otherwise a placeholder page. */
@@ -14,7 +15,10 @@ export function ProjectPage() {
   if (CaseStudy)
     return (
       <>
-        <CaseStudy />
+        {/* while the case downloads, its own page colour holds the space */}
+        <Suspense fallback={<div style={{ minHeight: '100vh', background: caseFooterColors[project.slug] }} aria-busy="true" />}>
+          <CaseStudy />
+        </Suspense>
         <BackToTop />
       </>
     );

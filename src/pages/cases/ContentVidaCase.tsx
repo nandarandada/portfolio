@@ -29,6 +29,7 @@ import caseStyles from '../../components/case/Case.module.css';
 import motionStyles from '../../components/case/CaseMotion.module.css';
 import styles from './ContentVidaCase.module.css';
 import { t } from '../../i18n/translate';
+import { responsive } from '../../components/primitives/responsive';
 
 const cx = (...names: Array<string | false | undefined>) => names.filter(Boolean).join(' ');
 
@@ -65,10 +66,10 @@ export function ContentVidaCase() {
         {/* 01 — Content Vida: the approved portrait logo on Sea Foam, with the brand's pink dots and circular emblem */}
         <CaseSection tone="base" labelledBy="case-title" className={cx(caseStyles.hero, styles.grain)}>
           <div className={styles.stage}>
-            <img src={project.hero.dots.src} alt="" className={styles.stageDots} />
+            <img src={project.hero.dots.src} {...responsive(project.hero.dots.src)} alt="" className={styles.stageDots} />
             <div className={styles.stageLogo}>
-              <img src={project.hero.portrait.src} alt={project.hero.portrait.alt} className={styles.stagePortrait} style={{ aspectRatio: project.hero.portrait.aspectRatio } as CSSProperties} />
-              <img src={project.hero.emblem.src} alt="" className={styles.stageEmblem} />
+              <img src={project.hero.portrait.src} {...responsive(project.hero.portrait.src)} alt={project.hero.portrait.alt} className={styles.stagePortrait} style={{ aspectRatio: project.hero.portrait.aspectRatio } as CSSProperties} />
+              <img src={project.hero.emblem.src} {...responsive(project.hero.emblem.src)} alt="" className={styles.stageEmblem} />
             </div>
           </div>
           <Container>
@@ -161,7 +162,7 @@ export function ContentVidaCase() {
                   ))}
                 </ul>
               </div>
-              <Zoomable media={research.best.media}><img src={research.best.media.src} alt={research.best.media.alt} loading="lazy" decoding="async" className={styles.studyImage} style={{ aspectRatio: research.best.media.aspectRatio } as CSSProperties} /></Zoomable>
+              <Zoomable media={research.best.media}><img src={research.best.media.src} {...responsive(research.best.media.src)} alt={research.best.media.alt} loading="lazy" decoding="async" className={styles.studyImage} style={{ aspectRatio: research.best.media.aspectRatio } as CSSProperties} /></Zoomable>
             </section>
             <p className={cx(caseStyles.caption, styles.wide)}>{research.note}</p>
           </Container>
@@ -196,7 +197,7 @@ export function ContentVidaCase() {
               </figure>
             </CaseIntro>
             <Reveal as="figure" className={styles.finalStage}>
-              <img src={identity.logo.src} alt={identity.logo.alt} loading="lazy" decoding="async" style={{ aspectRatio: identity.logo.aspectRatio } as CSSProperties} />
+              <img src={identity.logo.src} {...responsive(identity.logo.src)} alt={identity.logo.alt} loading="lazy" decoding="async" style={{ aspectRatio: identity.logo.aspectRatio } as CSSProperties} />
               <figcaption className={caseStyles.caption}>{identity.logo.caption}</figcaption>
             </Reveal>
             <section className={styles.wide} aria-label={identity.partsLabel}>
@@ -224,7 +225,7 @@ export function ContentVidaCase() {
             <CaseIntro id="cv-language" label={language.label} heading={language.heading} body={language.body} />
           </Container>
           <figure className={styles.band}>
-            <img src={language.band.src} alt={language.band.alt} loading="lazy" decoding="async" />
+            <img src={language.band.src} {...responsive(language.band.src)} alt={language.band.alt} loading="lazy" decoding="async" />
           </figure>
           <Container className={caseStyles.stack}>
             <section className={cx(styles.wide, styles.typeBlock)} aria-label={language.type.label}>
@@ -278,7 +279,7 @@ export function ContentVidaCase() {
             <div className={cx(styles.wide, styles.rules)}>
               <section aria-label={guidelines.sizesLabel}>
                 <p className={styles.blockLabel}>{guidelines.sizesLabel}</p>
-                <Zoomable media={guidelines.sizesMedia}><img src={guidelines.sizesMedia.src} alt={guidelines.sizesMedia.alt} loading="lazy" decoding="async" className={styles.ruleImage} style={{ aspectRatio: guidelines.sizesMedia.aspectRatio } as CSSProperties} /></Zoomable>
+                <Zoomable media={guidelines.sizesMedia}><img src={guidelines.sizesMedia.src} {...responsive(guidelines.sizesMedia.src)} alt={guidelines.sizesMedia.alt} loading="lazy" decoding="async" className={styles.ruleImage} style={{ aspectRatio: guidelines.sizesMedia.aspectRatio } as CSSProperties} /></Zoomable>
                 <table className={styles.sizes}>
                   <thead>
                     <tr>
@@ -300,7 +301,7 @@ export function ContentVidaCase() {
               </section>
               <section aria-label={guidelines.misuseLabel}>
                 <p className={styles.blockLabel}>{guidelines.misuseLabel}</p>
-                <Zoomable media={guidelines.misuse}><img src={guidelines.misuse.src} alt={guidelines.misuse.alt} loading="lazy" decoding="async" className={styles.ruleImage} style={{ aspectRatio: guidelines.misuse.aspectRatio } as CSSProperties} /></Zoomable>
+                <Zoomable media={guidelines.misuse}><img src={guidelines.misuse.src} {...responsive(guidelines.misuse.src)} alt={guidelines.misuse.alt} loading="lazy" decoding="async" className={styles.ruleImage} style={{ aspectRatio: guidelines.misuse.aspectRatio } as CSSProperties} /></Zoomable>
                 <ul className={styles.misuse}>
                   {guidelines.misuseRules.map((r) => (
                     <li key={r}>{r}</li>
@@ -419,7 +420,7 @@ function StudySwitch({ label, groups }: { label: string; groups: StudyGroup[] })
           <StudyImage media={g.media} />
           {g.diagram && (
             <figure className={styles.diagram}>
-              <Zoomable media={g.diagram}><img key={g.diagram.id} src={g.diagram.src} alt={g.diagram.alt} decoding="async" style={{ aspectRatio: g.diagram.aspectRatio } as CSSProperties} /></Zoomable>
+              <Zoomable media={g.diagram}><img key={g.diagram.id} src={g.diagram.src} {...responsive(g.diagram.src)} alt={g.diagram.alt} decoding="async" style={{ aspectRatio: g.diagram.aspectRatio } as CSSProperties} /></Zoomable>
               <figcaption className={caseStyles.caption}>{t("Grouped by what they share.")}</figcaption>
             </figure>
           )}
@@ -432,7 +433,7 @@ function StudySwitch({ label, groups }: { label: string; groups: StudyGroup[] })
 function StudyImage({ media }: { media: Shot }) {
   return (
     <Zoomable key={media.id} media={media}>
-      <img key={media.id} src={media.src} alt={media.alt} decoding="async" className={styles.studyImage} style={{ aspectRatio: media.aspectRatio } as CSSProperties} />
+      <img key={media.id} src={media.src} {...responsive(media.src)} alt={media.alt} decoding="async" className={styles.studyImage} style={{ aspectRatio: media.aspectRatio } as CSSProperties} />
     </Zoomable>
   );;
 }
@@ -451,7 +452,7 @@ function ConceptSwitch() {
         ))}
       </div>
       <div {...panelProps} className={styles.conceptPanel}>
-        <Zoomable media={o.media}><img key={o.media.id} src={o.media.src} alt={o.media.alt} decoding="async" className={styles.conceptImage} style={{ aspectRatio: o.media.aspectRatio } as CSSProperties} /></Zoomable>
+        <Zoomable media={o.media}><img key={o.media.id} src={o.media.src} {...responsive(o.media.src)} alt={o.media.alt} decoding="async" className={styles.conceptImage} style={{ aspectRatio: o.media.aspectRatio } as CSSProperties} /></Zoomable>
         <div className={styles.conceptText}>
           <p className={styles.idea}>{o.idea}</p>
           <p className={styles.subText}>{o.text}</p>

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { originalWidth, responsive } from '../primitives/responsive';
 import { MapViewer } from '../../pages/cases/GreatPetCareParts';
 import { ImageReveal } from '../../motion/ImageReveal';
 import { useReducedMotion } from '../../motion/useInView';
@@ -140,8 +141,11 @@ export function useImageViewer(media: { id: string; title: string; src?: string;
   const opener = useRef<HTMLButtonElement>(null);
   const open = () => {
     const img = getImage ? getImage() : opener.current?.querySelector('img');
-    const w = img?.naturalWidth || 1600;
-    const h = img?.naturalHeight || 1000;
+    // the thumbnail may be a smaller copy (srcset): scale its size up to the original's
+    const full = originalWidth(media.src);
+    const scale = full && img?.naturalWidth ? full / img.naturalWidth : 1;
+    const w = Math.round((img?.naturalWidth || 1600) * scale);
+    const h = Math.round((img?.naturalHeight || 1000) * scale);
     setSize({ w, h });
   };
   const viewer =
@@ -178,7 +182,7 @@ export function CaseFigure({ media, ratio, hideCaption = false, delay = 0, revea
       ) : (
         <img
           className={styles.asset}
-          src={media.src}
+          src={media.src} {...responsive(media.src)}
           alt={media.alt ?? ''}
           loading={priority ? 'eager' : 'lazy'}
           decoding="async"
@@ -273,10 +277,10 @@ export function CaseScrollScreen({ media, ratio = '3 / 4' }: { media: CaseMedia;
           {media.smallSrc ? (
             <picture>
               <source media="(max-width: 899px)" srcSet={media.smallSrc} />
-              <img ref={imgRef} className={styles.scrollImage} src={media.src} alt={media.alt ?? ''} loading="lazy" decoding="async" />
+              <img ref={imgRef} className={styles.scrollImage} src={media.src} {...responsive(media.src)} alt={media.alt ?? ''} loading="lazy" decoding="async" />
             </picture>
           ) : (
-            <img ref={imgRef} className={styles.scrollImage} src={media.src} alt={media.alt ?? ''} loading="lazy" decoding="async" />
+            <img ref={imgRef} className={styles.scrollImage} src={media.src} {...responsive(media.src)} alt={media.alt ?? ''} loading="lazy" decoding="async" />
           )}
         </div>
       </ImageReveal>

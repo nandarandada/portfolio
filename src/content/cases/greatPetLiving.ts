@@ -54,7 +54,7 @@ export const speckle = `${dir}/speckle.webp`;
 
 /** Living's three typefaces, loaded for this page only so the style guide is set in them. */
 export const livingFonts =
-  'https://fonts.googleapis.com/css2?family=Aleo:wght@400;600&family=Archivo+Black&family=Nunito+Sans:wght@300;400;700&display=swap';
+  '/fonts/cases/great-pet-living.css';
 
 export const project = {
   title: 'Great Pet Living',

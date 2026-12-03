@@ -3,6 +3,7 @@ import { decisionPath, type CaseOutcome, type RepeatOption } from '../../content
 import motionStyles from '../../components/case/CaseMotion.module.css';
 import styles from './GuawCase.module.css';
 import { t } from '../../i18n/translate';
+import { responsive } from '../../components/primitives/responsive';
 
 const cx = (...names: Array<string | false | undefined>) => names.filter(Boolean).join(' ');
 
@@ -87,7 +88,7 @@ export function GuawRepeatExplorer({ options, outcome, label }: { options: Repea
             {option.states.map((s, i) => (
               <img
                 key={s.media.id}
-                src={s.media.src}
+                src={s.media.src} {...responsive(s.media.src)}
                 alt={i === stateIndex[active] ? s.media.alt : ''}
                 aria-hidden={i === stateIndex[active] ? undefined : true}
                 decoding="async"
@@ -124,7 +125,7 @@ export function GuawRepeatExplorer({ options, outcome, label }: { options: Repea
                       onClick={() => choose(control.name, value)}
                     >
                       <span className={styles.variantThumb}>
-                        <img src={target.media.src} alt="" loading="lazy" decoding="async" />
+                        <img src={target.media.src} {...responsive(target.media.src)} alt="" loading="lazy" decoding="async" />
                       </span>
                       <span className={styles.variantName}>{value}</span>
                     </button>

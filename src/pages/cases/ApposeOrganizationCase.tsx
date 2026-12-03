@@ -30,6 +30,7 @@ import { OrgNavigator } from './OrgNavigator';
 import caseStyles from '../../components/case/Case.module.css';
 import styles from './ApposeOrganizationCase.module.css';
 import { t as tr } from '../../i18n/translate';
+import { responsive } from '../../components/primitives/responsive';
 
 const cx = (...names: Array<string | false | undefined>) => names.filter(Boolean).join(' ');
 
@@ -78,7 +79,7 @@ function Turning({ t }: { t: TurningPoint }) {
               <span className={styles.sideTag}>{side.tag}</span>
               <strong className={styles.sideLabel}>{side.label}</strong>
             </figcaption>
-            <Zoomable media={side.media}><img src={side.media.src} alt={side.media.alt} loading="lazy" decoding="async" style={{ aspectRatio: side.media.aspectRatio } as CSSProperties} /></Zoomable>
+            <Zoomable media={side.media}><img src={side.media.src} {...responsive(side.media.src)} alt={side.media.alt} loading="lazy" decoding="async" style={{ aspectRatio: side.media.aspectRatio } as CSSProperties} /></Zoomable>
             <p className={styles.sideCaption}>{side.caption}</p>
             <div className={styles.sideLists}>
               <div>
@@ -124,7 +125,7 @@ export function ApposeOrganizationCase() {
         {/* 01 — The product, the problem, my role and the idea, on the first screen */}
         <CaseSection tone="base" labelledBy="case-title" className={cx(caseStyles.hero, styles.grain)}>
           <div className={styles.stage}>
-            <img src={project.hero.src} alt={project.hero.alt} fetchPriority="high" style={{ aspectRatio: project.hero.aspectRatio } as CSSProperties} />
+            <img src={project.hero.src} {...responsive(project.hero.src)} alt={project.hero.alt} fetchPriority="high" style={{ aspectRatio: project.hero.aspectRatio } as CSSProperties} />
           </div>
           <Container>
             <div className={cx(caseStyles.column, caseStyles.columnWide, caseStyles.heroColumn)}>

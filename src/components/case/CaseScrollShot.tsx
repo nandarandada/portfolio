@@ -4,6 +4,7 @@ import type { CaseMedia } from '../../content/cases/types';
 import { ZoomMark, useImageViewer } from './CaseMedia';
 import styles from './CaseScrollShot.module.css';
 import { t } from '../../i18n/translate';
+import { responsive } from '../primitives/responsive';
 
 const cx = (...names: Array<string | false | undefined>) => names.filter(Boolean).join(' ');
 
@@ -143,7 +144,7 @@ export function CaseScrollShot({ media, ratio, hint, className, start = 0, zoom 
     <img
       ref={imgRef}
       className={styles.image}
-      src={media.src}
+      src={media.src} {...responsive(media.src)}
       alt={media.alt ?? ''}
       width={media.width}
       height={media.height}

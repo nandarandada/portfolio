@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import type { CaseScreenPage } from '../../content/cases/types';
 import styles from './CaseScreenNavigator.module.css';
 import { t } from '../../i18n/translate';
+import { responsive } from '../primitives/responsive';
 
 const cx = (...names: Array<string | false | undefined>) => names.filter(Boolean).join(' ');
 
@@ -150,7 +151,7 @@ export function CaseScreenNavigator({ pages, site, label, note, badge }: CaseScr
                 if (e.target === e.currentTarget || (e.target as HTMLElement).tagName === 'IMG') setHint(true);
               }}
             >
-              <img key={screen.src} className={styles.image} src={screen.src} alt={`${site}, ${page.label} page (${mobile ? 'mobile' : 'desktop'}).`} decoding="async" />
+              <img key={screen.src} className={styles.image} src={screen.src} {...responsive(screen.src)} alt={`${site}, ${page.label} page (${mobile ? 'mobile' : 'desktop'}).`} decoding="async" />
               {!mobile &&
                 page.hotspots.map(([x, y, w, h, target], i) => {
                   const to = byId.get(target);

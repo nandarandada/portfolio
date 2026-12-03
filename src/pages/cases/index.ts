@@ -1,39 +1,41 @@
-import type { ComponentType } from 'react';
-import { ArcticArenaCase } from './ArcticArenaCase';
+import { lazy, type ComponentType, type LazyExoticComponent } from 'react';
 import { arcticArenaTheme } from '../../content/cases/arcticArena';
-import { PawprintOxygenCase } from './PawprintOxygenCase';
 import { pawprintTheme } from '../../content/cases/pawprintOxygen';
-import { GreatPetCareCase } from './GreatPetCareCase';
 import { greatPetCareTheme } from '../../content/cases/greatPetCare';
-import { GreatPetLivingCase } from './GreatPetLivingCase';
-import { TheLannersCase } from './TheLannersCase';
-import { RanCase } from './RanCase';
 import { ranTheme } from '../../content/cases/ran';
 import { theLannersTheme } from '../../content/cases/theLanners';
 import { greatPetLivingTheme } from '../../content/cases/greatPetLiving';
-import { ContentVidaCase } from './ContentVidaCase';
-import { ApposeCase } from './ApposeCase';
-import { ApposeOrganizationCase } from './ApposeOrganizationCase';
 import { contentVidaTheme } from '../../content/cases/contentVida';
-import { GuawCase } from './GuawCase';
 import { guawTheme } from '../../content/cases/guaw';
-import { LetsBookCase } from './LetsBookCase';
 import { letsBookTheme } from '../../content/cases/letsBook';
 
-/** Designed case studies, by project slug. Projects without an entry keep the placeholder page. */
-export const caseStudies: Record<string, ComponentType> = {
-  'arctic-arena': ArcticArenaCase,
-  'pawprint-oxygen': PawprintOxygenCase,
-  'great-pet-care': GreatPetCareCase,
-  'great-pet-living': GreatPetLivingCase,
-  'the-lanners': TheLannersCase,
-  ran: RanCase,
-  'content-vida': ContentVidaCase,
-  appose: ApposeCase,
-  'appose-organization': ApposeOrganizationCase,
-  guaw: GuawCase,
-  'lets-book': LetsBookCase,
+/*
+ * Each case study is its own download, fetched when it is opened (or when a link to it is hovered
+ * or focused, see preloadCase), so the first visit doesn't carry all eleven.
+ */
+const loaders: Record<string, () => Promise<ComponentType>> = {
+  'arctic-arena': () => import('./ArcticArenaCase').then((m) => m.ArcticArenaCase),
+  'pawprint-oxygen': () => import('./PawprintOxygenCase').then((m) => m.PawprintOxygenCase),
+  'great-pet-care': () => import('./GreatPetCareCase').then((m) => m.GreatPetCareCase),
+  'great-pet-living': () => import('./GreatPetLivingCase').then((m) => m.GreatPetLivingCase),
+  'the-lanners': () => import('./TheLannersCase').then((m) => m.TheLannersCase),
+  ran: () => import('./RanCase').then((m) => m.RanCase),
+  'content-vida': () => import('./ContentVidaCase').then((m) => m.ContentVidaCase),
+  appose: () => import('./ApposeCase').then((m) => m.ApposeCase),
+  'appose-organization': () => import('./ApposeOrganizationCase').then((m) => m.ApposeOrganizationCase),
+  guaw: () => import('./GuawCase').then((m) => m.GuawCase),
+  'lets-book': () => import('./LetsBookCase').then((m) => m.LetsBookCase),
 };
+
+/** Designed case studies, by project slug. Projects without an entry keep the placeholder page. */
+export const caseStudies: Record<string, LazyExoticComponent<ComponentType>> = Object.fromEntries(
+  Object.entries(loaders).map(([slug, load]) => [slug, lazy(() => load().then((Case) => ({ default: Case })))]),
+);
+
+/** Starts downloading a case study ahead of the click. */
+export function preloadCase(slug: string) {
+  void loaders[slug]?.();
+}
 
 /** Each case's dark page colour, carried into the footer so the page ends on one surface. */
 export const caseFooterColors: Record<string, string> = {

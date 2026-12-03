@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 import styles from './Media.module.css';
+import { responsive } from './responsive';
 
 /**
  * Describes an image or video slot. Content files hold these objects, so swapping a
@@ -42,7 +43,7 @@ export function MediaPlaceholder({ media, className }: { media: MediaAsset; clas
       {type === 'video' ? (
         <video className={styles.asset} src={src} poster={poster} autoPlay muted loop playsInline aria-label={alt || undefined} />
       ) : (
-        <img className={styles.asset} src={src} alt={alt} loading="lazy" decoding="async" />
+        <img className={styles.asset} src={src} {...responsive(src)} alt={alt} loading="lazy" decoding="async" />
       )}
     </div>
   );

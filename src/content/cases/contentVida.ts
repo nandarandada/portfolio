@@ -42,7 +42,7 @@ export const contentVidaTheme: CaseTheme = {
 };
 
 /** Hubballi, the brand's typeface, for the specimen on this page only. */
-export const contentVidaFonts = 'https://fonts.googleapis.com/css2?family=Hubballi&display=swap';
+export const contentVidaFonts = '/fonts/cases/content-vida.css';
 
 export const project = {
   title: 'Content Vida',

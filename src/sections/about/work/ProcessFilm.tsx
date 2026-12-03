@@ -3,6 +3,7 @@ import { Section } from '../../../components/primitives/Section';
 import { workImages } from '../../../content/about';
 import styles from './ProcessFilm.module.css';
 import { t } from '../../../i18n/translate';
+import { responsive } from '../../../components/primitives/responsive';
 
 const EVERY = 3600; // ms each step stays
 const HOLD = 2; // a step the visitor picks stays this many times longer, then the film carries on
@@ -62,7 +63,7 @@ export function ProcessFilm() {
             style={{ aspectRatio: s.ratio }}
             aria-hidden={i === index ? undefined : true}
           >
-            <img src={s.src} alt={s.alt} decoding="async" />
+            <img src={s.src} {...responsive(s.src)} alt={s.alt} decoding="async" />
           </figure>
         ))}
       </div>

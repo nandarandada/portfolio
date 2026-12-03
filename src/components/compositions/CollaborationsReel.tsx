@@ -6,13 +6,14 @@ import { EditorialHeading } from '../primitives/Typography';
 import { useInView } from '../../motion/useInView';
 import type { Collaboration } from './CollaborationsGrid';
 import styles from './CollaborationsReel.module.css';
+import { responsive } from '../primitives/responsive';
 
 function Card({ item, index, copy = false }: { item: Collaboration; index: number; copy?: boolean }) {
   const src = item.mark ?? item.logo.src;
   const body: ReactNode = (
     <>
       <div className={styles.logo}>
-        {src ? <img src={src} alt="" loading="lazy" decoding="async" /> : <span className={styles.wordmark}>{item.wordmark ?? item.name}</span>}
+        {src ? <img src={src} {...responsive(src)} alt="" loading="lazy" decoding="async" /> : <span className={styles.wordmark}>{item.wordmark ?? item.name}</span>}
       </div>
       <div className={styles.copy}>
         <p className={styles.name}>{item.name}</p>
