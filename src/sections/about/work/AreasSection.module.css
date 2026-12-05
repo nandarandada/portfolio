@@ -13,11 +13,12 @@
   line-height: var(--lh-heading);
 }
 
+/* "Areas of expertise" only: the title on one line, centred over the entries */
 @media (min-width: 600px) {
   .column > .heading {
-    justify-self: start;
-    margin-left: var(--heading-start);
-    max-width: min(var(--measure-heading), calc(100% - var(--heading-start)));
+    justify-self: center;
+    max-width: 100%;
+    text-align: center;
   }
 }
 

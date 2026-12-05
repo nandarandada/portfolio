@@ -38,7 +38,12 @@ function Area({ item, index }: { item: (typeof expertise.items)[number]; index: 
 export function Expertise() {
   return (
     <div className={`${styles.column} ${styles.onRed}`}>
-      <EditorialHeading id="expertise-heading" text={expertise.heading} className={styles.heading} />
+      {/* one line here: the dictionary's line break is dropped (a German break hyphen joins the word) */}
+      <EditorialHeading
+        id="expertise-heading"
+        text={expertise.heading.replace(/-\n/g, '').replace(/\n/g, ' ')}
+        className={styles.heading}
+      />
       <ol className={styles.areas} aria-labelledby="expertise-heading">
         {expertise.items.map((item, i) => (
           <Area key={item.number} item={item} index={i} />

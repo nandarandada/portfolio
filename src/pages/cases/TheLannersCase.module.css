@@ -1015,6 +1015,16 @@
   gap: clamp(28px, 4vw, 44px);
 }
 
+/* the narrow column sits in the middle of its white block, still left-aligned */
+.orderBlock {
+  justify-items: center;
+}
+
+.orderBlock > .note,
+.orderBlock > .order {
+  width: min(100%, var(--measure-narrow));
+}
+
 .logoBlock {
   display: grid;
   gap: 18px;
@@ -1235,4 +1245,11 @@
   .strokeShop {
     display: none;
   }
+}
+
+/* the small labels may run a little past the narrow column, so "The order of the home page"
+   stays on one line */
+.orderBlock .blockLabel {
+  width: max-content;
+  max-width: calc(100% + 2.5rem);
 }

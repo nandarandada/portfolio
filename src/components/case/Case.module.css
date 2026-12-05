@@ -318,8 +318,8 @@
      as wide as its title (at least 640px), centred, its text left-aligned; type unchanged */
   width: fit-content;
   min-width: min(100%, 40rem);
-  /* a long one-line title may run wider than the content column, never past the screen */
-  max-width: calc(100vw - 2 * var(--gutter));
+  /* never wider than the narrow measure: a longer title wraps instead of pushing the block left */
+  max-width: min(48rem, calc(100vw - 2 * var(--gutter)));
   position: relative;
   left: 50%;
   translate: -50% 0;
@@ -330,6 +330,12 @@
 .heroColumn > :not(h1) {
   width: 0;
   min-width: 100%;
+}
+
+/* a title longer than the measure breaks into balanced lines */
+.heroColumn > .heroTitle {
+  white-space: normal;
+  text-wrap: balance;
 }
 
 .heroColumn .disciplines {

@@ -4,7 +4,6 @@ import { Surface } from '../../components/primitives/Section';
 import { KeywordStrip } from '../../components/compositions/KeywordStrip';
 import {
   CaseAudiences,
-  CaseClosing,
   CaseDecisions,
   CaseGridLines,
   CaseHero,
@@ -15,6 +14,7 @@ import {
   CaseTheme,
   CaseVoice,
 } from '../../components/case/CaseLayout';
+import { CaseCredits } from '../../components/case/CaseCredits';
 import { CaseFigure } from '../../components/case/CaseMedia';
 import { CaseHeroArt } from '../../components/case/CaseHeroArt';
 import { CaseLogoStages } from '../../components/case/CaseLogoStages';
@@ -24,6 +24,7 @@ import { screenPages } from '../../content/cases/arcticArenaScreens';
 import {
   arcticArenaTheme,
   challenge,
+  credits,
   experience,
   explore,
   identity,
@@ -169,10 +170,12 @@ export function ArcticArenaCase() {
       </CaseSection>
 
 
-      {/* Closing */}
-      <CaseSection tone="base" label={t("Closing")}>
+      {/* Credits */}
+      <CaseSection tone="base" labelledBy="aa-credits">
         <Container>
-          <CaseClosing statement={explore.closing} link={explore.next} />
+          <div className={processStyles.credits}>
+            <CaseCredits id="aa-credits" label={credits.label} items={credits.items} statement={credits.statement} link={credits.link} next={credits.next} />
+          </div>
         </Container>
       </CaseSection>
     </CaseTheme>

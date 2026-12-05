@@ -28,3 +28,9 @@
   line-height: 1.45;
   opacity: var(--opacity-muted);
 }
+
+/* the credits at the end, in the same column as the other cases */
+.credits {
+  width: min(100%, 880px);
+  margin-inline: auto;
+}

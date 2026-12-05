@@ -376,7 +376,21 @@ export const explore = {
   navigatorLabel: 'The Arctic Arena website: final screens, desktop and mobile',
   // Agreed disclosure: the logos are invented examples, the images come from the project's own artwork.
   navigatorNote: 'The sponsor and team logos in these screens are fictional examples made for this portfolio, not event partners or client assets. The delivered design used placeholder boxes, and the stream, news and shop images were added from the project’s own artwork. Photos of people are blurred.',
-  closing: 'The brand identity and digital experience were developed, and an initial website version was partially implemented.',
+};
+
+/* ── Credits: the same closing block as the other cases ──────────────── */
+
+export const credits = {
+  label: 'Credits',
+  // Ayswarrya G. is the partner freelancer named in the project body (the digital content strategy support from India).
+  statement: 'A freelance collaboration with Ayswarrya G., who supported the digital content strategy. I led the brand identity and the UX/UI design of the website. The brand identity and digital experience were developed, and an initial website version was partially implemented.',
+  items: [
+    { label: 'Client', value: 'Arctic Arena' },
+    { label: 'With', value: 'Ayswarrya G.' },
+    { label: 'My role', value: 'Brand identity, UX/UI design' },
+    { label: 'Year', value: '2021' },
+  ] satisfies CaseMetaItem[],
+  link: { label: 'Ayswarrya G. on LinkedIn', href: 'https://www.linkedin.com/in/ayswarrya/' },
   next: { label: 'Back to all work', href: '/work' },
 };
 

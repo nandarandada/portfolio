@@ -276,7 +276,9 @@
 
 .studyImage {
   display: block;
-  width: auto;
+  /* the width it settles at once loaded (full width, or less where the height cap applies),
+     known before loading from the image's proportions, so the page doesn't jump */
+  width: min(100%, calc(84svh * (var(--ar))));
   max-width: 100%;
   height: auto;
   max-height: 84svh;

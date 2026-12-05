@@ -89,7 +89,7 @@ export function CaseCredits({
             </p>
           )}
           {next && (
-            <TextLink href={next.href} className={styles.link}>
+            <TextLink href={next.href} className={cx(styles.link, styles.next)}>
               {next.label} <span aria-hidden="true">→</span>
             </TextLink>
           )}

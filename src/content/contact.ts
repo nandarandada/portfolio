@@ -5,6 +5,6 @@ export const contactPage = {
   body: 'I’m always interested in good projects, good teams and new opportunities. If you think we could work well together, I’d love to hear from you.',
   email: 'f.rosa.design@gmail.com',
   topicsLabel: 'Happy to talk about',
-  topics: ['Independent projects', 'Design collaborations', 'Product team opportunities', 'Professional conversations'],
+  topics: ['Independent projects', 'Design collaborations', 'UX & product design opportunities', 'Professional conversations'],
   location: 'Based in Heidelberg, Germany.',
 };

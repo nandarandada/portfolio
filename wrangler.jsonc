@@ -1,0 +1,11 @@
+{
+  // Cloudflare Workers: serves the built site (dist/) as static files, no server code.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "frosa",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // the site is a single-page app: any address without a file (e.g. /de/work/ran) gets index.html
+    "not_found_handling": "single-page-application"
+  }
+}

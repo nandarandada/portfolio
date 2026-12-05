@@ -143,6 +143,13 @@
 
 /* Alignment rule (all pages): one centred column — heading on the heading measure, text on the
    narrow measure, both centred on the page axis and left-aligned. Phones: both on the gutter. */
+/* Home "From thinking to making" only: a shorter heading lead, so the title sits further right,
+   nearer the centre of its panel (as on the Work page's closing) */
+.overviewText {
+  --heading-lead: clamp(16px, 2.5vw, 32px);
+  --heading-start: max(0px, calc(50% - var(--measure-narrow) / 2 - var(--heading-lead)));
+}
+
 @media (min-width: 1024px) {
   .overviewText {
     grid-column: 7 / span 16;

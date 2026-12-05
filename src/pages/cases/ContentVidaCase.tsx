@@ -162,7 +162,7 @@ export function ContentVidaCase() {
                   ))}
                 </ul>
               </div>
-              <Zoomable media={research.best.media}><img src={research.best.media.src} {...responsive(research.best.media.src)} alt={research.best.media.alt} loading="lazy" decoding="async" className={styles.studyImage} style={{ aspectRatio: research.best.media.aspectRatio } as CSSProperties} /></Zoomable>
+              <Zoomable media={research.best.media}><img src={research.best.media.src} {...responsive(research.best.media.src)} alt={research.best.media.alt} loading="lazy" decoding="async" className={styles.studyImage} style={{ aspectRatio: research.best.media.aspectRatio, '--ar': research.best.media.aspectRatio } as CSSProperties} /></Zoomable>
             </section>
             <p className={cx(caseStyles.caption, styles.wide)}>{research.note}</p>
           </Container>
@@ -433,7 +433,7 @@ function StudySwitch({ label, groups }: { label: string; groups: StudyGroup[] })
 function StudyImage({ media }: { media: Shot }) {
   return (
     <Zoomable key={media.id} media={media}>
-      <img key={media.id} src={media.src} {...responsive(media.src)} alt={media.alt} decoding="async" className={styles.studyImage} style={{ aspectRatio: media.aspectRatio } as CSSProperties} />
+      <img key={media.id} src={media.src} {...responsive(media.src)} alt={media.alt} decoding="async" className={styles.studyImage} style={{ aspectRatio: media.aspectRatio, '--ar': media.aspectRatio } as CSSProperties} />
     </Zoomable>
   );;
 }

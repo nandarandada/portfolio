@@ -95,6 +95,11 @@
   gap: 16px 32px;
 }
 
+/* the way back to the collection always sits on the right, with or without a live link beside it */
+.next {
+  margin-left: auto;
+}
+
 .live {
   display: grid;
   gap: 4px;
