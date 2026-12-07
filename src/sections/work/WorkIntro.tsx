@@ -5,6 +5,7 @@ import { DisplayHeading } from '../../components/primitives/Typography';
 import { EditorialGridBackground } from '../../components/primitives/EditorialGridBackground';
 import { workPage } from '../../content/work';
 import styles from './WorkIntro.module.css';
+import { MotionToggle } from '../../components/primitives/MotionToggle';
 
 /**
  * Work opens briefly and hands over to the projects: the headline (no subtitle, removed
@@ -17,7 +18,12 @@ export function WorkIntro({ children }: { children?: ReactNode }) {
       <EditorialGridBackground region={{ left: 0, bottom: 0, width: 'full', height: 1 }} />
       <Container className={styles.inner}>
         <DisplayHeading as="h1" id="work-title" text={workPage.intro.headline} className={styles.headline} />
-        {children && <div className={styles.filterRow}>{children}</div>}
+        {children && (
+          <div className={styles.filterRow}>
+            {children}
+            <MotionToggle className={styles.motion} />
+          </div>
+        )}
       </Container>
     </Section>
   );

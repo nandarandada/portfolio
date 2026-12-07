@@ -7,7 +7,7 @@
 .tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 0.5rem;
 }
 
 .tab {
@@ -15,9 +15,9 @@
   --tab-on: var(--case-on-accent, var(--color-white));
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  min-height: 40px;
-  padding: 0 16px;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  padding: 0 1rem;
   border: 1px solid currentColor;
   border-radius: 999px;
   background: transparent;

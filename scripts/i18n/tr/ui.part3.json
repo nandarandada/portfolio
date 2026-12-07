@@ -1,0 +1,20 @@
+{
+ "287": ["{page}, pantalla móvil. Desplázate para ver la página entera.", "{page}, tela mobile. Role para ver a página inteira.", "{page}, mobiler Screen. Scrollen Sie, um die ganze Seite zu sehen."],
+ "288": ["{page}, pantalla de escritorio. Desplázate para ver la página entera.", "{page}, tela desktop. Role para ver a página inteira.", "{page}, Desktop-Screen. Scrollen Sie, um die ganze Seite zu sehen."],
+ "289": ["{site}, página {page} (móvil).", "{site}, página {page} (mobile).", "{site}, Seite {page} (mobil)."],
+ "290": ["{site}, página {page} (escritorio).", "{site}, página {page} (desktop).", "{site}, Seite {page} (Desktop)."],
+ "291": ["Explorar {title}: amplía y muévete", "Explorar {title}: amplie e navegue", "{title} erkunden: zoomen und bewegen"],
+ "292": ["Explorar {title}, en inglés: amplía y muévete", "Explorar {title}, em inglês: amplie e navegue", "{title} auf Englisch erkunden: zoomen und bewegen"],
+ "293": ["{title}. Arrastra o usa las flechas para moverte; más y menos para ampliar; 0 para ajustar.", "{title}. Arraste ou use as setas para mover; mais e menos para ampliar; 0 para ajustar.", "{title}. Ziehen oder mit den Pfeiltasten bewegen; Plus und Minus zum Zoomen; 0 zum Einpassen."],
+ "294": ["Colores de apoyo: {list}.", "Cores de apoio: {list}.", "Unterstützungsfarben: {list}."],
+ "295": ["Comprobación de contraste del componente anterior", "Verificação de contraste do componente antigo", "Kontrastprüfung der alten Komponente"],
+ "296": ["Colores principales: {list}", "Cores principais: {list}", "Hauptfarben: {list}"],
+ "297": ["Marcador de posición: {name}", "Espaço reservado: {name}", "Platzhalter: {name}"],
+ "298": ["Marcador de posición de imagen", "Espaço reservado para imagem", "Bildplatzhalter"],
+ "299": ["Personas y Tecnología: un círculo rosa y uno azul se superponen, y donde se encuentran es morado.", "Pessoas e Tecnologia: um círculo rosa e um azul se sobrepõem, e onde se encontram é roxo.", "Menschen und Technologie: Ein rosa und ein blauer Kreis überlappen sich, und wo sie sich treffen, ist es lila."],
+ "300": ["Personas, Empresa e Industria: tres símbolos circulares unidos por líneas discontinuas.", "Pessoas, Empresa e Indústria: três símbolos circulares ligados por linhas tracejadas.", "Menschen, Unternehmen und Branche: drei kreisförmige Symbole, verbunden durch gestrichelte Linien."],
+ "301": ["Pausar vídeo", "Pausar vídeo", "Video pausieren"],
+ "302": ["Reproducir vídeo", "Reproduzir vídeo", "Video abspielen"],
+ "303": ["Pausar animaciones", "Pausar animações", "Animationen pausieren"],
+ "304": ["Reproducir animaciones", "Reproduzir animações", "Animationen abspielen"]
+}

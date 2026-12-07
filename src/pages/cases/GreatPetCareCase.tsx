@@ -269,7 +269,8 @@ export function GreatPetCareCase() {
 /** Wireframes are sized by height, so a tall screen doesn't run down the whole column. */
 const evidenceWidth = (ratio: string) => {
   const [w, h] = ratio.split('/').map(Number);
-  return Math.round(640 * (w / h));
+  // 40rem (640px) tall, in rem so it grows with the rest of the page on very wide screens
+  return Math.round(40 * (w / h) * 1000) / 1000;
 };
 
 /** One kind of change: its title and reasoning, the documented change list, before and after. */
@@ -323,7 +324,7 @@ function DecisionRow({ decision, index }: { decision: Decision; index: number })
           ))}
           {decision.more && <p className={styles.more}>{decision.more}</p>}
           {decision.evidence && (
-            <div className={styles.evidenceWrap} style={{ width: `min(100%, ${evidenceWidth(decision.evidence.aspectRatio)}px)` }}>
+            <div className={styles.evidenceWrap} style={{ width: `min(100%, ${evidenceWidth(decision.evidence.aspectRatio)}rem)` }}>
               <CaseFigure media={decision.evidence} className={styles.evidence} />
             </div>
           )}

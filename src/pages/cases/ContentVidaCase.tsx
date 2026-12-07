@@ -28,7 +28,7 @@ import {
 import caseStyles from '../../components/case/Case.module.css';
 import motionStyles from '../../components/case/CaseMotion.module.css';
 import styles from './ContentVidaCase.module.css';
-import { t } from '../../i18n/translate';
+import { t, tf } from '../../i18n/translate';
 import { responsive } from '../../components/primitives/responsive';
 
 const cx = (...names: Array<string | false | undefined>) => names.filter(Boolean).join(' ');
@@ -409,7 +409,7 @@ function StudySwitch({ label, groups }: { label: string; groups: StudyGroup[] })
           )}
           <div className={styles.point}>
             <p className={styles.pointLabel}>{t("Main colours")}</p>
-            <ul className={styles.dots} aria-label={`Main colours: ${g.colours.join(', ')}`}>
+            <ul className={styles.dots} aria-label={tf('Main colours: {list}', { list: g.colours.join(', ') })}>
               {g.colours.map((c) => (
                 <li key={c} style={{ background: c }} />
               ))}

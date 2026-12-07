@@ -3,15 +3,15 @@
 .page {
   /* width hierarchy for this case: narrative ≈720px, images and comparisons ≈1040px,
      decisions 1080px, the product explorer up to 1200px */
-  --ao-text: 720px;
-  --ap-media: 1040px;
-  --ao-decision: 1080px;
-  --ao-product: 1200px;
+  --ao-text: 45rem;
+  --ap-media: 65rem;
+  --ao-decision: 67.5rem;
+  --ao-product: 75rem;
 }
 
 /* a slightly tighter rhythm between blocks than the default case stack */
 .page .tight {
-  gap: clamp(56px, 7vw, 108px);
+  gap: clamp(3.5rem, 7vw, 6.75rem);
 }
 
 .grain.grain {
@@ -21,8 +21,8 @@
 }
 
 .stage {
-  margin-bottom: clamp(72px, 9vw, 128px);
-  padding: clamp(110px, 10vw, 150px) var(--gutter) 0;
+  margin-bottom: clamp(4.5rem, 9vw, 8rem);
+  padding: clamp(6.875rem, 10vw, 9.375rem) var(--gutter) 0;
 }
 
 .stage img {
@@ -36,7 +36,7 @@
 
 .subtitle {
   max-width: var(--measure-statement);
-  margin-top: 16px;
+  margin-top: 1rem;
   font-family: var(--font-display);
   font-weight: 700;
   font-size: var(--fs-step);
@@ -45,7 +45,7 @@
 }
 
 .lead {
-  margin-top: clamp(72px, 9vw, 128px);
+  margin-top: clamp(4.5rem, 9vw, 8rem);
 }
 
 .headline {
@@ -53,7 +53,7 @@
 }
 
 .blockLabel {
-  margin-bottom: 14px;
+  margin-bottom: 0.875rem;
   font-family: var(--font-ui);
   font-size: var(--fs-meta);
   font-weight: 700;
@@ -74,7 +74,7 @@
 
 .narrowLeft {
   max-width: var(--measure-statement);
-  margin-bottom: clamp(20px, 3vw, 32px);
+  margin-bottom: clamp(1.25rem, 3vw, 2rem);
 }
 
 .subTitle {
@@ -86,7 +86,7 @@
 
 .subText {
   max-width: var(--measure-narrow);
-  margin-top: 8px;
+  margin-top: 0.5rem;
   font-family: var(--font-body);
   font-size: var(--fs-body);
   line-height: var(--lh-body);
@@ -103,7 +103,7 @@
 }
 
 .quote {
-  margin: clamp(40px, 5vw, 64px) 0 0;
+  margin: clamp(2.5rem, 5vw, 4rem) 0 0;
 }
 
 .quote blockquote {
@@ -116,12 +116,12 @@
 }
 
 .questions {
-  margin-top: clamp(40px, 5vw, 64px);
+  margin-top: clamp(2.5rem, 5vw, 4rem);
 }
 
 .questions ul {
   display: grid;
-  gap: 10px;
+  gap: 0.625rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -131,7 +131,7 @@
 }
 
 .questions li {
-  padding-left: 16px;
+  padding-left: 1rem;
   border-left: 2px solid var(--case-accent);
 }
 
@@ -144,7 +144,7 @@
 
 .sizes th,
 .sizes td {
-  padding: 10px 8px 10px 0;
+  padding: 0.625rem 0.5rem 0.625rem 0;
   border-bottom: 1px solid var(--rule);
   text-align: left;
 }
@@ -158,7 +158,7 @@
 
 .steps {
   display: grid;
-  gap: clamp(64px, 9vw, 128px);
+  gap: clamp(4rem, 9vw, 8rem);
   width: min(100%, var(--ap-media));
   margin: 0 auto;
   padding: 0;
@@ -168,7 +168,7 @@
 .principles {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(24px, 4vw, 56px);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
   width: min(100%, var(--ap-media));
   margin: 0 auto;
   padding: 0;
@@ -184,7 +184,7 @@
 }
 
 .credits {
-  width: min(100%, 880px);
+  width: min(100%, 55rem);
   margin-inline: auto;
 }
 
@@ -198,7 +198,7 @@
 
 .supporting {
   max-width: var(--measure-statement);
-  margin-top: 16px;
+  margin-top: 1rem;
   font-family: var(--font-body);
   font-size: var(--fs-body);
   line-height: var(--lh-body);
@@ -206,14 +206,14 @@
 }
 
 .previewBlock {
-  width: min(100%, 820px);
-  margin: clamp(72px, 9vw, 128px) auto 0;
+  width: min(100%, 51.25rem);
+  margin: clamp(4.5rem, 9vw, 8rem) auto 0;
 }
 
 .preview {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin-top: 20px;
+  margin-top: 1.25rem;
   overflow: hidden;
   border-radius: 12px;
   background: #fff;
@@ -226,7 +226,7 @@
   display: grid;
   align-content: start;
   gap: 4px;
-  padding: 14px 12px 18px;
+  padding: 0.875rem 0.75rem 1.125rem;
   border-left: 1px solid #e4e4e7;
 }
 
@@ -235,7 +235,7 @@
 }
 
 .previewTitle {
-  margin-bottom: 6px;
+  margin-bottom: 0.375rem;
   font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -245,7 +245,7 @@
 
 .previewRow {
   overflow: hidden;
-  padding: 6px 8px;
+  padding: 0.375rem 0.5rem;
   border-radius: 6px;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -281,7 +281,7 @@
 
 .stepTitle {
   width: min(100%, var(--ao-text));
-  margin: 0 auto 16px;
+  margin: 0 auto 1rem;
   font-family: var(--font-ui);
   font-weight: 600;
   font-size: var(--fs-subtitle);
@@ -292,15 +292,15 @@
   /* a short vertical sequence in the text column, distinct from the model explorer above */
   display: grid;
   width: min(100%, var(--ao-text));
-  margin: 0 auto clamp(28px, 4vw, 44px);
+  margin: 0 auto clamp(1.75rem, 4vw, 2.75rem);
 }
 
 .flowStep {
   position: relative;
   display: grid;
-  grid-template-columns: 200px minmax(0, 1fr);
-  gap: 4px 24px;
-  padding: 14px 0 14px 22px;
+  grid-template-columns: 12.5rem minmax(0, 1fr);
+  gap: 4px 1.5rem;
+  padding: 0.875rem 0 0.875rem 1.375rem;
   border-left: 1px solid var(--rule);
 }
 
@@ -308,10 +308,10 @@
 .flowStep::before {
   content: '';
   position: absolute;
-  top: 23px;
+  top: 1.4375rem;
   left: -4px;
-  width: 7px;
-  height: 7px;
+  width: 0.4375rem;
+  height: 0.4375rem;
   border-radius: 50%;
   background: currentColor;
   opacity: 0.45;
@@ -345,13 +345,13 @@
 .compare {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(16px, 2.5vw, 32px);
+  gap: clamp(1rem, 2.5vw, 2rem);
   align-items: start;
 }
 
 .compareItem {
   display: grid;
-  gap: 10px;
+  gap: 0.625rem;
   margin: 0;
 }
 
@@ -387,21 +387,21 @@
 
 .explorerIntro {
   max-width: var(--measure-statement);
-  margin-bottom: clamp(20px, 3vw, 32px);
+  margin-bottom: clamp(1.25rem, 3vw, 2rem);
 }
 
 .explorerGrid {
   display: grid;
-  gap: 16px;
+  gap: 1rem;
 }
 
 /* the note sits right under the product, like a caption that follows what you do */
 .annotation {
   display: grid;
-  grid-template-columns: 150px minmax(0, 1fr) auto;
+  grid-template-columns: 9.375rem minmax(0, 1fr) auto;
   align-items: start;
-  gap: 8px clamp(20px, 3vw, 40px);
-  padding: 18px 22px;
+  gap: 0.5rem clamp(1.25rem, 3vw, 2.5rem);
+  padding: 1.125rem 1.375rem;
   border-radius: 12px;
   border-left: 3px solid var(--case-accent);
   background: rgb(255 255 255 / 0.05);
@@ -414,7 +414,7 @@
 .annotationBody {
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  gap: 4px clamp(16px, 3vw, 40px);
+  gap: 4px clamp(1rem, 3vw, 2.5rem);
   align-items: baseline;
 }
 
@@ -441,7 +441,7 @@
 }
 
 .annotationNote {
-  max-width: 140px;
+  max-width: 8.75rem;
   margin-top: 4px;
   font-family: var(--font-ui);
   font-size: var(--fs-meta);
@@ -466,7 +466,7 @@
 .scope {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(16px, 2.5vw, 32px);
+  gap: clamp(1rem, 2.5vw, 2rem);
 }
 
 .scopeCol {
@@ -475,7 +475,7 @@
 
 .scopeCol ul {
   display: grid;
-  gap: 10px;
+  gap: 0.625rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -494,9 +494,9 @@
 
 .outcome > div {
   display: grid;
-  grid-template-columns: 200px minmax(0, 1fr);
-  gap: 6px 28px;
-  padding: 20px 0;
+  grid-template-columns: 12.5rem minmax(0, 1fr);
+  gap: 0.375rem 1.75rem;
+  padding: 1.25rem 0;
   border-top: 1px solid var(--rule);
 }
 
@@ -572,13 +572,13 @@
 
 .turningIndex {
   width: min(100%, var(--ao-text));
-  margin: clamp(48px, 6vw, 80px) auto 0;
+  margin: clamp(3rem, 6vw, 5rem) auto 0;
 }
 
 .turningIndex ol {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: 0.75rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -587,10 +587,10 @@
 .turningIndex a {
   position: relative;
   display: grid;
-  gap: 6px;
-  padding-right: 52px !important;
+  gap: 0.375rem;
+  padding-right: 3.25rem !important;
   height: 100%;
-  padding: 18px 20px;
+  padding: 1.125rem 1.25rem;
   border-radius: 12px;
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.2);
   color: inherit;
@@ -615,14 +615,14 @@
 .turning {
   width: min(100%, var(--ao-decision));
   margin-inline: auto;
-  scroll-margin-top: 96px;
+  scroll-margin-top: 6rem;
 }
 
 .turningHead {
   display: grid;
-  gap: 8px;
+  gap: 0.5rem;
   max-width: var(--measure-statement);
-  margin-bottom: clamp(24px, 3.5vw, 40px);
+  margin-bottom: clamp(1.5rem, 3.5vw, 2.5rem);
 }
 
 .turningNo {
@@ -652,13 +652,13 @@
 .turningSides {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: clamp(56px, 7vw, 96px);
+  gap: clamp(3.5rem, 7vw, 6rem);
 }
 
 .side {
   display: grid;
   grid-template-rows: auto auto auto 1fr;
-  gap: 14px;
+  gap: 0.875rem;
   margin: 0;
 }
 
@@ -704,12 +704,12 @@
 .sideLists {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  gap: 1rem;
   align-self: start;
 }
 
 .sideListLabel {
-  margin-bottom: 8px;
+  margin-bottom: 0.5rem;
   font-family: var(--font-ui);
   font-size: var(--fs-meta);
   font-weight: 700;
@@ -721,7 +721,7 @@
 .plus,
 .minus {
   display: grid;
-  gap: 8px;
+  gap: 0.5rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -733,7 +733,7 @@
 .plus li,
 .minus li {
   position: relative;
-  padding-left: 18px;
+  padding-left: 1.125rem;
 }
 
 .plus li::before,
@@ -757,7 +757,7 @@
 .verdict {
   /* set like the Home statements (Libre Baskerville Bold, no bar), one step smaller */
   max-width: calc(var(--fs-statement) * 14);
-  margin: clamp(72px, 9vw, 128px) auto;
+  margin: clamp(4.5rem, 9vw, 8rem) auto;
   font-family: var(--font-display);
   font-weight: 700;
   font-size: var(--fs-statement);
@@ -772,7 +772,7 @@
 
 .turningNote {
   max-width: calc(var(--fs-statement) * 14);
-  margin: 16px auto clamp(72px, 9vw, 128px);
+  margin: 1rem auto clamp(4.5rem, 9vw, 8rem);
   font-family: var(--font-ui);
   font-size: var(--fs-meta);
   opacity: 0.6;
@@ -799,14 +799,14 @@
 }
 
 .tableNote {
-  margin-top: 12px;
+  margin-top: 0.75rem;
 }
 
 .explorerHint {
   display: inline-flex;
-  gap: 8px;
-  margin-bottom: 14px;
-  padding: 8px 14px;
+  gap: 0.5rem;
+  margin-bottom: 0.875rem;
+  padding: 0.5rem 0.875rem;
   border-radius: 999px;
   background: rgb(98 93 245 / 0.18);
   font-family: var(--font-ui);
@@ -833,17 +833,17 @@
 
 .stackShots {
   display: grid;
-  gap: clamp(24px, 3vw, 40px);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
 }
 
 .turningArrow {
   position: absolute;
   top: 50%;
-  right: 18px;
+  right: 1.125rem;
   display: grid;
   place-items: center;
-  width: 30px;
-  height: 30px;
+  width: 1.875rem;
+  height: 1.875rem;
   border-radius: 50%;
   background: rgb(255 255 255 / 0.1);
   font-family: var(--font-ui);

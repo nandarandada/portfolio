@@ -16,12 +16,12 @@
 
 @media (max-width: 1023px) {
   .stack {
-    row-gap: 64px;
+    row-gap: 4rem;
   }
 
   .band {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 64px 24px;
+    gap: 4rem 1.5rem;
     padding-inline: var(--gutter);
   }
 
@@ -35,6 +35,6 @@
 @media (max-width: 599px) {
   .band {
     grid-template-columns: 1fr;
-    row-gap: 56px;
+    row-gap: 3.5rem;
   }
 }

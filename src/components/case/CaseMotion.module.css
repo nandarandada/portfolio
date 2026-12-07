@@ -42,7 +42,7 @@
 
 .bleedCaption {
   width: min(100% - 2 * var(--gutter), var(--container));
-  margin: 14px auto 0;
+  margin: 0.875rem auto 0;
   font-family: var(--font-ui);
   font-size: var(--fs-caption);
   line-height: 1.45;
@@ -101,20 +101,20 @@
   left: 50%;
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 2.5rem;
+  height: 2.5rem;
   border-radius: 999px;
   background: var(--case-accent, #fff);
   color: var(--case-on-accent, #000);
-  font-size: 18px;
+  font-size: 1.125rem;
   transform: translate(-50%, -50%);
   box-shadow: 0 6px 18px -6px rgb(0 0 0 / 0.4);
 }
 
 .compareTag {
   position: absolute;
-  top: 12px;
-  padding: 4px 10px;
+  top: 0.75rem;
+  padding: 4px 0.625rem;
   border-radius: 999px;
   background: rgb(0 0 0 / 0.72);
   color: #fff;
@@ -127,11 +127,11 @@
 }
 
 .compareTagLeft {
-  left: 12px;
+  left: 0.75rem;
 }
 
 .compareTagRight {
-  right: 12px;
+  right: 0.75rem;
   background: var(--case-accent, #000);
   color: var(--case-on-accent, #fff);
 }
@@ -157,13 +157,13 @@
 
 .switch {
   display: grid;
-  gap: 16px;
+  gap: 1rem;
 }
 
 .switchTabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 0.5rem;
 }
 
 .switchTab {

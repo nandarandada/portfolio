@@ -6,7 +6,7 @@
    box lands on the grid exactly as in Figma, and grows with its copy. */
 .inner {
   display: grid;
-  grid-template-columns: calc(var(--cell) * 17 - var(--container-offset)) max(calc(var(--cell) * 7), 300px);
+  grid-template-columns: calc(var(--cell) * 17 - var(--container-offset)) max(calc(var(--cell) * 7), 18.75rem);
   align-items: start;
   padding-top: calc(var(--cell) * 5.3);
   padding-bottom: calc(var(--cell) * 3);
@@ -25,7 +25,7 @@
   min-height: calc(var(--cell) * 5);
   display: flex;
   align-items: center;
-  padding: 27px;
+  padding: 1.6875rem;
   border: 1px solid var(--grid-line);
 }
 
@@ -50,8 +50,8 @@
 
   .inner {
     display: block;
-    padding-top: 160px;
-    padding-bottom: 72px;
+    padding-top: 10rem;
+    padding-bottom: 4.5rem;
   }
 
   .headline {
@@ -67,7 +67,7 @@
 
   .statement {
     min-height: 0;
-    padding: 20px 24px;
+    padding: 1.25rem 1.5rem;
   }
 }
 
@@ -78,7 +78,7 @@
   }
 
   .inner {
-    padding-top: 128px;
+    padding-top: 8rem;
   }
 }
 

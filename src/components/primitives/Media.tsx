@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react';
 import styles from './Media.module.css';
 import { responsive } from './responsive';
+import { t, tf } from '../../i18n/translate';
 
 /**
  * Describes an image or video slot. Content files hold these objects, so swapping a
@@ -32,7 +33,7 @@ export function MediaPlaceholder({ media, className }: { media: MediaAsset; clas
 
   if (!src) {
     return (
-      <div className={[styles.frame, styles.empty, className].filter(Boolean).join(' ')} style={style} role="img" aria-label={placeholder ? `Placeholder: ${placeholder}` : 'Image placeholder'}>
+      <div className={[styles.frame, styles.empty, className].filter(Boolean).join(' ')} style={style} role="img" aria-label={placeholder ? tf('Placeholder: {name}', { name: placeholder }) : t('Image placeholder')}>
         {placeholder && <span className={styles.note}>{placeholder}</span>}
       </div>
     );

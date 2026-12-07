@@ -286,7 +286,7 @@ export function LetsBookBookingExplorer() {
           </div>
 
           {/* the cart: V2's header, lines multiplied by nights, the count and the payment line */}
-          <aside className={styles.bkCart} aria-label="Seu carrinho">
+          <section className={styles.bkCart} aria-label="Seu carrinho">
             <div className={styles.bkCartHead}>
               <strong>{data.hotel}</strong>
               <span>
@@ -349,7 +349,7 @@ export function LetsBookBookingExplorer() {
                 Continuar
               </button>
             )}
-          </aside>
+          </section>
         </div>
       </div>
 

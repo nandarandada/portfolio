@@ -316,7 +316,7 @@ export function ApposeOrganizationCase() {
                   }}
                   focus={a.column}
                 />
-                <aside className={styles.annotation} aria-label={tr("Why this works this way")}>
+                <div className={styles.annotation} role="note" aria-label={tr("Why this works this way")}>
                   <p className={styles.blockLabel}>{tr("Design decision")}</p>
                   <div key={note} className={styles.annotationBody} aria-live="polite">
                     <span className={styles.annotationCol}>{tr(['', 'Units', note === 'search' ? 'Search' : 'Job roles', 'Role'][a.column])}</span>
@@ -324,7 +324,7 @@ export function ApposeOrganizationCase() {
                     <p className={styles.subText}>{a.text}</p>
                   </div>
                   <p className={styles.annotationNote}>{tr("The design intent, not a measured result.")}</p>
-                </aside>
+                </div>
               </div>
             </section>
           </Container>

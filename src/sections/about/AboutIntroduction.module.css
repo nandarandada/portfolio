@@ -1,6 +1,6 @@
 /* The Louvre portrait, kept in the photo's own 3 : 4 format, centred above the introduction. */
 .portraitSection {
-  padding-top: clamp(64px, 8vw, 120px);
+  padding-top: clamp(4rem, 8vw, 7.5rem);
 }
 
 .portrait {

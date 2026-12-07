@@ -1,5 +1,6 @@
 import { useEffect, useState, type CSSProperties } from 'react';
 import styles from './CaseHeroArt.module.css';
+import { unlabelSvg } from './unlabelSvg';
 
 type CaseHeroArtProps = {
   /** Loads the layered SVG markup (a local, trusted asset) as a separate chunk. */
@@ -34,10 +35,11 @@ export function CaseHeroArt({ load, ratio, background, label }: CaseHeroArtProps
     <div
       className={styles.art}
       style={{ '--ratio': ratio, background } as CSSProperties}
-      role={markup ? undefined : 'img'}
-      aria-label={markup ? undefined : label}
-      // The SVG is a file from this repository, prepared at build time: not user content.
-      dangerouslySetInnerHTML={markup ? { __html: markup } : undefined}
+      role="img"
+      aria-label={label}
+      // The SVG is a file from this repository, prepared at build time: not user content. Its own
+      // English label is removed: the label above is already in the page's language.
+      dangerouslySetInnerHTML={markup ? { __html: unlabelSvg(markup) } : undefined}
     />
   );
 }

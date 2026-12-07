@@ -91,6 +91,23 @@ const pathText = (unitId: string) =>
     .join(' / ');
 const person = (id: string) => PEOPLE.find((p) => p.id === id)!;
 
+/* Role badges keep the product's colours but must stay readable (4.5:1): a colour that white text
+   almost passes on is deepened slightly (at most a fifth); a light one (yellow, green) keeps its
+   colour and takes the product's dark ink instead of white. */
+const luminance = (rgb: number[]) =>
+  rgb
+    .map((v) => v / 255)
+    .map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
+    .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+function badgeColours(hex: string): { background: string; color?: string } {
+  const rgb = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  for (let k = 1; k >= 0.8; k -= 0.01) {
+    const deeper = rgb.map((v) => Math.round(v * k));
+    if (1.05 / (luminance(deeper) + 0.05) >= 4.5) return { background: `rgb(${deeper.join(' ')})` };
+  }
+  return { background: hex, color: 'var(--ink)' };
+}
+
 /* the product's line icons, drawn at 20px */
 const I = {
   search: <path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm8 2-3.8-3.8" />,
@@ -373,7 +390,7 @@ export function OrgNavigator({ onState, focus }: { onState?: (key: AnnotationKey
               {unitRoles.map((r) => (
                 <li key={r.id}>
                   <button type="button" aria-current={roleId === r.id ? 'true' : undefined} onClick={() => selectRole(r.id)}>
-                    <span className={styles.badge} style={{ background: r.colour }}>{r.code}</span>
+                    <span className={styles.badge} style={badgeColours(r.colour)}>{r.code}</span>
                     <span className={styles.ellipsis}>{r.name}</span>
                     <span className={styles.stack}>
                       {assigned[r.id][0] && <Avatar p={person(assigned[r.id][0])} />}

@@ -2,12 +2,12 @@
 .button {
   position: fixed;
   z-index: 60;
-  right: clamp(16px, 2.4vw, 32px);
-  bottom: clamp(16px, 2.4vw, 32px);
+  right: clamp(1rem, 2.4vw, 2rem);
+  bottom: clamp(1rem, 2.4vw, 2rem);
   display: grid;
   place-items: center;
-  width: 48px;
-  height: 48px;
+  width: 3rem;
+  height: 3rem;
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -16,7 +16,7 @@
   box-shadow: 0 10px 24px -10px rgb(0 0 0 / 0.55);
   cursor: pointer;
   opacity: 0;
-  translate: 0 12px;
+  translate: 0 0.75rem;
   pointer-events: none;
   transition:
     opacity 300ms var(--ease-out),
@@ -45,8 +45,8 @@
 }
 
 .button svg {
-  width: 22px;
-  height: 22px;
+  width: 1.375rem;
+  height: 1.375rem;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.8;

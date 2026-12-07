@@ -9,7 +9,7 @@
   --rn-walrus: #f2af1d;
   --rn-urchin: #f3745c;
   --rn-ice: #fdfefe;
-  --rn-media: 1040px;
+  --rn-media: 65rem;
 }
 
 /* ── 01 Hero: the Sea Salts header from the website, alive ───────────── */
@@ -19,8 +19,8 @@
   overflow: clip;
   width: 100%;
   height: 100svh;
-  min-height: 520px;
-  margin-bottom: clamp(72px, 9vw, 128px);
+  min-height: 32.5rem;
+  margin-bottom: clamp(4.5rem, 9vw, 8rem);
   background: #388a98;
 }
 
@@ -65,12 +65,12 @@
   position: relative;
   overflow: clip;
   aspect-ratio: 1800 / 742;
-  min-height: 440px;
+  min-height: 27.5rem;
   max-height: 88svh;
   width: 100%;
   container-type: size;
-  margin-top: clamp(96px, 12vw, 180px);
-  margin-bottom: calc(-1 * clamp(96px, 12vw, 180px));
+  margin-top: clamp(6rem, 12vw, 11.25rem);
+  margin-bottom: calc(-1 * clamp(6rem, 12vw, 11.25rem));
   background: #173e46;
 }
 
@@ -134,14 +134,14 @@
 }
 
 .siteNote {
-  margin-top: clamp(4px, 1vw, 12px);
+  margin-top: clamp(4px, 1vw, 0.75rem);
   font-family: var(--font-ui);
   font-size: var(--fs-caption);
   opacity: var(--opacity-muted);
 }
 
 .lead {
-  margin-top: clamp(72px, 9vw, 128px);
+  margin-top: clamp(4.5rem, 9vw, 8rem);
 }
 
 .headline {
@@ -152,7 +152,7 @@
 
 .blockLabel,
 .blockLabelOnDark {
-  margin-bottom: 14px;
+  margin-bottom: 0.875rem;
   font-family: var(--font-ui);
   font-size: var(--fs-meta);
   font-weight: 700;
@@ -176,7 +176,7 @@
 
 .subhead {
   display: grid;
-  gap: 8px;
+  gap: 0.5rem;
   width: min(100%, var(--measure-statement));
   margin-inline: auto;
 }
@@ -199,13 +199,13 @@
 
 .answers {
   display: grid;
-  gap: 24px;
-  margin-top: clamp(56px, 7vw, 96px);
+  gap: 1.5rem;
+  margin-top: clamp(3.5rem, 7vw, 6rem);
 }
 
 .answer {
   margin: 0;
-  padding-top: 14px;
+  padding-top: 0.875rem;
   border-top: 1px solid var(--rule);
   font-family: var(--font-body);
 }
@@ -217,7 +217,7 @@
 }
 
 .answer blockquote {
-  margin: 8px 0 0;
+  margin: 0.5rem 0 0;
   font-size: var(--fs-body);
   line-height: var(--lh-body);
 }
@@ -227,13 +227,13 @@
 .studyPanel {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
-  gap: clamp(24px, 5vw, 80px);
+  gap: clamp(1.5rem, 5vw, 5rem);
   align-items: start;
 }
 
 .studyText {
   display: grid;
-  gap: 16px;
+  gap: 1rem;
   align-content: start;
   animation: studyIn 0.35s ease both;
 }
@@ -255,8 +255,8 @@
 .swatches {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  width: min(100%, 240px);
-  margin: 6px 0 0;
+  width: min(100%, 15rem);
+  margin: 0.375rem 0 0;
   padding: 0;
   list-style: none;
   overflow: clip;
@@ -265,7 +265,7 @@
 }
 
 .swatches li {
-  height: 22px;
+  height: 1.375rem;
 }
 
 .studyImage {
@@ -292,13 +292,13 @@
 
 .sheet {
   display: grid;
-  gap: 16px;
-  padding: clamp(16px, 3vw, 40px);
+  gap: 1rem;
+  padding: clamp(1rem, 3vw, 2.5rem);
 }
 
 .wide {
   display: grid;
-  gap: 12px;
+  gap: 0.75rem;
   width: 100%;
   margin-inline: auto;
 }
@@ -311,7 +311,7 @@
 
 .quote,
 .quoteLight {
-  margin: clamp(40px, 5vw, 64px) 0 0;
+  margin: clamp(2.5rem, 5vw, 4rem) 0 0;
 }
 
 .quote blockquote,
@@ -330,12 +330,12 @@
 
 .chosen {
   display: grid;
-  gap: clamp(24px, 3vw, 40px);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
 }
 
 .slides {
   display: grid;
-  gap: clamp(40px, 6vw, 96px);
+  gap: clamp(2.5rem, 6vw, 6rem);
   width: 100%;
   margin-inline: auto;
 }
@@ -350,7 +350,7 @@
 .process {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(20px, 3vw, 40px);
+  gap: clamp(1.25rem, 3vw, 2.5rem);
   align-items: center;
   width: min(100%, var(--rn-media));
   margin-inline: auto;
@@ -364,10 +364,10 @@
 .logos {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(20px, 3vw, 48px);
+  gap: clamp(1.25rem, 3vw, 3rem);
   align-items: end;
   margin: 0;
-  padding: clamp(24px, 4vw, 56px);
+  padding: clamp(1.5rem, 4vw, 3.5rem);
   list-style: none;
   border-radius: clamp(4px, 0.6vw, 8px);
   background: var(--rn-ice);
@@ -376,7 +376,7 @@
 
 .logos li {
   display: grid;
-  gap: 12px;
+  gap: 0.75rem;
   justify-items: center;
 }
 
@@ -398,7 +398,7 @@
 .system {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(32px, 5vw, 64px);
+  gap: clamp(2rem, 5vw, 4rem);
   width: min(100%, var(--rn-media));
   margin-inline: auto;
 }
@@ -406,8 +406,8 @@
 .palette {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px 14px;
-  margin: 0 0 12px;
+  gap: 1.125rem 0.875rem;
+  margin: 0 0 0.75rem;
   padding: 0;
   list-style: none;
 }
@@ -439,7 +439,7 @@
 
 .type {
   display: grid;
-  gap: 24px;
+  gap: 1.5rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -461,14 +461,14 @@
 
 .sitemap {
   display: grid;
-  gap: 16px;
+  gap: 1rem;
   width: min(100%, var(--rn-media));
   margin: 0 auto;
 }
 
 .tree {
   display: grid;
-  padding: clamp(20px, 3vw, 40px);
+  padding: clamp(1.25rem, 3vw, 2.5rem);
   border-radius: clamp(4px, 0.6vw, 8px);
   background: rgb(255 255 255 / 0.05);
   box-shadow: inset 0 0 0 1px var(--rule);
@@ -479,7 +479,7 @@
   position: relative;
   z-index: 1;
   display: inline-block;
-  padding: 6px 12px;
+  padding: 0.375rem 0.75rem;
   border-radius: 999px;
   background: var(--rn-ice);
   color: #173e46;
@@ -490,7 +490,8 @@
 
 .areaNode {
   background: var(--rn-seaweed);
-  color: #fff;
+  /* the deep teal, not white: white on Seaweed is too faint to read (2.6:1) */
+  color: #123238;
 }
 
 /* Homepage → its sections, then a stem down to the bar that joins the four areas */
@@ -499,7 +500,7 @@
   display: grid;
   justify-items: center;
   gap: 0;
-  padding-bottom: 32px;
+  padding-bottom: 2rem;
 }
 
 .homeNode::after {
@@ -507,7 +508,7 @@
   position: absolute;
   bottom: 0;
   left: 50%;
-  height: 32px;
+  height: 2rem;
   border-left: var(--line);
 }
 
@@ -516,7 +517,7 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 6px 14px;
+  gap: 0.375rem 0.875rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -526,8 +527,8 @@
 
 .homeList {
   position: relative;
-  margin-top: 16px;
-  padding: 10px 16px;
+  margin-top: 1rem;
+  padding: 0.625rem 1rem;
   border: 1px dashed rgb(243 116 92 / 0.6);
   border-radius: 8px;
 }
@@ -537,7 +538,7 @@
   position: absolute;
   top: -17px;
   left: 50%;
-  height: 16px;
+  height: 1rem;
   border-left: var(--line);
 }
 
@@ -561,7 +562,7 @@
   display: grid;
   justify-items: center;
   gap: 0;
-  padding: 24px 8px 0;
+  padding: 1.5rem 0.5rem 0;
 }
 
 .areas > li::before {
@@ -586,7 +587,7 @@
   position: absolute;
   top: 0;
   left: 50%;
-  height: 24px;
+  height: 1.5rem;
   border-left: var(--line);
 }
 
@@ -595,30 +596,30 @@
   position: relative;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  margin-top: 12px;
-  padding-top: 14px;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  padding-top: 0.875rem;
 }
 
 .areaList::before {
   content: '';
   position: absolute;
   top: -12px;
-  bottom: 8px;
+  bottom: 0.5rem;
   left: 50%;
   border-left: 1px solid rgb(243 116 92 / 0.6);
 }
 
 .areaList li {
   position: relative;
-  padding: 2px 8px;
+  padding: 2px 0.5rem;
   border-radius: 4px;
   background: #234850; /* the tree’s own tone, so the trunk passes behind each page */
 }
 
 .giant {
-  margin-top: clamp(72px, 9vw, 144px);
-  margin-bottom: clamp(72px, 9vw, 144px);
+  margin-top: clamp(4.5rem, 9vw, 9rem);
+  margin-bottom: clamp(4.5rem, 9vw, 9rem);
 }
 
 .giant figcaption {
@@ -631,16 +632,16 @@
 
 .phones {
   display: grid;
-  gap: 16px;
+  gap: 1rem;
   margin: 0;
 }
 
 /* the five phone screens in one row that scrolls sideways */
 .phoneRow {
   display: flex;
-  gap: clamp(16px, 2.5vw, 32px);
+  gap: clamp(1rem, 2.5vw, 2rem);
   margin: 0;
-  padding: 4px 0 16px;
+  padding: 4px 0 1rem;
   list-style: none;
   overflow-x: auto;
   overscroll-behavior-x: contain;
@@ -649,7 +650,7 @@
 }
 
 .phoneRow li {
-  flex: 0 0 clamp(200px, 22vw, 300px);
+  flex: 0 0 clamp(12.5rem, 22vw, 18.75rem);
   scroll-snap-align: start;
 }
 
@@ -676,7 +677,7 @@
 
 .photoNote {
   width: 100%;
-  margin: calc(-1 * clamp(40px, 6vw, 96px)) auto 0;
+  margin: calc(-1 * clamp(2.5rem, 6vw, 6rem)) auto 0;
 }
 
 /* ── 07 Brand in use ─────────────────────────────────────────────────── */
@@ -684,7 +685,7 @@
 .useGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(16px, 3vw, 40px);
+  gap: clamp(1rem, 3vw, 2.5rem);
   align-items: start;
   width: 100%;
   margin-inline: auto;
@@ -696,7 +697,7 @@
 }
 
 .credits {
-  width: min(100%, 880px);
+  width: min(100%, 55rem);
   margin-inline: auto;
 }
 
@@ -705,7 +706,7 @@
 @media (max-width: 899px) {
   .areas {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 32px;
+    row-gap: 2rem;
   }
 
   .areas > li:first-child::before,

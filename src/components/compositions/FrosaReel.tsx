@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Wordmark } from '../primitives/Wordmark';
 import { SYMBOL_VIEW, symbolPieces } from '../primitives/symbolPieces';
 import { workCollection, type Project } from '../../content/projects';
+import { isMotionPaused, subscribeMotionPaused } from '../../motion/motionPause';
 import { WorkThumb } from '../../sections/work/WorkThumb';
 import styles from './FrosaReel.module.css';
 
@@ -189,7 +190,7 @@ export function FrosaReel() {
       raf = requestAnimationFrame(frame);
     };
     const play = () => {
-      if (raf || !visible || document.hidden) return;
+      if (raf || !visible || document.hidden || isMotionPaused()) return;
       started = performance.now();
       raf = requestAnimationFrame(frame);
     };
@@ -208,9 +209,12 @@ export function FrosaReel() {
     io.observe(band);
     const onVisibility = () => (document.hidden ? pause() : play());
     document.addEventListener('visibilitychange', onVisibility);
+    // the visitor's pause switch (MotionToggle) holds the film on its current frame
+    const unsubscribe = subscribeMotionPaused(() => (isMotionPaused() ? pause() : play()));
     draw(0);
     return () => {
       io.disconnect();
+      unsubscribe();
       document.removeEventListener('visibilitychange', onVisibility);
       cancelAnimationFrame(raf);
       stage.style.transform = '';

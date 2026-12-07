@@ -11,7 +11,7 @@
   --grid-cols: 28;
   /* section titles sit a shorter lead left of their text (32px, not 80px), so the title and text
      read as one block nearer the centre (as the About and Work ending sections) */
-  --heading-lead: clamp(16px, 2.5vw, 32px);
+  --heading-lead: clamp(1rem, 2.5vw, 2rem);
   --heading-start: max(0px, calc(50% - var(--measure-narrow) / 2 - var(--heading-lead)));
 }
 
@@ -59,7 +59,7 @@
 }
 
 .section {
-  padding-block: clamp(96px, 12vw, 180px);
+  padding-block: clamp(6rem, 12vw, 11.25rem);
 }
 
 /* Grid style 1 on every case page: the faint grid at both sides, always at least two squares
@@ -68,9 +68,9 @@
 .case .section {
   --case-side: max(
     calc(var(--cell) * 2),
-    round(down, calc((100cqw - 1050px) / 2 - var(--grid-gap)), var(--cell))
+    round(down, calc((100cqw - 65.625rem) / 2 - var(--grid-gap)), var(--cell))
   );
-  --container: min(1050px, calc(100cqw - 2 * (var(--case-side) + var(--grid-gap))));
+  --container: min(65.625rem, calc(100cqw - 2 * (var(--case-side) + var(--grid-gap))));
   --margin-cells: var(--case-side);
 }
 
@@ -78,7 +78,7 @@
 @media (max-width: 599px) {
   .case .section {
     --case-side: 0px;
-    --container: 1050px;
+    --container: 65.625rem;
     --margin-cells: 0px;
   }
 }
@@ -100,7 +100,7 @@
     display: block;
     left: 0 !important;
     width: 100% !important;
-    height: max(0px, round(down, calc(var(--band-space, clamp(96px, 12vw, 180px)) - var(--grid-gap)), var(--cell))) !important;
+    height: max(0px, round(down, calc(var(--band-space, clamp(6rem, 12vw, 11.25rem)) - var(--grid-gap)), var(--cell))) !important;
   }
 
   .bandBottom {
@@ -113,13 +113,13 @@
 .stack {
   display: flex;
   flex-direction: column;
-  gap: clamp(72px, 9vw, 144px);
+  gap: clamp(4.5rem, 9vw, 9rem);
 }
 
 .stackTight {
   display: flex;
   flex-direction: column;
-  gap: clamp(40px, 5vw, 72px);
+  gap: clamp(2.5rem, 5vw, 4.5rem);
 }
 
 /* on the paper grid, text sits on clean white without shifting its alignment */
@@ -142,7 +142,7 @@
 .editorial .decision {
   grid-template-columns: minmax(0, 1fr);
   gap: 0;
-  padding-block: clamp(28px, 3.4vw, 40px);
+  padding-block: clamp(1.75rem, 3.4vw, 2.5rem);
 }
 
 .editorial .decision:first-child {
@@ -156,7 +156,7 @@
 
 .editorial .decisionNumber {
   padding-top: 0;
-  margin-bottom: 14px;
+  margin-bottom: 0.875rem;
 }
 
 .editorial .decisionTitle {
@@ -165,7 +165,7 @@
 }
 
 .editorial .decisionText {
-  margin-top: 12px;
+  margin-top: 0.75rem;
   font-size: var(--fs-body);
   line-height: var(--lh-body);
   text-wrap: pretty;
@@ -176,8 +176,8 @@
   position: relative;
   z-index: 1;
   display: grid;
-  gap: clamp(56px, 7vw, 96px);
-  padding: clamp(32px, 5vw, 72px) clamp(20px, 5vw, 72px);
+  gap: clamp(3.5rem, 7vw, 6rem);
+  padding: clamp(2rem, 5vw, 4.5rem) clamp(1.25rem, 5vw, 4.5rem);
   background: var(--color-white);
 }
 
@@ -189,12 +189,12 @@
 
 /* space between a wide band and the blocks around it */
 .bandGap {
-  margin-top: clamp(72px, 9vw, 144px);
+  margin-top: clamp(4.5rem, 9vw, 9rem);
 }
 
 /* wider than the text container: the large final screen */
 .wide {
-  width: min(100% - 2 * var(--gutter), 1280px);
+  width: min(100% - 2 * var(--gutter), 80rem);
   margin-inline: auto;
 }
 
@@ -227,7 +227,7 @@
   z-index: 1;
   display: grid;
   justify-items: start;
-  gap: clamp(20px, 2.4vw, 32px);
+  gap: clamp(1.25rem, 2.4vw, 2rem);
   width: min(100%, var(--measure-statement));
   margin-inline: auto;
 }
@@ -253,7 +253,7 @@
   justify-self: center;
   width: 100%;
   max-width: var(--measure-narrow);
-  margin-top: clamp(24px, 4vw, 64px);
+  margin-top: clamp(1.5rem, 4vw, 4rem);
 }
 
 /* Alignment rule (all pages): the label and heading start a short lead left of the narrow body
@@ -272,8 +272,8 @@
 
 .audiences {
   display: grid;
-  gap: clamp(28px, 3vw, 40px);
-  margin-top: clamp(56px, 7vw, 96px);
+  gap: clamp(1.75rem, 3vw, 2.5rem);
+  margin-top: clamp(3.5rem, 7vw, 6rem);
   font-family: var(--font-body);
   font-size: var(--fs-body);
   line-height: var(--lh-body);
@@ -285,7 +285,7 @@
 }
 
 .audience dd {
-  margin: 14px 0 0;
+  margin: 0.875rem 0 0;
   opacity: var(--opacity-soft);
 }
 
@@ -298,7 +298,7 @@
 }
 
 .heroMedia {
-  margin-bottom: clamp(64px, 8vw, 104px);
+  margin-bottom: clamp(4rem, 8vw, 6.5rem);
 }
 
 .heroMedia .frame {
@@ -343,13 +343,13 @@
 }
 
 .heroColumn .columnBody {
-  margin-top: clamp(56px, 8vw, 120px);
+  margin-top: clamp(3.5rem, 8vw, 7.5rem);
 }
 
 .meta {
   display: grid;
-  gap: clamp(16px, 1.6vw, 24px);
-  margin-top: clamp(8px, 1.5vw, 20px);
+  gap: clamp(1rem, 1.6vw, 1.5rem);
+  margin-top: clamp(0.5rem, 1.5vw, 1.25rem);
 }
 
 .metaItem dt {
@@ -374,7 +374,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.35em 1.4em;
-  margin-top: clamp(8px, 1.5vw, 20px);
+  margin-top: clamp(0.5rem, 1.5vw, 1.25rem);
   font-family: var(--font-body);
   font-size: var(--fs-body);
   line-height: var(--lh-body);
@@ -402,9 +402,9 @@
 
 /* the brand texture, edge to edge between two blocks of the identity chapter */
 .textureBand {
-  margin-top: clamp(72px, 9vw, 144px);
+  margin-top: clamp(4.5rem, 9vw, 9rem);
   /* the band closes the chapter: it runs into the section's bottom edge */
-  margin-bottom: calc(-1 * clamp(96px, 12vw, 180px));
+  margin-bottom: calc(-1 * clamp(6rem, 12vw, 11.25rem));
 }
 
 .textureBand .frame {
@@ -413,7 +413,7 @@
 
 /* the logo stages band, between the challenge and the identity */
 .logoStagesBand {
-  padding-block: clamp(64px, 8vw, 120px);
+  padding-block: clamp(4rem, 8vw, 7.5rem);
 }
 
 /* ── Identity ───────────────────────────────────────────────────────── */
@@ -424,17 +424,17 @@
 }
 
 .identity {
-  padding-top: clamp(40px, 5.7vw, 73px);
+  padding-top: clamp(2.5rem, 5.7vw, 4.5625rem);
 }
 
 .identity > :first-child {
-  margin-bottom: clamp(96px, 12vw, 180px);
+  margin-bottom: clamp(6rem, 12vw, 11.25rem);
 }
 
 .logos {
   position: relative;
   display: grid;
-  gap: clamp(24px, 4.8vw, 61px);
+  gap: clamp(1.5rem, 4.8vw, 3.8125rem);
 }
 
 /* the horizontal lockup is cropped to the wide frame, so the logotype reads large */
@@ -442,7 +442,7 @@
 .logoPair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(12px, 1.8vw, 23px);
+  gap: clamp(0.75rem, 1.8vw, 1.4375rem);
 }
 
 @media (max-width: 599px) {
@@ -464,7 +464,7 @@
 .versions {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(12px, 1.8vw, 23px);
+  gap: clamp(0.75rem, 1.8vw, 1.4375rem);
 }
 
 /* ── Composition grid ───────────────────────────────────────────────── */
@@ -472,19 +472,19 @@
 .grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: clamp(16px, 2.2vw, 32px);
-  row-gap: clamp(48px, 6vw, 96px);
+  column-gap: clamp(1rem, 2.2vw, 2rem);
+  row-gap: clamp(3rem, 6vw, 6rem);
 }
 
 .cell {
   grid-column: var(--col) / span var(--span);
-  margin-top: calc(var(--drop, 0) * clamp(24px, 4vw, 64px));
+  margin-top: calc(var(--drop, 0) * clamp(1.5rem, 4vw, 4rem));
   min-width: 0;
 }
 
 .sticky {
   position: sticky;
-  top: 120px;
+  top: 7.5rem;
 }
 
 /* ── Media ──────────────────────────────────────────────────────────── */
@@ -530,7 +530,7 @@
 
 .caption {
   max-width: 28rem;
-  margin-top: 14px;
+  margin-top: 0.875rem;
   font-family: var(--font-ui);
   font-size: var(--fs-caption);
   line-height: 1.45;
@@ -566,7 +566,7 @@
 .phones {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(12px, 2vw, 28px);
+  gap: clamp(0.75rem, 2vw, 1.75rem);
 }
 
 .phones .frame {
@@ -575,7 +575,7 @@
 }
 
 .phones > :nth-child(even) {
-  margin-top: clamp(24px, 5vw, 72px);
+  margin-top: clamp(1.5rem, 5vw, 4.5rem);
 }
 
 /* ── Editorial placeholder ──────────────────────────────────────────── */
@@ -586,7 +586,7 @@
   align-items: flex-end;
   width: 100%;
   aspect-ratio: var(--ratio);
-  padding: clamp(18px, 2.4vw, 32px);
+  padding: clamp(1.125rem, 2.4vw, 2rem);
   overflow: clip;
   color: inherit;
   border: 1px dashed color-mix(in srgb, var(--accent) 55%, transparent);
@@ -605,8 +605,8 @@
 .placeholder::after {
   content: attr(data-id);
   position: absolute;
-  top: clamp(12px, 1.6vw, 24px);
-  right: clamp(16px, 2vw, 28px);
+  top: clamp(0.75rem, 1.6vw, 1.5rem);
+  right: clamp(1rem, 2vw, 1.75rem);
   font-family: var(--font-display);
   font-weight: 700;
   font-size: clamp(2.5rem, 1.5rem + 4vw, 5.5rem);
@@ -619,7 +619,7 @@
 .placeholderInner {
   position: relative;
   display: grid;
-  gap: 10px;
+  gap: 0.625rem;
   max-width: 30rem;
 }
 
@@ -663,8 +663,8 @@
 .decision {
   display: grid;
   grid-template-columns: 3rem minmax(0, 1fr);
-  gap: 8px;
-  padding-block: clamp(20px, 2.4vw, 28px);
+  gap: 0.5rem;
+  padding-block: clamp(1.25rem, 2.4vw, 1.75rem);
   border-top: 1px solid var(--rule);
 }
 
@@ -689,7 +689,7 @@
 }
 
 .decisionText {
-  margin-top: 8px;
+  margin-top: 0.5rem;
   font-family: var(--font-body);
   font-size: var(--fs-reading);
   line-height: var(--lh-reading);
@@ -699,7 +699,7 @@
 
 .swatchBlock {
   display: grid;
-  gap: 28px;
+  gap: 1.75rem;
 }
 
 .swatchBlock .note {
@@ -710,7 +710,7 @@
 /* colour, the jacket and the voice, stacked in the editorial column */
 .brandColumn {
   display: grid;
-  gap: clamp(64px, 8vw, 112px);
+  gap: clamp(4rem, 8vw, 7rem);
   width: min(100%, 34rem);
   margin-inline: auto;
 }
@@ -718,22 +718,22 @@
 /* the brand voice: small labels, a name in the accent, a line, an example in quotes */
 .voice {
   display: grid;
-  gap: 28px;
+  gap: 1.75rem;
 }
 
 .voiceGroup {
   display: grid;
-  gap: 16px;
+  gap: 1rem;
 }
 
 .voiceTraits {
   display: grid;
-  gap: 22px;
+  gap: 1.375rem;
   margin: 0;
 }
 
 .voiceGroup + .voiceGroup {
-  margin-top: 8px;
+  margin-top: 0.5rem;
 }
 
 .voiceTrait dt {
@@ -762,7 +762,7 @@
 
 .swatchGroup {
   display: grid;
-  gap: 14px;
+  gap: 0.875rem;
 }
 
 .swatchGroupLabel {
@@ -778,7 +778,7 @@
 .swatches {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
-  gap: 26px clamp(16px, 2vw, 28px);
+  gap: 1.625rem clamp(1rem, 2vw, 1.75rem);
 }
 
 .swatch {
@@ -791,8 +791,8 @@
 .swatchChip {
   display: block;
   width: 100%;
-  height: 10px;
-  margin-bottom: 12px;
+  height: 0.625rem;
+  margin-bottom: 0.75rem;
   border-radius: 2px;
   /* a hairline keeps the dark bars visible on the dark page */
   box-shadow: 0 0 0 1px var(--rule);
@@ -825,7 +825,7 @@
 
 .noteBlock {
   display: grid;
-  gap: 12px;
+  gap: 0.75rem;
   max-width: 24rem;
 }
 
@@ -834,13 +834,13 @@
 .closing {
   display: grid;
   justify-items: center;
-  gap: clamp(24px, 3vw, 36px);
+  gap: clamp(1.5rem, 3vw, 2.25rem);
   text-align: center;
 }
 
 .closingRule {
   width: 1px;
-  height: clamp(48px, 6vw, 80px);
+  height: clamp(3rem, 6vw, 5rem);
   background: var(--accent);
 }
 
@@ -899,7 +899,7 @@
   }
 
   .phones > :nth-child(even) {
-    margin-top: 32px;
+    margin-top: 2rem;
   }
 
   .decision:not(.editorial .decision) {
@@ -918,15 +918,15 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 16px;
-  margin-top: clamp(24px, 3vw, 36px);
+  gap: 0.5rem 1rem;
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
 }
 
 .downloadButton {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 12px 22px;
+  gap: 0.5rem;
+  padding: 0.75rem 1.375rem;
   border-radius: 999px;
   background: var(--accent);
   color: var(--case-on-accent);
@@ -982,13 +982,13 @@
 /* a small round magnifier in the corner: faint at rest, full on hover or focus */
 .zoomMark {
   position: absolute;
-  right: 10px;
-  bottom: 10px;
+  right: 0.625rem;
+  bottom: 0.625rem;
   z-index: 2;
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
+  width: 2.125rem;
+  height: 2.125rem;
   border-radius: 50%;
   background: var(--color-ink);
   color: var(--color-white);
@@ -1001,6 +1001,38 @@
 .zoomable:hover .zoomMark,
 .zoomable:focus-visible .zoomMark {
   opacity: 1;
+}
+
+/* the pause / play button on a looping recording: quiet in the corner, clear on hover and focus */
+.videoToggle {
+  position: absolute;
+  left: 0.625rem;
+  bottom: 0.625rem;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 2.125rem;
+  height: 2.125rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-ink);
+  color: var(--color-white);
+  box-shadow: 0 10px 24px -12px rgb(0 0 0 / 0.5);
+  opacity: 0.7;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.videoToggle:hover,
+.videoToggle:focus-visible {
+  opacity: 1;
+}
+
+.videoToggle:focus-visible {
+  outline: 2px solid var(--color-white);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--color-ink);
 }
 
 /* touch screens have no hover: keep the mark visible */

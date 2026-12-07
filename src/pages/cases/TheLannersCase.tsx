@@ -231,10 +231,10 @@ export function TheLannersCase() {
               </ScrollDrift>
             </div>
             {/* how these screens differ from the design file, beside the screens themselves */}
-            <aside className={styles.screensNote} aria-label={screensNote.label}>
+            <div className={styles.screensNote} role="note" aria-label={screensNote.label}>
               <p className={styles.noteLabel}>{screensNote.label}</p>
               <p>{screensNote.text}</p>
-            </aside>
+            </div>
 
             <section className={styles.closeUps} aria-labelledby="tl-v1-details">
               <h3 id="tl-v1-details" className={styles.srOnly}>

@@ -1,13 +1,13 @@
 /* Figma: band x=471 (36px), text column x=522 (≈255px): a 306px block centred on the page */
 .section {
-  --band: 36px;
-  --column: 306px;
+  --band: 2.25rem;
+  --column: 19.125rem;
 }
 
 /* The band runs the full height of the section, from its top edge to its bottom edge
    (Figma Rectangle 1476 starts at y=1). The timeline carries the section's top padding. */
 .timeline {
-  --pad: clamp(96px, calc(var(--cell) * 2.67), 130px);
+  --pad: clamp(6rem, calc(var(--cell) * 2.67), 8.125rem);
   position: relative;
   padding-block: var(--pad);
 }
@@ -30,13 +30,13 @@
   max-width: var(--column);
   margin-inline: auto;
   display: grid;
-  gap: clamp(72px, calc(var(--cell) * 2.13), 104px);
+  gap: clamp(4.5rem, calc(var(--cell) * 2.13), 6.5rem);
 }
 
 .item {
   display: grid;
   grid-template-columns: var(--band) 1fr;
-  column-gap: 15px;
+  column-gap: 0.9375rem;
 }
 
 /* Year digits, set vertically inside the band */
@@ -50,12 +50,12 @@
 
 .digits {
   display: grid;
-  padding: 6px 0;
+  padding: 0.375rem 0;
 }
 
 .content {
   display: grid;
-  gap: 12px;
+  gap: 0.75rem;
   align-content: start;
 }
 

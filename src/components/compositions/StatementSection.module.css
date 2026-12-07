@@ -66,7 +66,7 @@
 
 /* the quiet line after the action (Behance): close under it, body size */
 .moreRow {
-  margin-top: calc(-1 * var(--lh-display) * var(--fs-display) + 12px);
+  margin-top: calc(-1 * var(--lh-display) * var(--fs-display) + 0.75rem);
 }
 
 .more a {

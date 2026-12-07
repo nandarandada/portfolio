@@ -1,8 +1,8 @@
 /* Figma: band x=471 (36px wide), text column x=522 (≈255px): a 306px block centered on the page */
 .section {
-  --band: 36px;
-  --column: 306px;
-  padding-block: clamp(96px, calc(var(--cell) * 2.67), 130px);
+  --band: 2.25rem;
+  --column: 19.125rem;
+  padding-block: clamp(6rem, calc(var(--cell) * 2.67), 8.125rem);
 }
 
 .band {
@@ -21,13 +21,13 @@
   max-width: var(--column);
   margin-inline: auto;
   display: grid;
-  gap: clamp(72px, calc(var(--cell) * 2.13), 104px);
+  gap: clamp(4.5rem, calc(var(--cell) * 2.13), 6.5rem);
 }
 
 .item {
   display: grid;
   grid-template-columns: var(--band) 1fr;
-  column-gap: 15px;
+  column-gap: 0.9375rem;
 }
 
 .year {
@@ -44,7 +44,7 @@
 
 .content {
   display: grid;
-  gap: 12px;
+  gap: 0.75rem;
   align-content: start;
 }
 

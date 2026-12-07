@@ -1,4 +1,5 @@
 import styles from './ApposeUi.module.css';
+import { t, tf } from '../../i18n/translate';
 
 /*
  * The four interface proposals from the process file, rebuilt in HTML so they stay sharp:
@@ -13,7 +14,7 @@ const SUPPORT = [
 
 export function SupportColours() {
   return (
-    <div className={styles.support} role="img" aria-label={`Supporting colours: ${SUPPORT.flat().join(', ')}.`}>
+    <div className={styles.support} role="img" aria-label={tf('Supporting colours: {list}.', { list: SUPPORT.flat().join(', ') })}>
       {SUPPORT.map((row, r) => (
         <div key={r} className={styles.supportRow}>
           {row.map((c) => (
@@ -34,7 +35,7 @@ const Warn = () => (
 export function BeforeAfter() {
   return (
     <div className={styles.ba}>
-      <div className={styles.check} aria-label="Contrast check of the old component">
+      <div className={styles.check} role="group" aria-label={t('Contrast check of the old component')}>
         {[
           ['Normal Text', ['FAIL', 'FAIL']],
           ['Large Text', ['AA', 'FAIL']],

@@ -2,7 +2,10 @@ import { useCallback, useEffect, useId, useRef, useState, type ReactNode, type K
 import type { CaseDoc, DocLegend, IaItem, IaPage, IaState, IaTask } from '../../content/cases/greatPetCare';
 import styles from './GreatPetCareParts.module.css';
 import tabStyles from '../../components/primitives/Tabs.module.css';
-import { t } from '../../i18n/translate';
+import { t, tf } from '../../i18n/translate';
+
+/** A note colour as legend text: a deeper step of the same hue, so light notes (orange, grey) still read at 4.5:1. */
+const readable = (color: string) => `color-mix(in srgb, ${color} 68%, black)`;
 
 const cx = (...names: Array<string | false | undefined>) => names.filter(Boolean).join(' ');
 
@@ -16,7 +19,7 @@ export function DocLegendList({ legend, note }: { legend: DocLegend[]; note?: st
             {entry.mark !== 'text' && (
               <span aria-hidden="true" className={cx(styles.mark, styles[`mark_${entry.mark}`])} style={entry.color ? { color: entry.color } : undefined} />
             )}
-            <span style={entry.mark === 'text' && entry.color ? { color: entry.color, fontWeight: 700 } : undefined}>{entry.label}</span>
+            <span style={entry.mark === 'text' && entry.color ? { color: readable(entry.color), fontWeight: 700 } : undefined}>{entry.label}</span>
           </li>
         ))}
       </ul>
@@ -35,7 +38,7 @@ export function DocFrame({ doc, tone = 'light' }: { doc: CaseDoc; tone?: 'light'
   const opener = useRef<HTMLButtonElement>(null);
   return (
     <figure className={cx(styles.doc, tone === 'dark' && styles.docDark)}>
-      <button ref={opener} type="button" className={styles.docOpen} onClick={() => setOpen(true)} aria-label={`Explore ${doc.title}: zoom and move around`}>
+      <button ref={opener} type="button" className={styles.docOpen} onClick={() => setOpen(true)} aria-label={tf('Explore {title}: zoom and move around', { title: doc.title })}>
         <img src={doc.src} alt={doc.alt} width={doc.width} height={doc.height} loading="lazy" decoding="async" />
         <span className={styles.docOpenLabel} aria-hidden="true">
           <svg viewBox="0 0 20 20" width="16" height="16">
@@ -250,7 +253,7 @@ export function MapViewer({
         className={styles.stage}
         tabIndex={0}
         role="application"
-        aria-label={`${doc.title}. Drag or use the arrow keys to move; plus and minus to zoom; 0 to fit.`}
+        aria-label={tf('{title}. Drag or use the arrow keys to move; plus and minus to zoom; 0 to fit.', { title: doc.title })}
         onPointerDown={onDown}
         onPointerMove={onMove}
         onPointerUp={onUp}

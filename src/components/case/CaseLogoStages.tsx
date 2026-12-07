@@ -37,7 +37,7 @@ export function CaseLogoStages({ stages, ratio, background, hold = 3.2, label }:
   const [inView, setInView] = useState(false);
   const [paused, setPaused] = useState(false);
   const reduced = useReducedMotion();
-  const ref = useRef<HTMLElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const el = ref.current;
@@ -54,8 +54,10 @@ export function CaseLogoStages({ stages, ratio, background, hold = 3.2, label }:
   }, [active, inView, paused, reduced, hold, stages.length]);
 
   return (
-    <section
+    // a named group, not a second landmark: the case section around it already carries the name
+    <div
       ref={ref}
+      role="group"
       className={styles.stages}
       aria-label={label}
       onMouseEnter={() => setPaused(true)}
@@ -97,6 +99,6 @@ export function CaseLogoStages({ stages, ratio, background, hold = 3.2, label }:
           </li>
         ))}
       </ol>
-    </section>
+    </div>
   );
 }

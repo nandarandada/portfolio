@@ -32,7 +32,7 @@ export const ranTheme: CaseTheme = {
   base: '#173E46',
   surface: '#388A98', // Cod fish
   accent: '#F3745C', // Urchin — the brand's orange leads; yellow stays for small details
-  onAccent: '#173E46',
+  onAccent: '#123238', // the deep teal: 4.5:1 on the orange (the base only reaches 4.1)
   line: '#F3745C', // Urchin
   art: '#1F4C55',
   artDeep: '#123238',

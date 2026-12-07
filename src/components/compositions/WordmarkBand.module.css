@@ -3,3 +3,26 @@
   padding-top: calc(var(--cell) * 3.17);
   padding-bottom: calc(var(--cell) * 4.07);
 }
+
+/* the pause switch for the film (and the thumbnails further down): bottom right of the band */
+.band {
+  position: relative;
+}
+
+.toggle {
+  position: absolute;
+  right: var(--gutter);
+  bottom: calc(var(--cell) * 1.5);
+  z-index: 3;
+  padding: 0.375rem 0.75rem;
+  border-radius: 999px;
+  /* the film's pages can be light: a dark pill keeps the label readable over any of them */
+  background: rgb(31 31 31 / 0.8);
+  color: var(--color-white);
+}
+
+@media (min-width: 1024px) {
+  .toggle {
+    right: calc(var(--cell) * 1);
+  }
+}

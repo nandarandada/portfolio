@@ -6,8 +6,8 @@
 
 .head {
   display: grid;
-  gap: 28px;
-  margin-bottom: clamp(64px, calc(var(--cell) * 2), 96px);
+  gap: 1.75rem;
+  margin-bottom: clamp(4rem, calc(var(--cell) * 2), 6rem);
 }
 
 .heading {
@@ -25,7 +25,7 @@
 /* A quiet dashed line beside every era: the visual foundation that stays */
 .timeline {
   position: relative;
-  padding-left: clamp(32px, calc(var(--cell) * 1.07), 56px);
+  padding-left: clamp(2rem, calc(var(--cell) * 1.07), 3.5rem);
 }
 
 .timeline::before {
@@ -51,7 +51,7 @@
   display: grid;
   grid-template-columns: 3.5rem minmax(0, 1fr);
   align-items: baseline;
-  padding: clamp(36px, calc(var(--cell) * 1), 48px) 0;
+  padding: clamp(2.25rem, calc(var(--cell) * 1), 3rem) 0;
 }
 
 .era::before,
@@ -87,7 +87,7 @@
 
 .body {
   display: grid;
-  gap: 8px;
+  gap: 0.5rem;
 }
 
 .tool {
@@ -126,7 +126,7 @@
 }
 
 .foundation {
-  padding-top: 20px;
+  padding-top: 1.25rem;
   font-size: var(--fs-small);
   font-style: italic;
   letter-spacing: var(--tracking-body);
@@ -144,7 +144,7 @@
 
 @media (max-width: 599px) {
   .timeline {
-    padding-left: 24px;
+    padding-left: 1.5rem;
   }
 
   .era {

@@ -1,5 +1,6 @@
 import { Section } from '../primitives/Section';
 import { FrosaReel } from './FrosaReel';
+import { MotionToggle } from '../primitives/MotionToggle';
 import styles from './WordmarkBand.module.css';
 import { t } from '../../i18n/translate';
 
@@ -12,6 +13,7 @@ export function WordmarkBand() {
   return (
     <Section tone="red" texture={false} spacing="none" className={styles.band} aria-label={t("Frosa")}>
       <FrosaReel />
+      <MotionToggle className={styles.toggle} />
     </Section>
   );
 }

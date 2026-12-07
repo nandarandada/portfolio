@@ -5,7 +5,7 @@
     'intro card'
     'topics card';
   column-gap: var(--cell);
-  row-gap: 96px;
+  row-gap: 6rem;
   padding-top: calc(var(--cell) * 5);
   padding-bottom: calc(var(--cell) * 4);
 }
@@ -13,7 +13,7 @@
 .intro {
   grid-area: intro;
   display: grid;
-  gap: 40px;
+  gap: 2.5rem;
 }
 
 .body {
@@ -31,7 +31,7 @@
 .card {
   display: grid;
   gap: var(--space-xl);
-  padding: 40px var(--space-xl);
+  padding: 2.5rem var(--space-xl);
 }
 
 .email {
@@ -74,9 +74,9 @@
   .inner {
     grid-template-columns: 1fr;
     grid-template-areas: 'intro' 'card' 'topics';
-    row-gap: 56px;
-    padding-top: 150px;
-    padding-bottom: 96px;
+    row-gap: 3.5rem;
+    padding-top: 9.375rem;
+    padding-bottom: 6rem;
   }
 
   .cardWrap {

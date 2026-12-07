@@ -2,14 +2,14 @@
    Scoped to this block only; nothing else on the page changes. */
 .process {
   display: grid;
-  gap: clamp(48px, 6vw, 88px);
-  width: min(100%, 960px);
+  gap: clamp(3rem, 6vw, 5.5rem);
+  width: min(100%, 60rem);
   margin-inline: auto;
 }
 
 .block {
   display: grid;
-  gap: 14px;
+  gap: 0.875rem;
 }
 
 .label {
@@ -31,6 +31,6 @@
 
 /* the credits at the end, in the same column as the other cases */
 .credits {
-  width: min(100%, 880px);
+  width: min(100%, 55rem);
   margin-inline: auto;
 }

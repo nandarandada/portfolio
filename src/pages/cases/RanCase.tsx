@@ -14,7 +14,7 @@ import { brief, concepts, credits, identity, inUse, project, ranFonts, ranTheme,
 import caseStyles from '../../components/case/Case.module.css';
 import motionStyles from '../../components/case/CaseMotion.module.css';
 import styles from './RanCase.module.css';
-import { t } from '../../i18n/translate';
+import { t, tf } from '../../i18n/translate';
 import { responsive } from '../../components/primitives/responsive';
 
 const cx = (...names: Array<string | false | undefined>) => names.filter(Boolean).join(' ');
@@ -363,7 +363,7 @@ function StudySwitch() {
           {g.colours.length > 0 && (
             <div className={styles.studyPoint}>
               <p className={styles.studyLabel}>{t("Main colours")}</p>
-              <ul className={styles.swatches} aria-label={`Main colours: ${g.colours.join(', ')}`}>
+              <ul className={styles.swatches} aria-label={tf('Main colours: {list}', { list: g.colours.join(', ') })}>
                 {g.colours.map((c, i) => (
                   <li key={`${c}-${i}`} style={{ background: c }} />
                 ))}

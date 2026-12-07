@@ -92,15 +92,15 @@
 }
 
 .space-compact {
-  padding-block: clamp(48px, calc(var(--cell) * 2), 96px);
+  padding-block: clamp(3rem, calc(var(--cell) * 2), 6rem);
 }
 
 .space-regular {
-  padding-block: clamp(72px, calc(var(--cell) * 3.33), 160px);
+  padding-block: clamp(4.5rem, calc(var(--cell) * 3.33), 10rem);
 }
 
 .space-spacious {
-  padding-block: clamp(96px, calc(var(--cell) * 4.67), 220px);
+  padding-block: clamp(6rem, calc(var(--cell) * 4.67), 13.75rem);
 }
 
 /* Two paper sections in a row: overlap by 1px so the first section's closing grid line and

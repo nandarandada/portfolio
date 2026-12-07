@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import type { CaseScreenPage } from '../../content/cases/types';
 import styles from './CaseScreenNavigator.module.css';
-import { t } from '../../i18n/translate';
+import { t, tf } from '../../i18n/translate';
 import { responsive } from '../primitives/responsive';
 
 const cx = (...names: Array<string | false | undefined>) => names.filter(Boolean).join(' ');
@@ -143,7 +143,7 @@ export function CaseScreenNavigator({ pages, site, label, note, badge }: CaseScr
             </div>
           )}
           {mobile && badge && <span className={cx(styles.badge, styles.badgeFloating)}>{badge}</span>}
-          <div ref={viewport} className={styles.viewport} tabIndex={0} role="region" aria-label={`${page.label}, ${mobile ? 'mobile' : 'desktop'} screen. Scroll to see the whole page.`}>
+          <div ref={viewport} className={styles.viewport} tabIndex={0} role="region" aria-label={tf(mobile ? '{page}, mobile screen. Scroll to see the whole page.' : '{page}, desktop screen. Scroll to see the whole page.', { page: page.label })}>
             <div
               className={cx(styles.screen, hint && styles.hint)}
               style={{ '--ratio': `${screen.width} / ${screen.height}` } as CSSProperties}
@@ -151,7 +151,7 @@ export function CaseScreenNavigator({ pages, site, label, note, badge }: CaseScr
                 if (e.target === e.currentTarget || (e.target as HTMLElement).tagName === 'IMG') setHint(true);
               }}
             >
-              <img key={screen.src} className={styles.image} src={screen.src} {...responsive(screen.src)} alt={`${site}, ${page.label} page (${mobile ? 'mobile' : 'desktop'}).`} decoding="async" />
+              <img key={screen.src} className={styles.image} src={screen.src} {...responsive(screen.src)} alt={tf(mobile ? '{site}, {page} page (mobile).' : '{site}, {page} page (desktop).', { site, page: page.label })} decoding="async" />
               {!mobile &&
                 page.hotspots.map(([x, y, w, h, target], i) => {
                   const to = byId.get(target);
@@ -183,7 +183,7 @@ export function CaseScreenNavigator({ pages, site, label, note, badge }: CaseScr
 
         </div>
 
-        <aside className={styles.notes} aria-live="polite">
+        <div className={styles.notes} role="note" aria-live="polite">
           <p className={styles.notesLabel}>{page.label}</p>
           {page.notes?.length ? (
             <>
@@ -197,7 +197,7 @@ export function CaseScreenNavigator({ pages, site, label, note, badge }: CaseScr
           ) : (
             <p className={styles.notesSource}>{mobile ? t('Designed at 320 pixels wide.') : t('Designed at 1440 pixels wide.')}</p>
           )}
-        </aside>
+        </div>
       </div>
       {note && <p className={styles.disclosure}>{note}</p>}
     </section>

@@ -6,8 +6,8 @@
 
 .head {
   display: grid;
-  gap: 28px;
-  margin-bottom: clamp(64px, calc(var(--cell) * 2), 96px);
+  gap: 1.75rem;
+  margin-bottom: clamp(4rem, calc(var(--cell) * 2), 6rem);
 }
 
 .heading {
@@ -26,8 +26,8 @@
 .stages {
   position: relative;
   display: grid;
-  gap: clamp(56px, calc(var(--cell) * 1.67), 88px);
-  padding: 8px 0 8px clamp(40px, calc(var(--cell) * 1.33), 64px);
+  gap: clamp(3.5rem, calc(var(--cell) * 1.67), 5.5rem);
+  padding: 0.5rem 0 0.5rem clamp(2.5rem, calc(var(--cell) * 1.33), 4rem);
 }
 
 .stages::before {
@@ -35,7 +35,7 @@
   position: absolute;
   top: 0;
   bottom: 0;
-  left: 6px;
+  left: 0.375rem;
   width: 1px;
   background: var(--color-red);
   transform-origin: top;
@@ -46,16 +46,16 @@
 .stage {
   position: relative;
   display: grid;
-  gap: 12px;
+  gap: 0.75rem;
 }
 
 /* Marker on the line, level with the number */
 .marker {
   position: absolute;
   top: 2px;
-  left: calc(-1 * clamp(40px, calc(var(--cell) * 1.33), 64px));
-  width: 13px;
-  height: 13px;
+  left: calc(-1 * clamp(2.5rem, calc(var(--cell) * 1.33), 4rem));
+  width: 0.8125rem;
+  height: 0.8125rem;
   border-radius: 50%;
   background: var(--color-white);
   border: 1px solid var(--color-red);
@@ -102,10 +102,10 @@
 
 .loop {
   position: absolute;
-  top: 16px;
+  top: 1rem;
   bottom: 0;
   left: -22px;
-  width: 28px;
+  width: 1.75rem;
   border: 1px dashed var(--color-red);
   border-right: 0;
   border-radius: 28px 0 0 28px;
@@ -124,8 +124,8 @@
     position: absolute;
     top: -1px;
     left: -1px;
-    width: 7px;
-    height: 7px;
+    width: 0.4375rem;
+    height: 0.4375rem;
     border-radius: 50%;
     background: var(--color-red);
     offset-path: var(--loop-path);
@@ -163,7 +163,7 @@
 
 @media (max-width: 599px) {
   .stages {
-    padding-left: 32px;
+    padding-left: 2rem;
   }
 
   .marker {
@@ -210,7 +210,7 @@
 /* Product / Brand: two pills on the narrow axis, under the heading; the chosen one fills red */
 .switch {
   display: flex;
-  gap: 8px;
+  gap: 0.5rem;
   width: 100%;
   max-width: var(--measure-narrow);
 }
@@ -230,7 +230,7 @@
   @keyframes swapIn {
     from {
       opacity: 0;
-      translate: 0 10px;
+      translate: 0 0.625rem;
     }
   }
 }

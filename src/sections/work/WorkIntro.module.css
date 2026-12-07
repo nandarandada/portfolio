@@ -17,7 +17,7 @@
 @media (max-width: 1023px) {
   .inner {
     display: block;
-    padding-top: 160px;
+    padding-top: 10rem;
     padding-bottom: calc(var(--cell) * 2);
   }
 
@@ -25,18 +25,28 @@
 
 @media (max-width: 599px) {
   .inner {
-    padding-top: 128px;
+    padding-top: 8rem;
   }
 }
 
 /* The filter: its own row under the headline, above the red ruler */
 .filterRow {
   grid-column: 1 / -1;
-  margin-top: clamp(40px, calc(var(--cell) * 1.2), 64px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-top: clamp(2.5rem, calc(var(--cell) * 1.2), 4rem);
+}
+
+/* the pause switch for the thumbnails: the filter's row, at its far end */
+.motion {
+  color: var(--color-white);
 }
 
 @media (max-width: 1023px) {
   .filterRow {
-    margin-top: 40px;
+    margin-top: 2.5rem;
   }
 }

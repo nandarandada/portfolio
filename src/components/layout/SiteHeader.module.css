@@ -10,26 +10,26 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
-  padding-top: 44px;
+  gap: 1.5rem;
+  padding-top: 2.75rem;
 }
 
 .home {
   display: block;
   /* a taller touch area than the 26px-high wordmark, without moving it */
-  padding-block: 10px;
+  padding-block: 0.625rem;
   margin-block: -10px;
   color: inherit;
 }
 
 .wordmark {
-  width: 150px;
+  width: 9.375rem;
   height: auto;
 }
 
 .nav {
   display: flex;
-  gap: 30px;
+  gap: 1.875rem;
   font-family: var(--font-ui);
   font-size: var(--fs-ui);
   font-weight: 500;
@@ -68,15 +68,15 @@
 
 @media (max-width: 599px) {
   .inner {
-    padding-top: 28px;
+    padding-top: 1.75rem;
   }
 
   .wordmark {
-    width: 112px;
+    width: 7rem;
   }
 
   .nav {
-    gap: 20px;
+    gap: 1.25rem;
     font-size: var(--fs-small);
   }
 }

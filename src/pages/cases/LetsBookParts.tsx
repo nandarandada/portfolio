@@ -7,7 +7,7 @@ import { CaseScrollShot } from '../../components/case/CaseScrollShot';
 import { MapViewer } from './GreatPetCareParts';
 import styles from './LetsBookCase.module.css';
 import tabStyles from '../../components/primitives/Tabs.module.css';
-import { t } from '../../i18n/translate';
+import { t, tf } from '../../i18n/translate';
 import { responsive } from '../../components/primitives/responsive';
 
 const cx = (...names: Array<string | false | undefined>) => names.filter(Boolean).join(' ');
@@ -67,7 +67,7 @@ export function BoardFrame({ doc, original, tone = 'paper' }: { doc: CaseDoc; or
   const orig = useViewer();
   return (
     <figure className={cx(styles.board, tone === 'dark' && styles.boardDark)}>
-      <button ref={en.opener} type="button" className={styles.boardOpen} onClick={() => en.setOpen(true)} aria-label={`Explore ${doc.title}, in English: zoom and move around`}>
+      <button ref={en.opener} type="button" className={styles.boardOpen} onClick={() => en.setOpen(true)} aria-label={tf('Explore {title}, in English: zoom and move around', { title: doc.title })}>
         <img src={doc.src} alt={doc.alt} width={doc.width} height={doc.height} loading="lazy" decoding="async" />
         <span className={styles.boardLabel} aria-hidden="true">
           <ZoomIcon />

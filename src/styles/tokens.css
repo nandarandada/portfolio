@@ -58,15 +58,15 @@
 
   /* Spacing — the rhythm used inside panels and captions on the grid */
   --space-2xs: 4px;
-  --space-xs: 8px;
-  --space-sm: 12px;
-  --space-md: 16px; /* text inset from grid lines */
-  --space-lg: 20px; /* image → caption */
-  --space-xl: 24px;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem; /* text inset from grid lines */
+  --space-lg: 1.25rem; /* image → caption */
+  --space-xl: 1.5rem;
 
   /* Layout */
-  --container: 1050px; /* 115px margins at 1280px */
-  --gutter: 16px;
+  --container: 65.625rem; /* 115px margins at 1280px */
+  --gutter: 1rem;
   --measure-narrow: 16rem; /* the editorial body column (≈255px in Figma) */
   /* Serif statements: 11.6 × their size (464px at 40px, Figma ≈461px), so a statement keeps the
      same line breaks at every width and always overhangs the narrow body column on both sides.
@@ -77,7 +77,7 @@
   /* Where a heading starts: a short lead to the left of the narrow body column (Figma: 75–98px at
      1280), so the heading sits near the centre, not far out to the left. Percentages resolve
      against the heading's parent, which is always centred on the page. */
-  --heading-lead: clamp(40px, 6.25vw, 80px);
+  --heading-lead: clamp(2.5rem, 6.25vw, 5rem);
   --heading-start: max(0px, calc(50% - var(--measure-narrow) / 2 - var(--heading-lead)));
 
   /* Editorial grid — 28 columns across the viewport at desktop (51.4px cells at 1440px), the
@@ -85,7 +85,7 @@
      (container query units), so every grid region on the page shares one rhythm. */
   --grid-cols: 28;
   /* Minimum space between any text and the grid (rule: text never on or next to the grid) */
-  --grid-gap: 24px;
+  --grid-gap: 1.5rem;
 
   /* Motion */
   --ease-out: cubic-bezier(0.19, 0.8, 0.22, 1);

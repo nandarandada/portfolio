@@ -4,8 +4,8 @@
   display: grid;
   justify-items: center;
   width: 100%;
-  margin-top: clamp(32px, 6vw, 72px);
-  gap: clamp(40px, calc(var(--cell) * 1.5), 72px);
+  margin-top: clamp(2rem, 6vw, 4.5rem);
+  gap: clamp(2.5rem, calc(var(--cell) * 1.5), 4.5rem);
 }
 
 .heading {
@@ -24,7 +24,7 @@
 
 .areas {
   display: grid;
-  gap: clamp(20px, 3vw, 40px);
+  gap: clamp(1.25rem, 3vw, 2.5rem);
   width: 100%;
 }
 
@@ -33,12 +33,12 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--measure-narrow) minmax(0, 1fr);
   align-items: center;
-  column-gap: clamp(24px, 4vw, 56px);
+  column-gap: clamp(1.5rem, 4vw, 3.5rem);
 }
 
 .study {
   grid-row: 1;
-  width: clamp(104px, 11vw, 148px);
+  width: clamp(6.5rem, 11vw, 9.25rem);
 }
 
 .area[data-side='left'] .study {
@@ -55,7 +55,7 @@
   grid-row: 1;
   grid-column: 2;
   display: grid;
-  gap: 6px;
+  gap: 0.375rem;
 }
 
 .number {
@@ -87,20 +87,20 @@
   }
 
   .areas {
-    gap: 28px;
+    gap: 1.75rem;
   }
 
   .area {
-    grid-template-columns: 84px minmax(0, 1fr);
+    grid-template-columns: 5.25rem minmax(0, 1fr);
     align-items: start;
-    column-gap: 16px;
+    column-gap: 1rem;
     max-width: 22rem;
   }
 
   .area[data-side] .study {
     grid-column: 1;
     justify-self: start;
-    width: 84px;
+    width: 5.25rem;
   }
 
   .text {

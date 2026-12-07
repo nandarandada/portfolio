@@ -32,12 +32,12 @@
 /* ── 01 Hero: the home page on desktop and phone, one composed image ── */
 
 .stage {
-  padding-top: clamp(112px, 11vw, 168px);
-  margin-bottom: clamp(72px, 9vw, 128px);
+  padding-top: clamp(7rem, 11vw, 10.5rem);
+  margin-bottom: clamp(4.5rem, 9vw, 8rem);
 }
 
 .heroScreens {
-  width: min(100% - 2 * var(--gutter), 1120px);
+  width: min(100% - 2 * var(--gutter), 70rem);
   margin-inline: auto;
 }
 
@@ -49,8 +49,8 @@
 .live {
   display: grid;
   justify-items: start;
-  gap: 6px;
-  margin-top: clamp(4px, 1vw, 12px);
+  gap: 0.375rem;
+  margin-top: clamp(4px, 1vw, 0.75rem);
   font-family: var(--font-ui);
   letter-spacing: var(--tracking-body);
 }
@@ -79,7 +79,7 @@
 /* two lines on desktop: “Making a complex / purchase feel simpler.” */
 /* the lead after the hero, as on Arctic Arena: headline in the project's accent */
 .lead {
-  margin-top: clamp(72px, 9vw, 128px);
+  margin-top: clamp(4.5rem, 9vw, 8rem);
 }
 
 .headline {
@@ -91,19 +91,19 @@
 .audiences {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(40px, 5vw, 80px) clamp(24px, 4vw, 64px);
+  gap: clamp(2.5rem, 5vw, 5rem) clamp(1.5rem, 4vw, 4rem);
   align-items: start;
 }
 
 .audience:nth-child(2) {
-  margin-top: clamp(48px, 9vw, 160px);
+  margin-top: clamp(3rem, 9vw, 10rem);
 }
 
 .audienceText {
   display: grid;
-  gap: 10px;
+  gap: 0.625rem;
   max-width: 28rem;
-  margin-top: clamp(20px, 2.4vw, 32px);
+  margin-top: clamp(1.25rem, 2.4vw, 2rem);
   font-family: var(--font-body);
   font-size: var(--fs-body);
   line-height: var(--lh-body);
@@ -118,8 +118,8 @@
 }
 
 .story {
-  margin: 8px 0 0;
-  padding-left: 16px;
+  margin: 0.5rem 0 0;
+  padding-left: 1rem;
   border-left: 2px solid var(--case-line);
   font-style: italic;
   opacity: var(--opacity-soft);
@@ -129,18 +129,18 @@
 
 /* the strategy chapter runs tighter than the others: three rows and a journey */
 .tight {
-  gap: clamp(48px, 6vw, 96px);
+  gap: clamp(3rem, 6vw, 6rem);
 }
 
 .decisionRows {
   display: grid;
-  gap: clamp(48px, 6vw, 96px);
+  gap: clamp(3rem, 6vw, 6rem);
 }
 
 .decisionRow {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: clamp(28px, 5vw, 88px);
+  gap: clamp(1.75rem, 5vw, 5.5rem);
   align-items: center;
 }
 
@@ -160,7 +160,7 @@
 
 .decisionText {
   display: grid;
-  gap: 12px;
+  gap: 0.75rem;
   max-width: 24rem;
   font-family: var(--font-body);
   font-size: var(--fs-body);
@@ -194,7 +194,7 @@
 
 /* the sitemap reads on white, like the documentation it comes from */
 .sheet {
-  padding: clamp(24px, 4vw, 48px);
+  padding: clamp(1.5rem, 4vw, 3rem);
   background: var(--color-white);
   color: var(--color-ink);
   border-radius: clamp(6px, 0.8vw, 10px);
@@ -202,8 +202,8 @@
 
 .journey {
   display: grid;
-  gap: 16px;
-  width: min(100%, 960px);
+  gap: 1rem;
+  width: min(100%, 60rem);
   margin-inline: auto;
 }
 
@@ -228,14 +228,14 @@
 .block,
 .comparison,
 .styleGuide {
-  padding: clamp(24px, 4vw, 56px) clamp(16px, 4vw, 56px);
+  padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1rem, 4vw, 3.5rem);
 }
 
 .comparisonHead {
   display: grid;
-  gap: 8px;
+  gap: 0.5rem;
   max-width: 34rem;
-  margin: 0 auto clamp(28px, 4vw, 48px);
+  margin: 0 auto clamp(1.75rem, 4vw, 3rem);
   font-family: var(--font-body);
   font-size: var(--fs-body);
   line-height: var(--lh-body);
@@ -257,19 +257,19 @@
 .options {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(20px, 3vw, 48px);
+  gap: clamp(1.25rem, 3vw, 3rem);
   align-items: start;
 }
 
 .option {
   display: grid;
-  gap: 12px;
+  gap: 0.75rem;
 }
 
 .optionLabel {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 0.625rem;
   font-family: var(--font-ui);
   font-size: var(--fs-meta);
   font-weight: 600;
@@ -285,7 +285,7 @@
 .preferredTag {
   /* the negative margin keeps both labels the same height, so the two images start level */
   margin-block: -4px;
-  padding: 3px 10px;
+  padding: 3px 0.625rem;
   border-radius: 999px;
   background: var(--case-accent);
   color: var(--case-on-accent);
@@ -305,10 +305,10 @@
 
 .finding {
   display: flex;
-  gap: 12px;
+  gap: 0.75rem;
   align-items: baseline;
   max-width: 34rem;
-  margin: clamp(28px, 4vw, 48px) auto 0;
+  margin: clamp(1.75rem, 4vw, 3rem) auto 0;
   font-family: var(--font-body);
   font-size: var(--fs-body);
   line-height: var(--lh-body);
@@ -317,8 +317,8 @@
 
 .findingMark {
   flex-shrink: 0;
-  width: 10px;
-  height: 10px;
+  width: 0.625rem;
+  height: 0.625rem;
   border-radius: 50%;
   background: var(--case-accent);
   box-shadow: 0 0 0 2px var(--case-base);
@@ -329,23 +329,23 @@
 
 /* the kits band runs edge to edge between the chapter's blocks */
 .bleed {
-  margin-block: clamp(72px, 9vw, 144px);
+  margin-block: clamp(4.5rem, 9vw, 9rem);
 }
 
 .compare {
-  width: min(100%, 960px);
+  width: min(100%, 60rem);
   margin-inline: auto;
 }
 
 .galleryWide {
-  width: min(100%, 1120px);
+  width: min(100%, 70rem);
   margin-inline: auto;
 }
 
 .pair {
   display: grid;
   grid-template-columns: minmax(0, 8fr) minmax(0, 3fr);
-  gap: clamp(20px, 4vw, 64px);
+  gap: clamp(1.25rem, 4vw, 4rem);
   align-items: end;
 }
 
@@ -354,11 +354,11 @@
 }
 
 .pairPhone {
-  margin-bottom: clamp(24px, 6vw, 96px);
+  margin-bottom: clamp(1.5rem, 6vw, 6rem);
 }
 
 .detail {
-  width: min(100%, 860px);
+  width: min(100%, 53.75rem);
   margin-inline: auto;
 }
 
@@ -367,12 +367,12 @@
 .styleGuide {
   display: grid;
   grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
-  gap: clamp(32px, 5vw, 80px);
+  gap: clamp(2rem, 5vw, 5rem);
   align-items: center;
 }
 
 .backLink {
-  margin-top: clamp(16px, 2vw, 28px);
+  margin-top: clamp(1rem, 2vw, 1.75rem);
   font-family: var(--font-ui);
   font-size: var(--fs-body);
   font-weight: 600;
@@ -420,6 +420,6 @@
 
 /* the shared credits block, at the width every case gives it */
 .credits {
-  width: min(100%, 880px);
+  width: min(100%, 55rem);
   margin-inline: auto;
 }

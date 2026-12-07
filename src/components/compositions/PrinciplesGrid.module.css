@@ -1,19 +1,19 @@
 .grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(40px, calc(var(--cell) * 1.33), 64px) clamp(24px, calc(var(--cell) * 1), 48px);
+  gap: clamp(2.5rem, calc(var(--cell) * 1.33), 4rem) clamp(1.5rem, calc(var(--cell) * 1), 3rem);
 }
 
 .item {
   display: grid;
   align-content: start;
-  gap: 12px;
+  gap: 0.75rem;
 }
 
 .ring {
-  width: 16px;
-  height: 16px;
-  margin-bottom: 12px;
+  width: 1rem;
+  height: 1rem;
+  margin-bottom: 0.75rem;
   border: 1.5px solid var(--color-red);
   border-radius: 50%;
 }

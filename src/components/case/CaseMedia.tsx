@@ -41,17 +41,21 @@ export function CasePlaceholder({ media, ratio }: { media: CaseMedia; ratio?: st
 /**
  * Muted, looping screen recording. It plays only while visible, and never on its own when
  * reduced motion is preferred (the viewer gets the poster and the native controls instead).
+ * A pause button stays in the corner, so the loop can be stopped without the system setting
+ * (WCAG 2.2.2); once paused, it stays paused until played again.
  */
 function CaseVideo({ media }: { media: CaseMedia }) {
   const ref = useRef<HTMLVideoElement>(null);
   const reduced = useReducedMotion();
+  const [stopped, setStopped] = useState(false);
+  const stoppedRef = useRef(false);
 
   useEffect(() => {
     const video = ref.current;
     if (!video || reduced) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) video.play().catch(() => undefined);
+        if (entry.isIntersecting && !stoppedRef.current) video.play().catch(() => undefined);
         else video.pause();
       },
       { threshold: 0.3 },
@@ -60,19 +64,45 @@ function CaseVideo({ media }: { media: CaseMedia }) {
     return () => observer.disconnect();
   }, [reduced]);
 
+  const toggle = () => {
+    const video = ref.current;
+    if (!video) return;
+    const next = !stoppedRef.current;
+    stoppedRef.current = next;
+    setStopped(next);
+    if (next) video.pause();
+    else video.play().catch(() => undefined);
+  };
+
   return (
-    <video
-      ref={ref}
-      className={styles.asset}
-      src={media.src}
-      poster={media.poster}
-      muted
-      loop
-      playsInline
-      preload={reduced ? 'none' : 'metadata'}
-      controls={reduced}
-      aria-label={media.alt}
-    />
+    <>
+      <video
+        ref={ref}
+        className={styles.asset}
+        src={media.src}
+        poster={media.poster}
+        muted
+        loop
+        playsInline
+        preload={reduced ? 'none' : 'metadata'}
+        controls={reduced}
+        aria-label={media.alt}
+      />
+      {!reduced && (
+        <button type="button" className={styles.videoToggle} onClick={toggle} aria-label={stopped ? t('Play video') : t('Pause video')}>
+          <PlayPauseIcon playing={!stopped} />
+        </button>
+      )}
+    </>
+  );
+}
+
+/** Pause bars while playing, a play triangle while paused. */
+export function PlayPauseIcon({ playing }: { playing: boolean }) {
+  return (
+    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+      {playing ? <path d="M4.5 3v10M11.5 3v10" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /> : <path d="M5 2.8v10.4L13.2 8z" fill="currentColor" />}
+    </svg>
   );
 }
 

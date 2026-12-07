@@ -225,10 +225,10 @@ export function GreatPetLivingCase() {
             </section>
 
             {/* how the screens on this page differ from the design file, after the work itself */}
-            <aside className={cx(styles.text, styles.note)} aria-label={screensNote.label}>
+            <div className={cx(styles.text, styles.note)} role="note" aria-label={screensNote.label}>
               <p className={styles.label}>{screensNote.label}</p>
               <p>{screensNote.text}</p>
-            </aside>
+            </div>
           </Container>
         </CaseSection>
 

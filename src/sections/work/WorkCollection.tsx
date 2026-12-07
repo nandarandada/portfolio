@@ -94,6 +94,9 @@ function BandGrid({ band, onDark = false }: { band: Band; onDark?: boolean }) {
 }
 
 /**
+ * Only the first section is named (by the collection's hidden heading): the later ones continue
+ * the same list, so they are not separate landmarks.
+ *
  * The collection opens in black, continuing the dark intro: every band up to and including the
  * first pause sits on one dark textured section (captions directly on the texture).
  * After that, light bands run together on the paper grid, and each later pause interrupts them
@@ -114,14 +117,14 @@ export function WorkCollection({ projects, label }: { projects: Project[]; label
       <GridSection
         key="opening"
         tone="dark"
-        label={label}
+        labelledBy="work-collection-title"
         rowsAbove={3}
         rowsBelow={4}
         // left margin: the first feature's caption sits on the right, its image starts on the left
         grids={[{ region: { left: 0, top: 3, width: 3, height: 8 }, hideBelow: 'desktop', fitMargin: true }]}
       >
         {/* the collection's heading, for screen readers: the project titles under it are h3 */}
-        <h2 className="visually-hidden">{label}</h2>
+        <h2 id="work-collection-title" className="visually-hidden">{label}</h2>
         <div className={styles.stack}>
           {opening.map((band, k) => (
             <BandGrid key={k} band={band} onDark />
@@ -135,7 +138,7 @@ export function WorkCollection({ projects, label }: { projects: Project[]; label
     if (!light.length) return;
     const group = light;
     chunks.push(
-      <GridSection key={`light-${chunks.length}`} label={label} rowsAbove={4} rowsBelow={4}>
+      <GridSection key={`light-${chunks.length}`} rowsAbove={4} rowsBelow={4}>
         <div className={styles.stack}>
           {group.map((band, k) => (
             <BandGrid key={k} band={band} />
@@ -153,7 +156,6 @@ export function WorkCollection({ projects, label }: { projects: Project[]; label
         <GridSection
           key={`pause-${k}`}
           tone="dark"
-          label={label}
           rowsAbove={4}
           rowsBelow={4}
           grids={[{ region: { right: 0, top: 3, width: 3, height: 8 }, hideBelow: 'desktop', fitMargin: true }]}

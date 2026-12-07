@@ -3,6 +3,8 @@ import { useInView } from '../../motion/useInView';
 import peopleTechnology from '../../content/cases/art/appose-people-technology.svg?raw';
 import types from '../../content/cases/art/appose-types.svg?raw';
 import styles from './ApposeArt.module.css';
+import { t } from '../../i18n/translate';
+import { unlabelSvg } from '../../components/case/unlabelSvg';
 
 /*
  * Appose's diagrams, live: the symbol's construction, People + Technology, and People, Company,
@@ -52,15 +54,16 @@ export function ApposeConstruction({ label }: { label: string }) {
   );
 }
 
-function Live({ svg, className }: { svg: string; className: string }) {
+/** The guidelines' SVG, inline so it can animate; its description is given here, in the page's language. */
+function Live({ svg, className, label }: { svg: string; className: string; label: string }) {
   const [ref, inView] = useInView<HTMLDivElement>({ threshold: 0.3 });
-  return <div ref={ref} className={className} data-inview={inView} dangerouslySetInnerHTML={{ __html: svg }} />;
+  return <div ref={ref} className={className} data-inview={inView} role="img" aria-label={t(label)} dangerouslySetInnerHTML={{ __html: unlabelSvg(svg) }} />;
 }
 
 export function ApposePeopleTechnology() {
-  return <Live svg={peopleTechnology} className={styles.venn} />;
+  return <Live svg={peopleTechnology} className={styles.venn} label="People and Technology: a pink circle and a blue circle overlap, and where they meet is purple." />;
 }
 
 export function ApposeTypes() {
-  return <Live svg={types} className={styles.types} />;
+  return <Live svg={types} className={styles.types} label="People, Company and Industry: three circular symbols connected by dashed lines." />;
 }

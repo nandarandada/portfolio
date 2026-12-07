@@ -41,7 +41,8 @@ type TextRevealProps = {
  * Masked, line-based reveal for large statements.
  * Lines are measured from the real layout, so they follow the font, the width
  * and the breakpoint; they are re-measured when the element's width changes.
- * Screen readers get the whole sentence through aria-label.
+ * Screen readers get the whole sentence from a visually hidden copy (an aria-label is ignored on
+ * a paragraph, so it can't carry the text).
  * Use it for headlines and statements, not for long body copy.
  */
 export function TextReveal({ as: Tag = 'p', text, className, id, delay = 0 }: TextRevealProps) {
@@ -117,10 +118,12 @@ export function TextReveal({ as: Tag = 'p', text, className, id, delay = 0 }: Te
       ref={ref}
       id={id}
       className={className}
-      aria-label={plain(text).replace(/\n/g, ' ')}
+      // the lines already keep the last word company (see above), so useNoWidows leaves them alone
+      data-widows="allow"
       data-inview={inView && lines !== null}
       style={{ '--delay': `${delay}ms` } as CSSProperties}
     >
+      <span className="visually-hidden">{plain(text).replace(/\n/g, ' ')}</span>
       {lines
         ? lines.map((line, i) => (
             <span key={`${i}-${line}`} className={styles.line} aria-hidden="true">

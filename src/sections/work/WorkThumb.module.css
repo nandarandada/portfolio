@@ -8,6 +8,13 @@
   place-items: center;
 }
 
+/* paused by the visitor: every animation inside (the thumbnail's own and an inline SVG's) holds */
+.thumb[data-paused] *,
+.thumb[data-paused] *::before,
+.thumb[data-paused] *::after {
+  animation-play-state: paused !important;
+}
+
 /* ── Brand: the Arctic Arena key art, cropped to the slot from its centre ── */
 .art {
   position: absolute;
@@ -27,7 +34,7 @@
 
 /* ── Brand: one animated logo (the SVG carries its own motion) ── */
 .logo {
-  width: min(72%, 560px);
+  width: min(72%, 35rem);
   height: auto;
   max-height: 60%;
   object-fit: contain;
@@ -102,14 +109,14 @@
 .chrome {
   flex: none;
   display: flex;
-  gap: 6px;
-  padding: 9px 12px;
+  gap: 0.375rem;
+  padding: 0.5625rem 0.75rem;
   background: #ececec;
 }
 
 .chrome span {
-  width: 8px;
-  height: 8px;
+  width: 0.5rem;
+  height: 0.5rem;
   border-radius: 50%;
   background: #c9c9c9;
 }
@@ -119,7 +126,7 @@
   top: 7%;
   bottom: 0;
   left: 50%;
-  width: min(46%, 300px);
+  width: min(46%, 18.75rem);
   translate: -50% 0;
   display: flex;
   border: 6px solid #0b0b0b;

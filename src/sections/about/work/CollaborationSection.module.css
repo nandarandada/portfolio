@@ -1,6 +1,6 @@
 .stack {
   display: grid;
-  gap: 32px;
+  gap: 2rem;
   max-width: 36rem;
   margin-inline: auto;
 }
@@ -59,7 +59,7 @@
   --fig-w: min(52rem, 66vw, calc(100vw - 2 * var(--gutter)));
   width: var(--fig-w);
   max-width: none;
-  margin: clamp(24px, 4vw, 48px) 0 0 calc(50% - var(--fig-w) / 2);
+  margin: clamp(1.5rem, 4vw, 3rem) 0 0 calc(50% - var(--fig-w) / 2);
 }
 
 .art {
@@ -141,8 +141,8 @@
   /* names in one column at their full width; what each brings wraps beside it if it must */
   grid-template-columns: max-content minmax(0, 1fr);
   align-items: baseline;
-  gap: 10px 12px;
-  margin-top: 28px;
+  gap: 0.625rem 0.75rem;
+  margin-top: 1.75rem;
 }
 
 .legend li {

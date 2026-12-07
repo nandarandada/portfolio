@@ -3,7 +3,7 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  margin-top: clamp(64px, calc(var(--cell) * 3.2), 150px);
+  margin-top: clamp(4rem, calc(var(--cell) * 3.2), 9.375rem);
 }
 
 .narrow {
@@ -21,7 +21,7 @@
 
 .splitMain {
   display: grid;
-  gap: 32px;
+  gap: 2rem;
 }
 
 .copy {
@@ -30,20 +30,20 @@
 
 .intro {
   display: grid;
-  gap: 32px;
+  gap: 2rem;
   max-width: 36rem;
-  margin-bottom: clamp(48px, calc(var(--cell) * 1.73), 80px);
+  margin-bottom: clamp(3rem, calc(var(--cell) * 1.73), 5rem);
 }
 
 .closing {
   max-width: 34rem;
-  margin-top: clamp(48px, calc(var(--cell) * 1.73), 80px);
+  margin-top: clamp(3rem, calc(var(--cell) * 1.73), 5rem);
 }
 
 @media (max-width: 899px) {
   .split {
     grid-template-columns: 1fr;
-    gap: 48px;
+    gap: 3rem;
   }
 }
 
@@ -60,7 +60,7 @@
 /* World map (Figma Frame 512 at 1280: heading 46px from the top, map 218px from the top,
    spanning the full width and bleeding at both edges) */
 .mapSection {
-  padding-bottom: clamp(48px, 6vw, 96px);
+  padding-bottom: clamp(3rem, 6vw, 6rem);
 }
 
 /* "From Photoshop to product strategy": the block sits centred on the page, but the
@@ -68,7 +68,7 @@
 .photoshop {
   display: grid;
   justify-items: center;
-  gap: clamp(40px, calc(var(--cell) * 1.87), 72px);
+  gap: clamp(2.5rem, calc(var(--cell) * 1.87), 4.5rem);
   width: 100%;
   text-align: left;
 }
@@ -81,7 +81,7 @@
 .photoshopMedia {
   flex: 0 0 100%;
   width: 100%;
-  margin-top: clamp(56px, calc(var(--cell) * 1.87), 88px);
+  margin-top: clamp(3.5rem, calc(var(--cell) * 1.87), 5.5rem);
 }
 
 /* The row stays full width (so the heading keeps its own line); the photo inside is capped */
@@ -169,7 +169,7 @@
 /* Less space above the keyword carousel at the top of "From Photoshop to product strategy"
    (doubled class so it wins over the section's own spacing) */
 .evolutionSection.evolutionSection {
-  padding-top: clamp(40px, calc(var(--cell) * 1.2), 64px);
+  padding-top: clamp(2.5rem, calc(var(--cell) * 1.2), 4rem);
 }
 
 /* Alignment rule (all pages): heading and narrow body centred on one axis, both left-aligned */
@@ -190,7 +190,7 @@
   max-width: none;
   justify-items: start;
   /* ending sections only: a shorter lead, so the title sits further right, nearer the centre */
-  --heading-lead: clamp(16px, 2.5vw, 32px);
+  --heading-lead: clamp(1rem, 2.5vw, 2rem);
   --heading-start: max(0px, calc(50% - var(--measure-narrow) / 2 - var(--heading-lead)));
 }
 

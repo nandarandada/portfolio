@@ -59,8 +59,9 @@ export function LegalPage({ kind }: { kind: 'imprint' | 'privacy' }) {
   usePageTitle(text.title);
   return (
     <>
-      {/* the title on a dark band, as every page opens, so the header stays readable */}
-      <Section tone="dark" spacing="none" className={styles.head} aria-labelledby="legal-title">
+      {/* the title on a dark band, as every page opens, so the header stays readable (the text
+          section below is the one named by the title) */}
+      <Section tone="dark" spacing="none" className={styles.head}>
         <Container>
           <DisplayHeading as="h1" id="legal-title" className={styles.title}>
             {text.title}

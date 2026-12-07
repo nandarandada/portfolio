@@ -7,6 +7,10 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  /* Large screens (4K): the grid grows with the window, so from 1600px wide the type and every
+     rem-based size grow with it (1vw = 16px at 1600), and the page keeps the proportions it has
+     at 1600 instead of spreading out. Below that, and with a larger browser font, 100% wins. */
+  font-size: max(100%, 1vw);
 }
 
 body {
@@ -95,15 +99,15 @@ a {
 
 .skip-link {
   position: absolute;
-  left: 16px;
+  left: 1rem;
   top: -100px;
   z-index: 100;
-  padding: 8px 12px;
+  padding: 0.5rem 0.75rem;
   background: var(--color-white);
   color: var(--color-ink);
   font-family: var(--font-ui);
 }
 
 .skip-link:focus {
-  top: 16px;
+  top: 1rem;
 }

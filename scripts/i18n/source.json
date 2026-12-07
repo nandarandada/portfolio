@@ -2929,6 +2929,24 @@
   "Some companies need only one or two levels: the structure must stay simple when it is shallow.",
   "Product Development",
   "Customer Support",
-  "Human Resources"
+  "Human Resources",
+  "{page}, mobile screen. Scroll to see the whole page.",
+  "{page}, desktop screen. Scroll to see the whole page.",
+  "{site}, {page} page (mobile).",
+  "{site}, {page} page (desktop).",
+  "Explore {title}: zoom and move around",
+  "Explore {title}, in English: zoom and move around",
+  "{title}. Drag or use the arrow keys to move; plus and minus to zoom; 0 to fit.",
+  "Supporting colours: {list}.",
+  "Contrast check of the old component",
+  "Main colours: {list}",
+  "Placeholder: {name}",
+  "Image placeholder",
+  "People and Technology: a pink circle and a blue circle overlap, and where they meet is purple.",
+  "People, Company and Industry: three circular symbols connected by dashed lines.",
+  "Pause video",
+  "Play video",
+  "Pause animations",
+  "Play animations"
  ]
 }

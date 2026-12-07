@@ -3,6 +3,7 @@ import type { ThumbElement, WorkThumb as Thumb } from '../../content/projects';
 import { CaseHeroArt } from '../../components/case/CaseHeroArt';
 import styles from './WorkThumb.module.css';
 import { responsive } from '../../components/primitives/responsive';
+import { useMotionPaused } from '../../motion/motionPause';
 
 const cx = (...names: Array<string | false | undefined>) => names.filter(Boolean).join(' ');
 
@@ -312,13 +313,23 @@ function LogoSequence({ thumb, on, every = 2600, wide = false }: { thumb: Extrac
  */
 export function WorkThumb({ thumb, pace, wide = false }: { thumb: Thumb; pace?: number; /** a wide slot (the FROSA film): a scene shows whole, not framed */ wide?: boolean }) {
   const frame = thumb.kind === 'scene' && !wide ? thumb.frame : undefined;
-  const [ref, on] = useOnScreen<HTMLDivElement>();
+  const [ref, visible] = useOnScreen<HTMLDivElement>();
+  // paused (the visitor's switch): the CSS motion freezes where it is and the timed loops stop
+  const paused = useMotionPaused();
+  const on = visible && !paused;
   return (
-    <div ref={ref} className={styles.thumb} style={{ background: thumb.background }} data-on={on ? 'true' : undefined} data-wide={wide ? 'true' : undefined}>
+    <div
+      ref={ref}
+      className={styles.thumb}
+      style={{ background: thumb.background }}
+      data-on={visible ? 'true' : undefined}
+      data-paused={paused ? 'true' : undefined}
+      data-wide={wide ? 'true' : undefined}
+    >
       {thumb.kind === 'arctic-art' && <ArcticLoop alt={thumb.alt} background={thumb.background} on={on} />}
       {thumb.kind === 'logo' && <LogoLoop src={thumb.src} alt={thumb.alt} on={on} every={wide ? 60000 : 6000} slow={wide ? 1.8 : 1} />}
       {thumb.kind === 'logos' && <LogoSequence thumb={thumb} on={on} every={wide ? 2500 : 2600} wide={wide} />}
-      {thumb.kind === 'page' && <ScrollingPage thumb={thumb} on={on} pace={pace} />}
+      {thumb.kind === 'page' && <ScrollingPage thumb={thumb} on={visible} pace={pace} />}
       {thumb.kind === 'scene' && (
         <img
           src={thumb.src} {...responsive(thumb.src)}

@@ -2,7 +2,7 @@
 .filter {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 0.5rem;
 }
 
 .option {
@@ -14,5 +14,6 @@
 .count {
   font-size: var(--fs-small);
   font-variant-numeric: tabular-nums;
-  opacity: 0.6;
+  /* quiet, but still 4.5:1 on the red of the active pill */
+  opacity: 0.8;
 }
