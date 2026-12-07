@@ -1,7 +1,8 @@
 /**
  * Imprint (Impressum, § 5 DDG) and privacy policy (Datenschutzerklärung, GDPR).
  *
- * Written from what the site actually does (checked 2026-12-03): no cookies, no analytics or
+ * Written from what the site actually does (checked 2026-12-03; hosting on Cloudflare added 2026-12-07,
+ * its EU–US Data Privacy Framework compliance taken from Cloudflare's privacy policy): no cookies, no analytics or
  * tracking, no embeds, fonts served from the site itself, the only browser storage is the scroll
  * position in sessionStorage, the demo email fields in two case studies send nothing, and email
  * goes to a Gmail address. Update the text if any of that changes.
@@ -89,6 +90,7 @@ export const privacy: Record<'de' | 'en', LegalText> = {
         paragraphs: [
           ['Diese Website wird gehostet bei: ', { field: 'host' }, '.'],
           'Beim Aufruf einer Seite übermittelt Ihr Browser technisch notwendige Daten an den Server: IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Referrer, Browser und Betriebssystem. Der Hosting-Anbieter speichert sie in Logfiles, um die Website sicher und stabil auszuliefern. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einem sicheren Betrieb). Die Daten werden nicht mit anderen Daten zusammengeführt.',
+          'Der Hosting-Anbieter Cloudflare, Inc. hat seinen Sitz in den USA; die Daten können daher auch in den USA verarbeitet werden. Die Übermittlung stützt sich auf den Angemessenheitsbeschluss der EU-Kommission zum EU-US Data Privacy Framework (Art. 45 DSGVO), nach dem Cloudflare zertifiziert ist.',
         ],
       },
       {
@@ -135,6 +137,7 @@ export const privacy: Record<'de' | 'en', LegalText> = {
         paragraphs: [
           ['This website is hosted by: ', { field: 'host' }, '.'],
           'When you open a page, your browser sends technically necessary data to the server: IP address, date and time, the page requested, referrer, browser and operating system. The hosting provider keeps them in log files to deliver the site securely and reliably. The legal basis is Art. 6(1)(f) GDPR (a legitimate interest in secure operation). The data is not combined with other data.',
+          'The hosting provider, Cloudflare, Inc., is based in the USA, so the data may also be processed there. The transfer relies on the EU Commission’s adequacy decision for the EU–US Data Privacy Framework (Art. 45 GDPR), under which Cloudflare is certified.',
         ],
       },
       { title: 'Fonts', paragraphs: ['All fonts are loaded from this website itself. There is no connection to Google Fonts or any other font service.'] },
