@@ -25,7 +25,7 @@ export const legalDetails = {
   /** VAT ID (USt-IdNr.), only if there is one; leave undefined otherwise and the line is left out. */
   vatId: undefined as string | undefined,
   /** The company that hosts the site, with its address, e.g. 'Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA'. */
-  host: undefined as string | undefined,
+  host: 'Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA' as string | undefined,
   /** The month the privacy policy was last checked against the site. */
   updated: { de: 'Dezember 2026', en: 'December 2026' },
 };
