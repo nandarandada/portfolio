@@ -353,6 +353,16 @@
 }
 
 /* ── A wide slot (the FROSA film on Home): every logo and artwork shows whole, never cropped ── */
+/* the page windows take more of the band's height, so more of each screen shows at once */
+.thumb[data-wide] .browser {
+  inset: 4% 7%;
+}
+
+.thumb[data-wide] .phone {
+  top: 4%;
+  bottom: 4%;
+}
+
 /* the key art fits the film's height and fades into the same night at its sides */
 .thumb[data-wide] .art > * {
   width: min(100%, calc(100cqh * 1200 / 594));

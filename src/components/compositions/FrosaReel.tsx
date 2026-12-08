@@ -34,8 +34,10 @@ const WORKS = (() => {
   }
   return out;
 })();
-/* how fast each page scrolls in the film (×, against the Work page's reading pace) */
-const PACE: Record<string, number> = { 'great-pet-living': 1.1 };
+/* how fast each page scrolls in the film (×, against the Work page's reading pace): a little
+   faster than on the Work page, slow enough to read what passes */
+const PACE_DEFAULT = 1.3;
+const PACE: Record<string, number> = {};
 
 /* the wordmark's letters, left to right, with their centres (viewBox units): as the O grows the
    others move apart from it */
@@ -44,8 +46,8 @@ const SPREAD = 0.55;
 
 /* timeline, in seconds */
 /* seconds each work is on screen: a page long enough to read it moving, a logo to play it once */
-const SHOW_PAGE = 3.4;
-const SHOW_LOGO = 4;
+const SHOW_PAGE = 9;
+const SHOW_LOGO = 6;
 const SHOW = WORKS.map((p) => (isLogo(p) ? SHOW_LOGO : SHOW_PAGE));
 /* when each work cuts in, from the start of the works */
 const STARTS = SHOW.reduce<number[]>((acc, _s, i) => [...acc, i ? acc[i - 1] + SHOW[i - 1] : 0], []);
@@ -239,7 +241,7 @@ export function FrosaReel() {
               className={styles.slot}
               data-state={i === active ? 'on' : i === leaving ? 'leaving' : 'ahead'}
             >
-              <WorkThumb thumb={w.thumb} pace={PACE[w.slug] ?? 2.2} wide />
+              <WorkThumb thumb={w.thumb} pace={PACE[w.slug] ?? PACE_DEFAULT} wide />
             </div>
           ) : null,
         )}

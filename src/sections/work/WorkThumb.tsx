@@ -47,8 +47,9 @@ function ScrollingPage({ thumb, on, pace = 1 }: { thumb: Extract<Thumb, { kind: 
   // ~60px a second, so pages read at a similar pace: at least 10s a way, at most 40s for very long pages
   // (`pace` speeds it up where a work is only on screen for a few seconds, as in the FROSA film)
   const seconds = Math.min(40, Math.max(10, travel / 60)) / pace;
-  // sped up (the FROSA film), the scroll starts at once, already moving when the page cuts in
-  const style = { '--travel': `${-travel}px`, '--scroll-time': `${seconds}s`, '--scroll-delay': pace > 1 ? `${-seconds * 0.08}s` : '1.2s' } as CSSProperties;
+  // in the FROSA film (any pace other than the Work page's) the scroll starts at once, already
+  // past its slow start and moving when the page cuts in
+  const style = { '--travel': `${-travel}px`, '--scroll-time': `${seconds}s`, '--scroll-delay': pace !== 1 ? `${-seconds * 0.12}s` : '1.2s' } as CSSProperties;
 
   return (
     <>
