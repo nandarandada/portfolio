@@ -40,17 +40,6 @@
   background-position-y: bottom;
 }
 
-.inkVerticals {
-  background-image:
-    linear-gradient(to right, var(--color-ink) 1px, transparent 1px),
-    linear-gradient(to right, var(--line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
-  background-size:
-    calc(var(--cell) * 2) var(--cell),
-    var(--cell) var(--cell),
-    var(--cell) var(--cell);
-}
-
 .fade-left {
   mask-image: linear-gradient(to left, #000 40%, transparent);
 }

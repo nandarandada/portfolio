@@ -20,7 +20,7 @@ export function SelectedWork() {
       labelledBy="selected-work-heading"
       rowsAbove={1}
       rowsBelow={1}
-      grids={[{ region: { left: 0, top: 7, width: 3, height: 14 }, inkVerticals: true, hideBelow: 'desktop' }]}
+      grids={[{ region: { left: 0, top: 7, width: 3, height: 14 }, hideBelow: 'desktop' }]}
     >
       <div className={styles.workHeading}>
         <Surface className={styles.workHeadingSurface} snap>

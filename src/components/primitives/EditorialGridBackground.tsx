@@ -25,8 +25,6 @@ type EditorialGridBackgroundProps = {
   variant?: 'brand' | 'paper';
   /** Line opacity, 0–1. */
   opacity?: number;
-  /** Draw every second vertical in ink, as in the Figma metadata composition. */
-  inkVerticals?: boolean;
   /** Fade the region out toward one side so it recedes behind the composition. */
   fade?: 'left' | 'right' | 'top' | 'bottom';
   /** Below this breakpoint the region is not drawn (mobile simplification). */
@@ -58,7 +56,6 @@ export function EditorialGridBackground({
   region = { left: 0, top: 0, width: 'full', height: 'full' },
   variant = 'brand',
   opacity = 1,
-  inkVerticals = false,
   fade,
   hideBelow,
   drawIn = false,
@@ -94,7 +91,6 @@ export function EditorialGridBackground({
         styles.grid,
         styles[variant],
         fullHeight && styles.fullHeight,
-        inkVerticals && styles.inkVerticals,
         fade && styles[`fade-${fade}`],
         hideBelow && styles[`hide-${hideBelow}`],
         drawIn && styles.drawIn,

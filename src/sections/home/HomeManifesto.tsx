@@ -27,7 +27,7 @@ export function HomeManifesto() {
       rowsBelow={4}
       label={t("About Frosa")}
       grids={[
-        { region: { left: 0, top: 0, width: 5, height: 9 }, inkVerticals: true, hideBelow: 'desktop' },
+        { region: { left: 0, top: 0, width: 5, height: 9 }, hideBelow: 'desktop' },
         { region: { right: 0, top: 0, width: 3, height: 15 }, hideBelow: 'desktop' },
       ]}
       decoration={

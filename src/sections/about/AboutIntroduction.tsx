@@ -36,7 +36,7 @@ export function AboutIntroduction() {
         grids={[
           // grid style 1: faint grid at both sides (5 squares on desktop, 3 on tablet), wide white between
           { region: { left: 0, top: 0, width: 5, height: 'full' }, variant: 'paper', side: true, hideBelow: 'tablet' },
-          { region: { left: 0, top: 0, width: 5, height: 9 }, inkVerticals: true, side: true, hideBelow: 'desktop' },
+          { region: { left: 0, top: 0, width: 5, height: 9 }, side: true, hideBelow: 'desktop' },
           { region: { right: 0, top: 0, width: 5, height: 'full' }, variant: 'paper', side: true, hideBelow: 'tablet' },
           { region: { right: 0, top: 5, width: 3, height: 6 }, hideBelow: 'desktop' },
         ]}
