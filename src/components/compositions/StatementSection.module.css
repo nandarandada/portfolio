@@ -2,7 +2,7 @@
 .stack {
   display: grid;
   gap: calc(var(--lh-display) * var(--fs-display));
-  max-width: 34rem;
+  max-width: calc(34 * var(--r));
 }
 
 .centered {
@@ -20,7 +20,7 @@
 }
 
 .supporting {
-  max-width: 24rem;
+  max-width: calc(24 * var(--r));
   font-weight: 500;
 }
 

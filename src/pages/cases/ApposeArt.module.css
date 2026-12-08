@@ -1,7 +1,7 @@
 /* ── The symbol's construction ───────────────────────────────────────── */
 
 .construction {
-  width: min(100%, 45rem);
+  width: min(100%, calc(45 * var(--r)));
   margin-inline: auto;
 }
 
@@ -81,7 +81,7 @@
 
 .venn,
 .types {
-  width: min(100%, 45rem);
+  width: min(100%, calc(45 * var(--r)));
   margin-inline: auto;
 }
 

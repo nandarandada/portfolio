@@ -20,8 +20,8 @@
   --living-ink: #2a2a2a;
   --tile: 224px 228px;
   /* text follows the shared Frosa measures (FROSA_DESIGN_SYSTEM.md); screens get their own width */
-  --gl-min: 17.5rem;
-  --gl-max: 55rem; /* screens and images: a case-specific media width */
+  --gl-min: calc(17.5 * var(--r));
+  --gl-max: calc(55 * var(--rm)); /* screens and images: a case-specific media width */
   --gl-text-max: var(--measure-statement); /* sub-headings line up with the chapter headings (464px) */
   --gl-read: var(--measure-narrow); /* body paragraphs: 256px */
   --gl-label: var(--fs-meta);
@@ -763,12 +763,12 @@
 }
 
 .faceGlyphs {
-  font-size: clamp(3.5rem, 6vw, 5rem);
+  font-size: clamp(3.5rem, 6vw, calc(5 * var(--r)));
   line-height: 1;
 }
 
 .faceName {
-  font-size: clamp(1.125rem, 1rem + 0.6vw, 1.5rem);
+  font-size: clamp(1.125rem, 1rem + 0.6vw, calc(1.5 * var(--r)));
   line-height: 1.15;
 }
 
@@ -1052,7 +1052,7 @@
 }
 
 .finalHead .caption {
-  max-width: 40rem;
+  max-width: calc(40 * var(--r));
 }
 
 /* the article up close: the body and the related module on the left, the author on the right */
@@ -1097,7 +1097,7 @@
   }
 
   .references {
-    max-width: 35rem;
+    max-width: calc(35 * var(--r));
   }
 }
 
@@ -1127,7 +1127,7 @@
 
   .evidence-type > :nth-child(3),
   .evidence-cards > :nth-child(1) {
-    width: min(100%, 18.75rem);
+    width: min(100%, calc(18.75 * var(--r)));
   }
 
   .evidence-categories {
@@ -1211,7 +1211,7 @@
 
   .pair > .phone,
   .pair > :has(> .phone) {
-    width: min(100%, 15rem);
+    width: min(100%, calc(15 * var(--r)));
     justify-self: center;
   }
 

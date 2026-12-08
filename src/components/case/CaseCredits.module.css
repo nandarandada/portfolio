@@ -7,7 +7,7 @@
 .credits {
   display: grid;
   gap: clamp(1.75rem, 3.5vw, 3rem);
-  width: min(100%, 52rem);
+  width: min(100%, calc(52 * var(--rm)));
   margin-inline: auto;
 }
 
@@ -79,7 +79,7 @@
 }
 
 .statement p {
-  max-width: 36rem;
+  max-width: calc(36 * var(--r));
   font-family: var(--font-body);
   font-size: var(--fs-body);
   line-height: var(--lh-body);

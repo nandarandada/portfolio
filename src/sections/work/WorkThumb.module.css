@@ -28,7 +28,16 @@
   flex: none;
 }
 
-.thumb {
+/* the content's box: the whole thumbnail, up to its size on a 1600px screen (no screenshot or
+   logo is ever shown larger than in the approved layout, so none is upscaled past it) */
+.stage {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(100%, var(--stage-w, 100%));
+  height: min(100%, var(--stage-h, 100%));
+  display: grid;
+  place-items: center;
   container-type: size;
 }
 
@@ -97,10 +106,11 @@
 /* ── UX: a page scrolling in a browser window or a phone ── */
 .browser {
   position: absolute;
-  inset: 8% 7% 0;
+  /* the whole window shows, rounded at every corner (no longer cut by the frame's edge) */
+  inset: 8% 7%;
   display: flex;
   flex-direction: column;
-  border-radius: 10px 10px 0 0;
+  border-radius: 10px;
   overflow: clip;
   background: var(--color-white);
   box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.6);
@@ -123,15 +133,15 @@
 
 .phone {
   position: absolute;
+  /* the whole phone shows, rounded at every corner (no longer cut by the frame's edge) */
   top: 7%;
-  bottom: 0;
+  bottom: 7%;
   left: 50%;
   width: min(46%, 18.75rem);
   translate: -50% 0;
   display: flex;
   border: 6px solid #0b0b0b;
-  border-bottom: 0;
-  border-radius: 28px 28px 0 0;
+  border-radius: 28px;
   overflow: clip;
   background: var(--color-white);
   box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.6);
@@ -343,8 +353,10 @@
 }
 
 /* ── A wide slot (the FROSA film on Home): every logo and artwork shows whole, never cropped ── */
+/* the key art fits the film's height and fades into the same night at its sides */
 .thumb[data-wide] .art > * {
-  width: 100%;
+  width: min(100%, calc(100cqh * 1200 / 594));
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
 }
 
 /* slower in the film, still one logo at a time: the old one fades out, then the next fades in */

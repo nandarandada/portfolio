@@ -9,7 +9,7 @@
   --ap-deep: #2a2767;
   --ap-dark: #0a0a0a;
   --ap-sun: #f4af5d;
-  --ap-media: 77.5rem;
+  --ap-media: calc(77.5 * var(--rm));
 }
 
 /*
@@ -51,7 +51,7 @@
 .stageLine {
   font-family: var(--font-ui);
   font-weight: 700;
-  font-size: clamp(1.25rem, 1rem + 1.4vw, 2rem);
+  font-size: clamp(1.25rem, 1rem + 1.4vw, calc(2 * var(--r)));
   letter-spacing: -0.01em;
   color: #fff;
   opacity: 0.9;
@@ -368,7 +368,7 @@
 /* ── 05 Logo refinement ──────────────────────────────────────────────── */
 
 .iterations {
-  width: min(100%, 28.75rem);
+  width: min(100%, calc(28.75 * var(--r)));
   margin-inline: auto;
 }
 
@@ -413,7 +413,7 @@
 .decisionMedia img {
   display: block;
   width: 100%;
-  max-width: 60rem;
+  max-width: calc(60 * var(--rm));
   height: auto;
 }
 
@@ -448,7 +448,7 @@
 }
 
 .credits {
-  width: min(100%, 55rem);
+  width: min(100%, calc(55 * var(--rm)));
   margin-inline: auto;
 }
 

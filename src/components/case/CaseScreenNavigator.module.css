@@ -231,7 +231,7 @@
 .phone {
   justify-self: center;
   position: relative;
-  width: min(100%, 21.25rem);
+  width: min(100%, calc(21.25 * var(--r)));
   padding: 0.625rem;
   border-radius: 34px;
   border-color: rgb(255 255 255 / 0.22);
@@ -293,7 +293,7 @@
 /* ── Notes ── */
 
 .notes {
-  max-width: 20rem;
+  max-width: calc(20 * var(--r));
   position: sticky;
   top: 7.5rem;
   display: grid;
@@ -339,7 +339,7 @@
 }
 
 .disclosure {
-  max-width: 24rem;
+  max-width: calc(24 * var(--r));
   font-family: var(--font-body);
   font-size: var(--fs-caption);
   line-height: 1.5;

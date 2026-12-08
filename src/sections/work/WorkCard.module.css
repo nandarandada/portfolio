@@ -15,7 +15,7 @@
 .side {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: repeat(var(--grid-cols), var(--cell));
+  grid-template-columns: repeat(var(--field-cols), var(--cell));
   align-items: end;
 }
 
@@ -102,4 +102,10 @@
   .card:hover .mediaWrap > * {
     transform: none;
   }
+}
+
+/* the thumbnail's content stops at its 1600px size (see WorkThumb .stage) */
+.card {
+  --stage-w: calc(var(--span) * var(--cell-1600));
+  --stage-h: calc(var(--rows) * var(--cell-1600));
 }

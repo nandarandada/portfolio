@@ -10,7 +10,10 @@
 
 .band {
   display: grid;
-  grid-template-columns: repeat(var(--grid-cols), var(--cell));
+  /* the composition field: whole squares, centred (the whole width up to 1600px) */
+  width: var(--field);
+  margin-inline: auto;
+  grid-template-columns: repeat(var(--field-cols), var(--cell));
   align-items: start;
 }
 

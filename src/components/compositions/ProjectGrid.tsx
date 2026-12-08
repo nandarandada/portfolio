@@ -9,7 +9,7 @@ import { WorkThumb } from '../../sections/work/WorkThumb';
 import styles from './ProjectGrid.module.css';
 
 /** Where a card sits on the desktop 21-column grid, in cells (Figma: Home and Work project grids). */
-export type GridPlacement = { col: number; span: number; row: number; rows: number };
+export type GridPlacement = { col: number; span: number; row: number; rows: number; /** rows the card moves up from 1280px */ lift?: number };
 
 export type ProjectCardData = {
   href: string;
@@ -31,11 +31,14 @@ export function ProjectGrid({ items, label }: { items: ProjectCardData[]; label:
   return (
     <ul className={styles.grid} aria-label={label}>
       {items.map((item, i) => {
-        const { col, span, row, rows } = item.placement;
+        const { col, span, row, rows, lift } = item.placement;
         const style = {
           gridColumn: `${col + 1} / span ${span}`,
-          gridRow: `${row + 1} / span ${rows + 5}`, // image rows + room for the caption (title, discipline, summary)
+          // image rows + room for the caption (title, discipline, summary); --lift is set from 1280px
+          gridRow: `calc(${row + 1} - var(--lift, 0)) / span ${rows + 5}`,
+          '--lift-rows': lift ?? 0,
           '--rows': rows,
+          '--span': span,
           '--ratio': `${span} / ${rows}`,
         } as CSSProperties;
         return (

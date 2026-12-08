@@ -91,7 +91,7 @@
   display: grid;
   align-content: start;
   gap: 0.75rem;
-  max-width: 24rem;
+  max-width: calc(24 * var(--r));
 }
 
 /* ── Hero: the product page on desktop, the phone in front ─────────── */
@@ -103,7 +103,7 @@
 
 .heroScreens {
   position: relative;
-  width: min(100% - 2 * var(--gutter), 70rem);
+  width: min(100% - 2 * var(--gutter), calc(70 * var(--rm)));
   margin-inline: auto;
   padding-right: clamp(2.5rem, 9%, 7.5rem);
 }
@@ -130,7 +130,7 @@
 .existing {
   display: grid;
   gap: 0.875rem;
-  width: min(100%, 65rem);
+  width: min(100%, calc(65 * var(--rm)));
   margin: 0 auto;
 }
 
@@ -155,7 +155,7 @@
 }
 
 .option .optionText {
-  max-width: 26rem;
+  max-width: calc(26 * var(--r));
 }
 
 .beforeAfter,
@@ -194,7 +194,7 @@
 .explorerStage {
   position: relative;
   display: grid;
-  width: min(100%, 28rem);
+  width: min(100%, calc(28 * var(--r)));
   justify-self: center;
   aspect-ratio: 1120 / 1400;
   overflow: clip;
@@ -229,7 +229,7 @@
   display: grid;
   align-content: start;
   gap: clamp(1rem, 2vw, 1.5rem);
-  max-width: 30rem;
+  max-width: calc(30 * var(--r));
 }
 
 .explorerTitle {
@@ -338,7 +338,7 @@
 .drawersFigure {
   display: grid;
   gap: 0.875rem;
-  width: min(100%, 42.5rem);
+  width: min(100%, calc(42.5 * var(--r)));
   margin: 0 auto;
 }
 
@@ -385,7 +385,7 @@
 .checkoutText {
   display: grid;
   gap: 0.75rem;
-  max-width: 24rem;
+  max-width: calc(24 * var(--r));
 }
 
 .checkoutText .tradeOff {
@@ -444,7 +444,7 @@
 .homes {
   display: grid;
   gap: 0.875rem;
-  width: min(100%, 70rem);
+  width: min(100%, calc(70 * var(--rm)));
   margin: 0 auto;
 }
 
@@ -457,7 +457,7 @@
 }
 
 .finalScreens {
-  width: min(100%, 70rem);
+  width: min(100%, calc(70 * var(--rm)));
   margin-inline: auto;
 }
 
@@ -474,7 +474,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(1rem, 3vw, 2.5rem);
-  width: min(100%, 32.5rem);
+  width: min(100%, calc(32.5 * var(--r)));
 }
 
 .sheets .caption,
@@ -494,7 +494,7 @@
 
   .sideText,
   .checkoutText {
-    max-width: 34rem;
+    max-width: calc(34 * var(--r));
   }
 }
 
@@ -528,7 +528,7 @@
   }
 
   .drawer {
-    width: min(100%, 20rem);
+    width: min(100%, calc(20 * var(--r)));
   }
 
   .drawer:nth-child(2),
@@ -680,19 +680,19 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(1rem, 3vw, 2.5rem);
   align-items: start;
-  width: min(100%, 37.5rem);
+  width: min(100%, calc(37.5 * var(--r)));
   justify-self: center;
 }
 
 /* the before card is a little narrower in the original: both shown at one scale */
 .pairCards {
-  width: min(100%, 37.5rem);
+  width: min(100%, calc(37.5 * var(--r)));
   align-items: end;
 }
 
 .pairCaption {
   grid-column: 1 / -1;
-  max-width: 28rem;
+  max-width: calc(28 * var(--r));
   font-family: var(--font-ui);
   font-size: var(--fs-caption);
   line-height: 1.45;
@@ -1137,7 +1137,7 @@
 }
 
 .credits {
-  width: min(100%, 55rem);
+  width: min(100%, calc(55 * var(--rm)));
   margin-inline: auto;
 }
 

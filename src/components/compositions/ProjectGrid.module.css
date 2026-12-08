@@ -1,6 +1,9 @@
 .grid {
   display: grid;
-  grid-template-columns: repeat(var(--grid-cols), var(--cell));
+  /* the composition field: whole squares, centred (the whole width up to 1600px) */
+  width: var(--field);
+  margin-inline: auto;
+  grid-template-columns: repeat(var(--field-cols), var(--cell));
   grid-auto-rows: var(--cell);
 }
 
@@ -39,4 +42,17 @@
   .grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* wide enough for the captions to stay short: lifted cards move up (see projectGridPlacements) */
+@media (min-width: 1280px) {
+  .card {
+    --lift: var(--lift-rows);
+  }
+}
+
+/* the thumbnail's content stops at its 1600px size (see WorkThumb .stage) */
+.card {
+  --stage-w: calc(var(--span) * var(--cell-1600));
+  --stage-h: calc(var(--rows) * var(--cell-1600));
 }

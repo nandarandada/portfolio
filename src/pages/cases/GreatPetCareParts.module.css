@@ -83,7 +83,7 @@
 }
 
 .docCaptionText {
-  max-width: 30rem;
+  max-width: calc(30 * var(--r));
   opacity: var(--opacity-soft);
 }
 

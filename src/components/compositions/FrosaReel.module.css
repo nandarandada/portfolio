@@ -21,6 +21,10 @@
 }
 
 .screen {
+  /* each work's screens and logos stop at their size on a 1600px screen (1600 × 694); the band
+     and the work's colour fill the rest on larger screens */
+  --stage-w: 100rem;
+  --stage-h: 43.375rem;
   position: absolute;
   z-index: 2;
   inset: 0;

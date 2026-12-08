@@ -38,6 +38,7 @@ Measurements below are rendered values at a 1440px viewport unless noted; mobile
 
 | Name | Range | Used for |
 |---|---|---|
+| Large | > 1600px | the large-screen rules (§5 "Large screens"); nothing changes below |
 | Desktop | ≥ 1024px | margin grid blocks shown (`hideBelow="desktop"`) |
 | Tablet | 600–1023px | 18 grid columns |
 | Mobile | ≤ 599px | 10 grid columns, hero title may wrap, grids stack |
@@ -46,7 +47,7 @@ Measurements below are rendered values at a 1440px viewport unless noted; mobile
 
 | Token | Value | Source |
 |---|---|---|
-| `--container` | 1050px (content width; 115px margins at 1280) | `src/styles/tokens.css` |
+| `--container` | 1050px (content width; 115px margins at 1280), growing with `--rm` to 1365px above 1600px | `src/styles/tokens.css` |
 | `--gutter` | 16px each side | `tokens.css` |
 | `.container` | `max-width: calc(var(--container) + 2 * var(--gutter))`, centred, `padding-inline: var(--gutter)` | `components/primitives/Container.module.css` |
 
@@ -139,13 +140,13 @@ notes); only the body copy steps in. Wide media is centred on the page.
 
 | | Value |
 |---|---|
-| Columns | **28** desktop, **18** ≤ 1023px, **10** ≤ 599px — `:root { --grid-cols }` in `tokens.css` (Arctic Arena's scale; `.case` in `Case.module.css` repeats the same values) |
+| Columns | **28** desktop up to 1600px, **18** ≤ 1023px, **10** ≤ 599px — `:root { --grid-cols }` in `tokens.css` (Arctic Arena's scale). Above 1600px the grid gains columns (see "Large screens") |
 | Cell | `--cell: calc(100cqw / var(--grid-cols))` on every `Section` (`Section.module.css`) — **51.43px at 1440**, 56.9px at 1024, 39px at 390 |
 | Line | 1px, drawn with `linear-gradient` (vertical + horizontal) and closed with an inset `box-shadow` on the last row/column |
 | Layer | `z-index: 0`, `pointer-events: none`; content above it at `z-index: 1` |
 
 Home, Work, About, Contact and every case use the same cell size. Do not change the column counts or
-create per-page or per-project grid sizes. Site-page compositions are placed in whole cells of this
+create per-page or per-project grid sizes (the large-screen steps are global, in `tokens.css`). Site-page compositions are placed in whole cells of this
 grid (e.g. Home's overview spans columns 4–11 and 12–25; Work cards start on column 3 and end on 25;
 centred panels span 18 cells from column 5), so their outer margins are 3 cells on desktop.
 
@@ -178,6 +179,67 @@ Placement rules:
   to the section's bottom (`bottom: n`) or shorten it.
 - White blocks over a grid snap to whole cells (`Surface snap`), so no square is ever cut.
 - No grid on project textures (e.g. Living's cream speckle) or under full-bleed imagery.
+
+### Large screens (above 1600px)
+
+Large desktop, 4K and ultrawide screens keep the proportions and the breathing room of the desktop
+composition. They don't zoom the site, and they don't fill the extra space. Remember that CSS width
+is not physical resolution: a 4K monitor usually renders at 1920 or 2560 CSS px; 3840 is a 4K screen
+at 100%. Up to 1600px nothing below applies: the layout is exactly the desktop one.
+
+Two related systems:
+
+**1. Content scale: bounded, fluid tokens** (`tokens.css`). `--grow` runs from 0 at 1600px to
+1280px at 2880px and stops there. Three units follow it:
+
+| Unit | 1600px → 2880px and wider | Used for |
+|---|---|---|
+| `--r` | 1rem → 1.2rem | type maxima (`--fs-*`), text measures (`--measure-narrow` 256 → 307px; statement and heading measures follow their font size), narrow blocks and captions' widths |
+| `--r-soft` | 1rem → 1.1rem | small text: `--fs-ui`, `--fs-small`, `--fs-caption`, `--fs-meta` |
+| `--rm` | 1rem → 1.3rem | media and containers: `--container` (1050 → 1365px), case media widths (`calc(70 * var(--rm))` etc.) |
+
+Rules: a size that should grow is written `calc(N * var(--r))` (or `--rm`), never in `vw`, and
+always reaches a ceiling. The root font size never changes. Spacing in rem, icons, borders and
+product rebuilds (Appose Org explorer, Letsbook demo, UI recreations) keep their real size.
+Narrow, centred text columns stay narrow: they grow with their type, never into extra columns.
+
+**2. Adaptive grid: more squares, not bigger squares** (`tokens.css`, `Section.module.css`).
+- From 1600px the column count steps up two at a time (30 at 1678px … 40 at 2565px, 50 at 3361px,
+  56 at 3772px), so the square stays between 51 and 70px and follows the content scale. The count
+  is always even, so the page stays symmetric, and each section divides into whole squares (lines
+  meet the edges, intersections align, line weight stays 1px).
+- **The composition field.** Compositions (Work bands, Selected Work, Home overview, panels, the
+  Home and Contact heroes, Collaborations) are laid out on a centred field of `--field-cols` (28)
+  squares: `width: var(--field); margin-inline: auto` for grids, `calc(var(--field-offset) +
+  var(--cell) * n)` for offsets. The squares the grid gains sit outside the field, in the margins.
+  Up to 1600px the field is the whole width and `--field-offset` is 0.
+- **Margin blocks keep their editorial clearance.** A block anchored to the page edge (`left: 0` /
+  `right: 0`) keeps its inner edge where the design puts it relative to the field, so its distance
+  to the text is the designed one (not the 24px minimum). It grows only outward, into the margin, in
+  whole squares, and by at most `--grid-extend` (4) squares: extra space becomes breathing room, it is
+  not filled. `fill` lifts the limit only for a block that is the ground of a composition (the Home
+  hero's statement box and the Contact card sit on theirs).
+- **Case pages.** The faint side grid takes the whole squares between the page edge and the column
+  minus `--case-clearance` (24px, growing to 88px), at most 3 + `--grid-extend` squares. Strong
+  blocks are limited to it (`fitMargin`).
+- **The 24px `--grid-gap` is a technical minimum**, never the intended spacing. Text never sits
+  on, crosses or touches a grid line; snapped surfaces keep their padding, and a Work band whose last
+  caption would end closer than 24px to its bottom line takes one more row (`useCellSnap`,
+  `clearance`).
+- **Images never grow past their approved size.** Inside the animated thumbnails (Work, Selected
+  Work) and the FROSA film, the screens, logos and artwork stop at their size on a 1600px screen
+  (`.stage` in `WorkThumb.module.css`, `--stage-w` / `--stage-h` from the card's span and rows ×
+  `--cell-1600`, or 1600 × 694 in the film); the project's colour fills the rest of the frame. In the
+  film the Arctic Arena key art is shown whole (fitted to the height, its sides fading into the same
+  night). Screen recordings stop at their own width (1280px) and are centred.
+- Resizing: content and type change continuously. At each column step the squares, and the images
+  placed on them, change by a few percent (at most 6%), because a grid of whole squares can't grow
+  continuously and still meet both edges.
+
+Validation (run for any change to these rules): 390, 768, 1024, 1440, 1920, 2560, 3440 (×1440) and
+3840px, short and tall viewports, all four languages. Check horizontal overflow, text within 24px of a
+visible grid line, cut squares (every region whole squares wide and tall, inside its section), and that
+390–1600px is unchanged.
 
 ---
 

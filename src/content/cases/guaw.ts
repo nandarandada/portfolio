@@ -120,9 +120,9 @@ export const selection = {
       media: img(
         'GW-05',
         'Format cards, option 1',
-        'format-option-1.webp',
+        'format-option-1-r3.webp', // a clean export of the Figma frame (the first crop came from the PDF)
         '1 / 1',
-        'Size cards for 14 kg and 18 kg, each with its price (59,95 € and 70,95 €) and price per kilo; below, “Precio: 59,95 €” and the add-to-cart button.',
+        'Size cards for 14 kg and 18 kg, each with its price (59,95 € and 70,95 €) and price per kilo; below, “Precio: 59,59 €” and the add-to-cart button.',
       ),
     },
     {
@@ -133,9 +133,9 @@ export const selection = {
       media: img(
         'GW-06',
         'Format cards, option 2',
-        'format-option-2.webp',
+        'format-option-2-r2.webp',
         '1 / 1',
-        'Size cards for 14 kg and 18 kg showing only the price per kilo; below, “Precio: 59,95 €” and the add-to-cart button.',
+        'Size cards for 14 kg and 18 kg showing only the price per kilo; below, “Precio: 59,59 €” and the add-to-cart button.',
       ),
     },
   ],
@@ -269,7 +269,7 @@ export const repeat = {
       states: [
         {
           values: {},
-          media: img('GW-15', 'Option 2', 'rpt-op2.webp', '1120 / 1400', repeatAlt('A question with two radio options, “Sí, quiero Guaw&Repeat 18,95 €” and “No 21,95 €”, “+ info”, and a grey, disabled add-to-cart button.')),
+          media: img('GW-15', 'Option 2', 'rpt-op2-r2.webp', '1680 / 2100', repeatAlt('A question with two radio options, “Sí, quiero Guaw&Repeat 18,95 €” and “No 21,95 €”, “+ info”, and a grey, disabled add-to-cart button.')),
         },
       ],
       traits: [
@@ -341,12 +341,12 @@ export const cart = {
     {
       title: 'Benefits on the info icon',
       implemented: false,
-      media: img('GW-20', 'Cart, benefits in a tooltip', 'cart-why.webp', '800 / 1197', 'The cart drawer: a free-shipping progress bar, one product, a red row “Suscribirme ahora y ahorrar 10%” ticked, “Recibir cada… 2 Semanas”, and a tooltip “Why Guaw and Repeat?” with three benefits.'),
+      media: img('GW-20', 'Cart, benefits in a tooltip', 'cart-why-r2.webp', '1019 / 1525', 'The cart drawer: a free-shipping progress bar, one product, a red row “Suscribirme ahora y ahorrar 10%” ticked, “Recibir cada… 2 Semanas”, and a tooltip “Why Guaw and Repeat?” with three benefits.'),
     },
     {
       title: 'Benefits folded',
       implemented: true,
-      media: img('GW-21', 'Cart, benefits folded', 'cart-closed.webp', '800 / 1197', 'The cart drawer: the product at 14,36 € with a −10% tag, the ticked subscription row, the frequency selector and the link “Ver los beneficios”.'),
+      media: img('GW-21', 'Cart, benefits folded', 'cart-closed-r2.webp', '1019 / 1525', 'The cart drawer: the product at 14,36 € with a −10% tag, the ticked subscription row, the frequency selector and the link “Ver los beneficios”.'),
     },
   ],
   caption: 'Two treatments of the benefits on the same row, from the design file. The folded version, which opens with “Ver los beneficios”, was implemented, with the free-shipping bar.',
@@ -385,8 +385,8 @@ export const checkout = {
       tradeOff: 'One decision at a time; express payment is not part of this step.',
       main: undefined as CaseMedia | undefined,
       variants: [
-        img('GW-26', 'Checkout option 2, sign in', 'checkout-2-login-r2.webp', '1200 / 843', 'Checkout, option 2: a white card “Bienvenido/a a Guaw” with the tab “Iniciar sesión” selected, email and password fields and a Continuar button.'),
-        img('GW-27', 'Checkout option 2, new customer', 'checkout-2-new-r2.webp', '1200 / 1421', 'Checkout, option 2 with “Nuevo cliente / Invitado” selected: email, the three account benefits, a password field, Continuar, and the faded next steps: shipping address, payment, newsletter.'),
+        img('GW-26', 'Checkout option 2, sign in', 'checkout-2-login-r3.webp', '1686 / 1184', 'Checkout, option 2: a white card “Bienvenido/a a Guaw” with the tab “Iniciar sesión” selected, email and password fields and a Continuar button.'),
+        img('GW-27', 'Checkout option 2, new customer', 'checkout-2-new-r3.webp', '1489 / 1763', 'Checkout, option 2 with “Nuevo cliente / Invitado” selected: email, the three account benefits, a password field, Continuar, and the faded next steps: shipping address, payment, newsletter.'),
       ],
     },
   ],
@@ -447,8 +447,8 @@ export const pages = {
   desktop: img('GW-40', 'Product page, desktop', 'product-desktop-r2.webp', '1600 / 2680', 'The full desktop product page for Science Plan puppy food: size cards showing the price per kilo, description, reviews, related products, newsletter and footer.'),
   mobile: img('GW-41', 'Product page, mobile', 'product-mobile-r2.webp', '720 / 6680', 'The full mobile product page for a Seresto collar: prices, size chips, the Guaw & Repeat panel, folded description, reviews with filters, related products, newsletter and footer.'),
   sheets: [
-    img('GW-42', 'Review filters', 'reviews-filter-r2.webp', '640 / 1085', 'A full-screen sheet on mobile: filter reviews by rating and by whether they have images or videos, with an “Aplicar filtros” button.'),
-    img('GW-43', 'Write a review', 'reviews-write-r2.webp', '640 / 1133', 'A full-screen sheet on mobile to write a review: star rating, title, opinion, name, email and a “Publicar” button.'),
+    img('GW-42', 'Review filters', 'reviews-filter-r3.webp', '1280 / 2170', 'A full-screen sheet on mobile: filter reviews by rating and by whether they have images or videos, with an “Aplicar filtros” button.'),
+    img('GW-43', 'Write a review', 'reviews-write-r3.webp', '1174 / 2079', 'A full-screen sheet on mobile to write a review: star rating, title, opinion, name, email and a “Publicar” button.'),
   ],
   sheetsCaption: 'Reviews on mobile: filtering and writing open as full-screen sheets.',
 };

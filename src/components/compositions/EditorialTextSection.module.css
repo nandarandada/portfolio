@@ -24,7 +24,7 @@
 /* Metadata: serif statements separated by a blank line (Figma 127:2391, 40px / 1.25) */
 .lines {
   width: 100%;
-  max-width: 34rem;
+  max-width: calc(34 * var(--r));
   display: grid;
   gap: calc(var(--lh-display) * 1em);
   font-family: var(--font-display);
@@ -42,7 +42,7 @@
     align-self: flex-start;
     margin-left: var(--heading-start);
     /* symmetric: as much space on the right as the lead leaves on the left (clear of side grids) */
-    max-width: min(34rem, calc(100% - 2 * var(--heading-start)));
+    max-width: min(calc(34 * var(--r)), calc(100% - 2 * var(--heading-start)));
   }
 
   /* the statement starts on the same edge, a short lead left of the narrow body column */
@@ -72,6 +72,6 @@
   }
 
   .body {
-    max-width: 22rem;
+    max-width: calc(22 * var(--r));
   }
 }

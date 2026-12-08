@@ -9,7 +9,7 @@
   --ink-soft: rgb(31 31 31 / 0.66);
   --indent: clamp(1.375rem, 3vw, 2.25rem);
   width: 100%;
-  max-width: 54rem;
+  max-width: calc(54 * var(--rm));
   margin: 0 auto;
   font-family: var(--font-ui);
   color: var(--color-ink);
@@ -152,7 +152,7 @@
 }
 
 .caption {
-  max-width: 28rem;
+  max-width: calc(28 * var(--r));
   margin-top: clamp(1.125rem, 2.2vw, 1.75rem);
   padding-left: calc(1.75rem + var(--indent));
   font-size: var(--fs-caption);

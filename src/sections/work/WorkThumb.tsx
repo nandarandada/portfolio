@@ -207,6 +207,10 @@ function Elements({ items, behind }: { items: ThumbElement[]; behind: boolean })
             <img
               key={e.src}
               src={e.src} {...responsive(e.src)}
+              // the piece is shown at w% of a thumbnail (at most ~1430px wide): ask for a copy close to
+              // that size, so the browser isn't shrinking a large file 3–4× while it moves (which
+              // turns small text jagged)
+              sizes={`min(${(e.w * 0.9).toFixed(1)}vw, ${Math.round(e.w * 14.3)}px)`}
               alt=""
               aria-hidden="true"
               decoding="async"
@@ -326,25 +330,29 @@ export function WorkThumb({ thumb, pace, wide = false }: { thumb: Thumb; pace?: 
       data-paused={paused ? 'true' : undefined}
       data-wide={wide ? 'true' : undefined}
     >
-      {thumb.kind === 'arctic-art' && <ArcticLoop alt={thumb.alt} background={thumb.background} on={on} />}
-      {thumb.kind === 'logo' && <LogoLoop src={thumb.src} alt={thumb.alt} on={on} every={wide ? 60000 : 6000} slow={wide ? 1.8 : 1} />}
-      {thumb.kind === 'logos' && <LogoSequence thumb={thumb} on={on} every={wide ? 2500 : 2600} wide={wide} />}
-      {thumb.kind === 'page' && <ScrollingPage thumb={thumb} on={visible} pace={pace} />}
-      {thumb.kind === 'scene' && (
-        <img
-          src={thumb.src} {...responsive(thumb.src)}
-          alt={thumb.alt}
-          className={frame ? styles.sceneFramed : styles.scene}
-          decoding="async"
-          style={
-            frame
-              ? ({ width: `${(frame.width / frame.w) * 100}%`, left: `${(-frame.x / frame.w) * 100}%` } as CSSProperties)
-              : undefined
-          }
-        />
-      )}
-      {thumb.kind === 'screens' && <ScreenSequence thumb={thumb} on={on} />}
-      {thumb.kind === 'pan' && <img src={thumb.src} {...responsive(thumb.src)} alt={thumb.alt} className={styles.pan} loading="lazy" decoding="async" />}
+      {/* the content (screens, logos, artwork) stops growing at its size on a 1600px screen
+          (--stage-w / --stage-h, set by the card or the film); the colour fills the rest */}
+      <div className={styles.stage}>
+        {thumb.kind === 'arctic-art' && <ArcticLoop alt={thumb.alt} background={thumb.background} on={on} />}
+        {thumb.kind === 'logo' && <LogoLoop src={thumb.src} alt={thumb.alt} on={on} every={wide ? 60000 : 6000} slow={wide ? 1.8 : 1} />}
+        {thumb.kind === 'logos' && <LogoSequence thumb={thumb} on={on} every={wide ? 2500 : 2600} wide={wide} />}
+        {thumb.kind === 'page' && <ScrollingPage thumb={thumb} on={visible} pace={pace} />}
+        {thumb.kind === 'scene' && (
+          <img
+            src={thumb.src} {...responsive(thumb.src)}
+            alt={thumb.alt}
+            className={frame ? styles.sceneFramed : styles.scene}
+            decoding="async"
+            style={
+              frame
+                ? ({ width: `${(frame.width / frame.w) * 100}%`, left: `${(-frame.x / frame.w) * 100}%` } as CSSProperties)
+                : undefined
+            }
+          />
+        )}
+        {thumb.kind === 'screens' && <ScreenSequence thumb={thumb} on={on} />}
+        {thumb.kind === 'pan' && <img src={thumb.src} {...responsive(thumb.src)} alt={thumb.alt} className={styles.pan} loading="lazy" decoding="async" />}
+      </div>
     </div>
   );
 }

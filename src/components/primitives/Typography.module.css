@@ -37,7 +37,7 @@
 }
 
 .wide {
-  max-width: 34rem;
+  max-width: calc(34 * var(--r));
 }
 
 /* The initial sits on the first baseline and rises above it, slightly indented. */

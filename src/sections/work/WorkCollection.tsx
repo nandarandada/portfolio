@@ -80,7 +80,8 @@ function BandGrid({ band, onDark = false }: { band: Band; onDark?: boolean }) {
   useLayoutEffect(() => {
     section.current = wrap.current?.closest<HTMLElement>('[data-tone]') ?? null;
   }, []);
-  useCellSnap(section, wrap, list, { minWidth: 1024 });
+  // the last caption can end at the band's bottom line: keep the minimum gap to it
+  useCellSnap(section, wrap, list, { minWidth: 1024, clearance: true });
 
   return (
     <div ref={wrap}>

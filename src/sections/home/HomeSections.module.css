@@ -4,14 +4,14 @@
 /* Centred on the page at every width: the panel is centred, the column centred inside it */
 .manifesto {
   margin-inline: auto;
-  max-width: 16.5625rem; /* text column, at every screen size */
+  max-width: calc(16.5625 * var(--r)); /* text column, at every screen size */
 }
 
 /* Seal: right margin, overlapping the red grid (Figma ≈ x 950, y +475, Ø 266 at 1280) */
 .seal {
   position: absolute;
   z-index: 2;
-  left: calc(var(--cell) * 20.8);
+  left: calc(var(--field-offset) + var(--cell) * 20.8);
   top: calc(var(--cell) * 10.4);
   width: calc(var(--cell) * 5.8);
   transform: rotate(var(--turn, 0deg));
@@ -33,7 +33,7 @@
   display: flex;
   align-items: center;
   height: calc(var(--cell) * 3);
-  padding-left: calc(var(--cell) * 3);
+  padding-left: calc(var(--field-offset) + var(--cell) * 3);
 }
 
 /* The heading's white box starts on the images' grid line; the title is inset 16px, like the
@@ -42,6 +42,16 @@
   width: fit-content;
   padding: var(--space-2xs) var(--space-md);
   margin: -4px 0;
+}
+
+/* Desktop: the link moves up two whole rows, closer to the cards (it sits in the row right under
+   the last caption's box). The section keeps its height, so the room before the next section grows
+   by those two rows. */
+@media (min-width: 1024px) {
+  .workLink {
+    position: relative;
+    top: calc(var(--cell) * -2);
+  }
 }
 
 .workLinkSurface {
@@ -55,7 +65,7 @@
   justify-content: flex-end;
   align-items: center;
   height: var(--cell);
-  padding-right: calc(var(--cell) * 3);
+  padding-right: calc(var(--field-offset) + var(--cell) * 3);
   font-family: var(--font-ui);
   font-weight: 500;
   font-size: var(--fs-body);
@@ -66,7 +76,10 @@
    nine rows tall; the statement's top aligns one row below the image's top */
 .overview {
   display: grid;
-  grid-template-columns: repeat(var(--grid-cols), var(--cell));
+  /* the composition field: whole squares, centred (the whole width up to 1600px) */
+  width: var(--field);
+  margin-inline: auto;
+  grid-template-columns: repeat(var(--field-cols), var(--cell));
   grid-auto-rows: var(--cell);
 }
 
@@ -83,7 +96,7 @@
 }
 
 .overviewBody {
-  max-width: 17rem;
+  max-width: calc(17 * var(--r));
 }
 
 .overviewMedia {
@@ -128,7 +141,7 @@
 
   .overviewText {
     align-self: flex-start;
-    max-width: 30rem;
+    max-width: calc(30 * var(--r));
   }
 
   .overviewFrame {
@@ -490,6 +503,6 @@
 @media (max-width: 599px) {
   .processText {
     justify-self: start;
-    max-width: 22rem;
+    max-width: calc(22 * var(--r));
   }
 }

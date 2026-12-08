@@ -10,8 +10,12 @@ export function useCellSnap(
   section: RefObject<HTMLElement>,
   target: RefObject<HTMLElement>,
   content: RefObject<HTMLElement>,
-  /** `minCells`: never shorter than this many cells. `minWidth`: only snap from this viewport width up. */
-  { minCells = 0, minWidth = 0 }: { minCells?: number; minWidth?: number } = {},
+  /**
+   * `minCells`: never shorter than this many cells. `minWidth`: only snap from this viewport width up.
+   * `clearance`: the content's last line may end close to `target`'s bottom edge, where a grid line
+   * runs; keep at least --grid-gap between them (rounding up one more cell when it would be less).
+   */
+  { minCells = 0, minWidth = 0, clearance = false }: { minCells?: number; minWidth?: number; clearance?: boolean } = {},
 ) {
   useLayoutEffect(() => {
     const sectionEl = section.current;
@@ -29,7 +33,22 @@ export function useCellSnap(
       if (!(cell > 0) || !Number.isFinite(cell)) return;
       const { paddingTop, paddingBottom } = getComputedStyle(targetEl);
       const natural = Math.max(contentEl.offsetHeight + parseFloat(paddingTop) + parseFloat(paddingBottom), cell * minCells);
-      targetEl.style.minHeight = `${Math.ceil(natural / cell - 0.01) * cell}px`;
+      let cells = Math.ceil(natural / cell - 0.01);
+      if (clearance) {
+        // the lowest line of text in the content, measured from the target's top
+        const top = targetEl.getBoundingClientRect().top;
+        let textBottom = 0;
+        const walker = document.createTreeWalker(contentEl, NodeFilter.SHOW_TEXT);
+        const range = document.createRange();
+        for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+          if (!n.textContent?.trim()) continue;
+          range.selectNodeContents(n);
+          textBottom = Math.max(textBottom, range.getBoundingClientRect().bottom - top);
+        }
+        const gap = parseFloat(getComputedStyle(sectionEl).getPropertyValue('--grid-gap')) * parseFloat(getComputedStyle(document.documentElement).fontSize);
+        if (textBottom > 0 && cells * cell - textBottom < gap) cells += 1;
+      }
+      targetEl.style.minHeight = `${cells * cell}px`;
     };
 
     snap();
@@ -45,5 +64,5 @@ export function useCellSnap(
       cancelAnimationFrame(frame);
       observer.disconnect();
     };
-  }, [section, target, content, minCells, minWidth]);
+  }, [section, target, content, minCells, minWidth, clearance]);
 }

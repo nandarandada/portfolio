@@ -25,18 +25,18 @@
 }
 
 .copy {
-  max-width: 30rem;
+  max-width: calc(30 * var(--r));
 }
 
 .intro {
   display: grid;
   gap: 2rem;
-  max-width: 36rem;
+  max-width: calc(36 * var(--r));
   margin-bottom: clamp(3rem, calc(var(--cell) * 1.73), 5rem);
 }
 
 .closing {
-  max-width: 34rem;
+  max-width: calc(34 * var(--r));
   margin-top: clamp(3rem, calc(var(--cell) * 1.73), 5rem);
 }
 
@@ -53,7 +53,7 @@
   }
 
   .narrow {
-    max-width: 22rem;
+    max-width: calc(22 * var(--r));
   }
 }
 
@@ -86,7 +86,7 @@
 
 /* The row stays full width (so the heading keeps its own line); the photo inside is capped */
 .photoshopMedia > * {
-  width: min(100%, 34rem);
+  width: min(100%, calc(34 * var(--r)));
   margin-inline: auto;
 }
 
@@ -94,7 +94,7 @@
 .teaser {
   display: grid;
   gap: var(--space-xl);
-  max-width: 30rem;
+  max-width: calc(30 * var(--r));
   margin-inline: auto;
 }
 
@@ -104,7 +104,7 @@
 }
 
 .teaserBody {
-  max-width: 28rem;
+  max-width: calc(28 * var(--r));
 }
 
 .teaserAction {
@@ -233,7 +233,7 @@
   }
 
   .photoshop > .narrow {
-    max-width: 22rem;
+    max-width: calc(22 * var(--r));
   }
 
   /* one left edge for everything on phones (doubled class: beats the desktop offsets) */

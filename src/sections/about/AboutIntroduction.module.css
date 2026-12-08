@@ -4,6 +4,6 @@
 }
 
 .portrait {
-  width: min(100%, 34rem);
+  width: min(100%, calc(34 * var(--r)));
   margin-inline: auto;
 }

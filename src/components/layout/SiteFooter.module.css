@@ -36,7 +36,7 @@
 
 .description {
   grid-column: 1 / -1;
-  max-width: 33.75rem;
+  max-width: calc(33.75 * var(--r));
   margin-top: 3.5rem;
   font-size: var(--fs-ui);
   font-weight: 300;

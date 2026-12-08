@@ -2,7 +2,7 @@
 /* two squares of grid at each side (balanced), so the third column's text ends two full squares
    from the grid on the right (rule: text never next to the grid) */
 .wrap {
-  margin-left: calc(var(--cell) * 2);
+  margin-left: calc(var(--field-offset) + var(--cell) * 2);
   width: calc(var(--cell) * 24);
   /* one row of white above the title and below the texts; text inset 16px from the line */
   padding: calc(var(--cell) * 0.8) var(--space-md);

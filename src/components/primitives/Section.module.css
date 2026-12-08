@@ -6,14 +6,22 @@
   container-name: section;
   /* one grid cell, shared by every EditorialGridBackground in this section */
   --cell: calc(100cqw / var(--grid-cols));
+  /* the composition field: --field-cols whole squares, centred. Up to 1600px it is the whole
+     width; on larger screens the grid gains squares at both sides of it (tokens.css), so
+     compositions keep their design, sit on the same lines, and the margins grow */
+  --field-offset: calc((var(--grid-cols) - var(--field-cols)) * var(--cell) / 2);
+  --field: calc(var(--field-cols) * var(--cell));
+  /* the unit compositions are laid out in: one square of the field */
+  --unit: var(--cell);
   /* distance from the section edge to the content column (centred container + gutter) */
   --container-offset: calc((100cqw - min(100cqw, var(--container) + 2 * var(--gutter))) / 2 + var(--gutter));
   /* whole grid cells that fit between the section edge and the content column (0 when none
      fit): margin grid blocks never grow past this */
   --margin-cells: max(0px, round(down, var(--container-offset), var(--cell)));
   /* grid style 1 for narrow-text sections: faint grid at both sides, a wide white space between
-     (desktop 5 of 28 squares per side, so 18 squares of white; tablet 3 of 18) */
-  --side-cells: calc(var(--cell) * 5);
+     (desktop 5 of 28 squares per side, so 18 squares of white; tablet 3 of 18); on large screens
+     it is a margin block like any other (see EditorialGridBackground) */
+  --side-count: 5;
   background: var(--surface-bg);
   background-blend-mode: var(--surface-blend, normal);
   color: var(--surface-fg);
@@ -124,6 +132,6 @@
 
 @media (max-width: 1023px) {
   .section {
-    --side-cells: calc(var(--cell) * 3);
+    --side-count: 3;
   }
 }

@@ -50,7 +50,7 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(1rem, 3vw, 3rem);
   align-items: start;
-  width: min(100% - 2 * var(--gutter), 55rem);
+  width: min(100% - 2 * var(--gutter), calc(55 * var(--rm)));
   margin-inline: auto;
 }
 
@@ -109,7 +109,7 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(1rem, 3vw, 3rem);
   align-items: start;
-  width: min(100%, 55rem);
+  width: min(100%, calc(55 * var(--rm)));
   margin-inline: auto;
 }
 
@@ -123,7 +123,7 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(1.75rem, 4vw, 3.5rem);
-  width: min(100%, 65rem);
+  width: min(100%, calc(65 * var(--rm)));
   margin-inline: auto;
 }
 
@@ -161,7 +161,7 @@
 
 .source,
 .contextNote {
-  width: min(100%, 65rem);
+  width: min(100%, calc(65 * var(--rm)));
   margin-inline: auto;
   font-family: var(--font-ui);
   font-size: var(--fs-caption);
@@ -170,7 +170,7 @@
 }
 
 .wide {
-  width: min(100%, 75rem);
+  width: min(100%, calc(75 * var(--rm)));
   margin-inline: auto;
 }
 
@@ -180,7 +180,7 @@
   /* same set-up as the Org navigation scope columns: label, three columns, no bars */
   display: grid;
   gap: 0.875rem;
-  width: min(100%, 65rem);
+  width: min(100%, calc(65 * var(--rm)));
   margin-inline: auto;
 }
 
@@ -219,7 +219,7 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 13.75rem);
   gap: clamp(1.5rem, 4vw, 3.5rem);
   align-items: start;
-  width: min(100%, 65rem);
+  width: min(100%, calc(65 * var(--rm)));
   margin-inline: auto;
 }
 
@@ -243,7 +243,7 @@
 }
 
 .explorerBlock {
-  width: min(100%, 75rem);
+  width: min(100%, calc(75 * var(--rm)));
   margin-inline: auto;
 }
 
@@ -264,7 +264,7 @@
 .decision {
   display: grid;
   gap: clamp(1.25rem, 3vw, 2.25rem);
-  width: min(100%, 70rem);
+  width: min(100%, calc(70 * var(--rm)));
   margin-inline: auto;
   padding-top: clamp(2rem, 5vw, 4rem);
   border-top: 1px solid var(--case-line);
@@ -346,7 +346,7 @@
 .changes {
   display: grid;
   gap: 0.875rem;
-  max-width: 26rem;
+  max-width: calc(26 * var(--r));
   font-family: var(--font-body);
   font-size: var(--fs-body);
   line-height: var(--lh-body);
@@ -471,7 +471,7 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(1.25rem, 3vw, 2.5rem);
-  width: min(100%, 65rem);
+  width: min(100%, calc(65 * var(--rm)));
   margin-inline: auto;
 }
 
@@ -494,7 +494,7 @@
 }
 
 .palette {
-  width: min(100%, 55rem);
+  width: min(100%, calc(55 * var(--rm)));
   margin-inline: auto;
 }
 
@@ -515,7 +515,7 @@
 }
 
 .icon {
-  width: min(100%, 13.75rem);
+  width: min(100%, calc(13.75 * var(--r)));
   justify-self: center;
 }
 
@@ -552,19 +552,19 @@
   }
 
   .webScreen {
-    width: min(100%, 18.75rem);
+    width: min(100%, calc(18.75 * var(--r)));
     margin-inline: auto;
   }
 
   .changes {
-    max-width: 36rem;
+    max-width: calc(36 * var(--r));
   }
 
   .findings,
   .principles ol,
   .noteList {
     grid-template-columns: minmax(0, 1fr);
-    max-width: 36rem;
+    max-width: calc(36 * var(--r));
   }
 
   .icon {
@@ -622,6 +622,6 @@
 
 /* the shared credits block, at the width every case gives it */
 .credits {
-  width: min(100%, 55rem);
+  width: min(100%, calc(55 * var(--rm)));
   margin-inline: auto;
 }

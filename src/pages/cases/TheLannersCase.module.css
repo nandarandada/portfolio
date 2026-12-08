@@ -15,7 +15,7 @@
   --tl-red-text: #b03f38;
   --tl-blue: #7ec0d9;
   --tl-brown-10: #f4f2ee;
-  --tl-media: 65rem; /* screens and sheets: a case-specific media width */
+  --tl-media: calc(65 * var(--rm)); /* screens and sheets: a case-specific media width */
 }
 
 /* the dark pages carry Frosa's grain, burned into the ink as on the rest of the site (a
@@ -75,7 +75,7 @@
 .heroComposition {
   position: relative;
   z-index: 1;
-  width: min(100% - 2 * var(--gutter), 61.25rem);
+  width: min(100% - 2 * var(--gutter), calc(61.25 * var(--rm)));
   margin-inline: auto;
   padding-right: clamp(0px, 9vw, 6.875rem);
   padding-bottom: clamp(2.5rem, 7vw, 5.625rem);
@@ -245,7 +245,7 @@
 
 .sheetFigure .caption,
 .sheetFigure figcaption {
-  max-width: 34rem;
+  max-width: calc(34 * var(--r));
 }
 
 .orderBlock {
@@ -438,7 +438,7 @@
 
 .sheets > :first-child {
   grid-column: 1 / -1;
-  width: min(100%, 47.5rem);
+  width: min(100%, calc(47.5 * var(--r)));
   justify-self: center;
 }
 
@@ -543,7 +543,7 @@
 /* ── 10 Credits ──────────────────────────────────────────────────────── */
 
 .credits {
-  width: min(100%, 55rem);
+  width: min(100%, calc(55 * var(--rm)));
   margin-inline: auto;
 }
 
@@ -556,7 +556,7 @@
 .collections {
   display: grid;
   gap: 0.75rem;
-  width: min(100%, 55rem);
+  width: min(100%, calc(55 * var(--rm)));
   margin-inline: auto;
 }
 
@@ -801,7 +801,7 @@
 }
 
 .typeSheet {
-  width: min(100%, 47.5rem);
+  width: min(100%, calc(47.5 * var(--r)));
   margin-inline: auto;
 }
 
@@ -1038,7 +1038,7 @@
 
 .logo {
   display: block;
-  width: min(100%, 22.5rem);
+  width: min(100%, calc(22.5 * var(--r)));
   height: auto;
   margin-block: clamp(1rem, 3vw, 2.5rem);
 }
@@ -1046,7 +1046,7 @@
 .typeScale {
   display: grid;
   gap: 1rem;
-  width: min(100%, 55rem);
+  width: min(100%, calc(55 * var(--rm)));
   margin-inline: auto;
 }
 
@@ -1121,7 +1121,7 @@
 }
 
 .inUse {
-  width: min(100%, 55rem);
+  width: min(100%, calc(55 * var(--rm)));
   margin-inline: auto;
 }
 
@@ -1172,7 +1172,7 @@
   }
 
   .researchSide {
-    width: min(100%, 26.25rem);
+    width: min(100%, calc(26.25 * var(--r)));
   }
 
   .brandRow + .sheets,

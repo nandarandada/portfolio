@@ -4,7 +4,7 @@
 }
 
 .panel {
-  margin-left: calc(var(--cell) * var(--start));
+  margin-left: calc(var(--field-offset) + var(--cell) * var(--start));
   width: calc(var(--cell) * var(--span));
   /* Figma: text starts three cells in and may run to one cell from the right edge */
   padding: calc(var(--cell) * 3) var(--cell) calc(var(--cell) * 3) calc(var(--cell) * 3);

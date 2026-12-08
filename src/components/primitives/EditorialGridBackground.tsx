@@ -36,13 +36,31 @@ type EditorialGridBackgroundProps = {
    * minimum gap to the text (`--margin-cells`), so it never reaches text and its squares stay whole.
    */
   fitMargin?: boolean;
-  /** Grid style 1: a side block exactly `--side-cells` wide (5 squares on desktop, 3 on tablet). */
+  /** Grid style 1: a side block `--side-count` squares wide (5 on desktop, 3 on tablet). */
   side?: boolean;
+  /**
+   * Large screens: a margin block keeps its designed clearance to the text and may gain at most
+   * `--grid-extend` cells towards the page edge. `fill` lifts that limit, for a block that is the
+   * ground of a composition (the Home hero's statement box sits on it) rather than a margin block.
+   */
+  fill?: boolean;
   className?: string;
 };
 
 const toLength = (value: CellValue | undefined) =>
   value === undefined ? undefined : value === 'full' ? '100%' : `calc(var(--cell) * ${value})`;
+
+/**
+ * The width of a block anchored to the page edge, `count` cells as designed. Its inner edge stays
+ * where the design puts it relative to the content (the field), so the editorial clearance to the
+ * text is kept, and the block grows only outward, into the whole cells the grid gains outside the
+ * field. Up to 1600px the field is the whole width and this is exactly `count` cells. Unless `fill`, it gains at most `--grid-extend` cells: the margin is not
+ * filled just because it is there.
+ */
+const edgeWidth = (count: number | string, fill: boolean) => {
+  const reach = `calc(var(--field-offset) + var(--cell) * ${count})`;
+  return fill ? reach : `min(${reach}, calc(var(--cell) * (${count} + var(--grid-extend))))`;
+};
 
 /**
  * The Frosa red grid as a decorative layer.
@@ -61,6 +79,7 @@ export function EditorialGridBackground({
   drawIn = false,
   fitMargin = false,
   side = false,
+  fill = false,
   className,
 }: EditorialGridBackgroundProps) {
   // A full-height region stops at its last complete row (see .fullHeight), so the grid
@@ -71,13 +90,13 @@ export function EditorialGridBackground({
     right: toLength(region.right),
     top: toLength(region.top),
     bottom: toLength(region.bottom),
-    width: side
-      ? 'var(--side-cells)'
-      : fitMargin && region.width !== 'full'
-        ? `min(${toLength(region.width)}, var(--margin-cells))`
-        : fitMargin
-          ? 'var(--margin-cells)'
-          : toLength(region.width),
+    width: (() => {
+      const edge = region.left === 0 || region.right === 0;
+      if (side) return edgeWidth('var(--side-count)', fill);
+      if (region.width === 'full') return fitMargin ? 'var(--margin-cells)' : '100%';
+      const designed = edge ? edgeWidth(region.width, fill) : toLength(region.width);
+      return fitMargin ? `min(${designed}, var(--margin-cells))` : designed;
+    })(),
     height: fullHeight ? undefined : toLength(region.height),
     '--top': toLength(region.top ?? 0),
     opacity,

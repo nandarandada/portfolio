@@ -3,10 +3,10 @@
 .page {
   /* width hierarchy for this case: narrative ≈720px, images and comparisons ≈1040px,
      decisions 1080px, the product explorer up to 1200px */
-  --ao-text: 45rem;
-  --ap-media: 65rem;
-  --ao-decision: 67.5rem;
-  --ao-product: 75rem;
+  --ao-text: calc(45 * var(--r));
+  --ap-media: calc(65 * var(--rm));
+  --ao-decision: calc(67.5 * var(--rm));
+  --ao-product: calc(75 * var(--rm));
 }
 
 /* a slightly tighter rhythm between blocks than the default case stack */
@@ -184,7 +184,7 @@
 }
 
 .credits {
-  width: min(100%, 55rem);
+  width: min(100%, calc(55 * var(--rm)));
   margin-inline: auto;
 }
 
@@ -206,7 +206,7 @@
 }
 
 .previewBlock {
-  width: min(100%, 51.25rem);
+  width: min(100%, calc(51.25 * var(--rm)));
   margin: clamp(4.5rem, 9vw, 8rem) auto 0;
 }
 

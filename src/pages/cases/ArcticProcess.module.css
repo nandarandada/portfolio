@@ -3,7 +3,7 @@
 .process {
   display: grid;
   gap: clamp(3rem, 6vw, 5.5rem);
-  width: min(100%, 60rem);
+  width: min(100%, calc(60 * var(--rm)));
   margin-inline: auto;
 }
 
@@ -22,7 +22,7 @@
 }
 
 .note {
-  max-width: 34rem;
+  max-width: calc(34 * var(--r));
   font-family: var(--font-ui);
   font-size: var(--fs-caption);
   line-height: 1.45;
@@ -31,6 +31,6 @@
 
 /* the credits at the end, in the same column as the other cases */
 .credits {
-  width: min(100%, 55rem);
+  width: min(100%, calc(55 * var(--rm)));
   margin-inline: auto;
 }

@@ -333,7 +333,7 @@ export const projects: Project[] = [
     order: 9,
     period: '2022',
     categories: ['ux'],
-    thumb: { kind: 'page', src: '/work/guaw/home-mobile-new-r3.webp', alt: 'The Guaw home page, scrolling on a phone.', width: 800, height: 11650, device: 'mobile', background: '#181818' , elements: [{ src: '/work/guaw/format-option-1.webp', x: 8, y: 26, w: 22, motion: 'float', tilt: -4, card: true }, { src: '/work/guaw/rpt-op1-on.webp', x: 71, y: 40, w: 20, motion: 'float', tilt: 4, card: true, delay: 1.2 }] },
+    thumb: { kind: 'page', src: '/work/guaw/home-mobile-new-r3.webp', alt: 'The Guaw home page, scrolling on a phone.', width: 800, height: 11650, device: 'mobile', background: '#181818' , elements: [{ src: '/work/guaw/format-option-1-r3.webp', x: 8, y: 26, w: 22, motion: 'float', tilt: -4, card: true }, { src: '/work/guaw/rpt-op1-on.webp', x: 71, y: 40, w: 20, motion: 'float', tilt: 4, card: true, delay: 1.2 }] },
   },
   {
     slug: 'lets-book',
@@ -399,8 +399,10 @@ export const findProject = (slug: string) => projects.find((project) => project.
 export const projectGridPlacements: GridPlacement[] = [
   { col: 3, span: 12, row: 0, rows: 8 },
   { col: 16, span: 9, row: 0, rows: 8 },
-  { col: 3, span: 12, row: 15, rows: 13 },
-  { col: 16, span: 9, row: 19, rows: 7 },
+  // from 1280px the second pair moves up two rows (`lift`), closer to the first pair's captions;
+  // narrower, the captions run longer and need the full four rows
+  { col: 3, span: 12, row: 15, rows: 13, lift: 2 },
+  { col: 16, span: 9, row: 19, rows: 7, lift: 2 },
 ];
 
 /** Home → Selected Work: the featured projects, in their chosen order. */

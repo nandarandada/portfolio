@@ -1,6 +1,6 @@
 /* Same narrow editorial measure as the process section above */
 .column {
-  max-width: 42rem;
+  max-width: calc(42 * var(--r));
   margin-inline: auto;
 }
 
@@ -16,7 +16,7 @@
 }
 
 .intro {
-  max-width: 35rem;
+  max-width: calc(35 * var(--r));
   font-size: var(--fs-intro);
   line-height: 1.6;
   opacity: var(--opacity-soft);
@@ -117,7 +117,7 @@
 }
 
 .text {
-  max-width: 30rem;
+  max-width: calc(30 * var(--r));
   font-size: var(--fs-reading);
   line-height: var(--lh-reading);
   letter-spacing: var(--tracking-body);
@@ -179,6 +179,6 @@
   }
 
   .head > .intro {
-    max-width: 22rem;
+    max-width: calc(22 * var(--r));
   }
 }

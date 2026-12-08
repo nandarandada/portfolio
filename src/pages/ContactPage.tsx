@@ -19,7 +19,8 @@ export function ContactPage() {
   const socials = footer.links.filter((link) => !link.label.includes('@'));
   return (
     <Section tone="dark" spacing="none" className={styles.page} aria-labelledby="contact-title">
-      <EditorialGridBackground region={{ right: 0, top: 4, width: 12, height: 'full' }} hideBelow="desktop" />
+      {/* the email card sits on this block, so it fills to the page edge */}
+      <EditorialGridBackground region={{ right: 0, top: 4, width: 12, height: 'full' }} hideBelow="desktop" fill />
       <Container className={styles.inner}>
         <div className={styles.intro}>
           <DisplayHeading as="h1" id="contact-title" text={contactPage.headline} />

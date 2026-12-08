@@ -12,13 +12,13 @@
 
 .headline {
   max-width: calc(var(--cell) * 17);
-  font-size: clamp(2.25rem, 1.2rem + 4.2vw, 4.5rem);
+  font-size: clamp(2.25rem, 1.2rem + 4.2vw, calc(4.5 * var(--r)));
   line-height: 1.1;
   text-wrap: balance;
 }
 
 .statement {
-  max-width: min(20rem, calc(var(--cell) * 8));
+  max-width: min(calc(20 * var(--r)), calc(var(--cell) * 8));
   margin-top: 3rem;
 }
 
@@ -37,7 +37,7 @@
   }
 
   .headline {
-    max-width: 36rem;
+    max-width: calc(36 * var(--r));
   }
 
 }
@@ -49,11 +49,11 @@
   }
 
   .headline {
-    font-size: clamp(1.875rem, 8.6vw, 2.25rem);
+    font-size: clamp(1.875rem, 8.6vw, calc(2.25 * var(--r)));
   }
 
   .statement {
-    max-width: 18rem;
+    max-width: calc(18 * var(--r));
     margin-top: 2rem;
   }
 }

@@ -1,6 +1,6 @@
 .inner {
   display: grid;
-  grid-template-columns: calc(var(--cell) * 15 - var(--container-offset)) minmax(0, 1fr);
+  grid-template-columns: calc(var(--field-offset) + var(--cell) * 15 - var(--container-offset)) minmax(0, 1fr);
   grid-template-areas:
     'intro card'
     'topics card';
@@ -17,7 +17,7 @@
 }
 
 .body {
-  max-width: 28rem;
+  max-width: calc(28 * var(--r));
   opacity: var(--opacity-soft);
 }
 

@@ -6,14 +6,14 @@
    box lands on the grid exactly as in Figma, and grows with its copy. */
 .inner {
   display: grid;
-  grid-template-columns: calc(var(--cell) * 17 - var(--container-offset)) max(calc(var(--cell) * 7), 18.75rem);
+  grid-template-columns: calc(var(--field-offset) + var(--cell) * 17 - var(--container-offset)) max(calc(var(--cell) * 7), 18.75rem);
   align-items: start;
   padding-top: calc(var(--cell) * 5.3);
   padding-bottom: calc(var(--cell) * 3);
 }
 
 .headline {
-  max-width: min(42rem, calc(var(--cell) * 14.67));
+  max-width: min(calc(42 * var(--r)), calc(var(--cell) * 14.67));
 }
 
 /* Column 18, row 6 of the section grid */
@@ -55,13 +55,13 @@
   }
 
   .headline {
-    max-width: 36rem;
+    max-width: calc(36 * var(--r));
   }
 
   /* room for a row of grid between the headline and the box */
   .statementWrap {
     width: auto;
-    max-width: 22rem;
+    max-width: calc(22 * var(--r));
     margin-top: calc(var(--cell) * 2);
   }
 

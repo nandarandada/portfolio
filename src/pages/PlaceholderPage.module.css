@@ -9,7 +9,7 @@
 
 .note {
   margin-top: 2rem;
-  max-width: 28rem;
+  max-width: calc(28 * var(--r));
 }
 
 @media (max-width: 1023px) {

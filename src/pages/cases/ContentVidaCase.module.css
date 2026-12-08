@@ -10,7 +10,7 @@
   --cv-pacific: #0e4572;
   --cv-pink: #ed7296;
   --cv-foam: #f5f5f5;
-  --cv-media: 70rem;
+  --cv-media: calc(70 * var(--rm));
 }
 
 :global(html[data-header-tone='ink']) :global(header:not(main header)) {
@@ -426,14 +426,14 @@
 }
 
 .typeHero {
-  font-size: clamp(3.5rem, 2rem + 8vw, 9rem);
+  font-size: clamp(3.5rem, 2rem + 8vw, calc(9 * var(--r)));
   line-height: 0.95;
   color: var(--cv-pink);
 }
 
 .typeAlphabet {
   max-width: 34ch;
-  font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  font-size: clamp(1.25rem, 1rem + 1vw, calc(1.75 * var(--r)));
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
@@ -441,7 +441,7 @@
 /* ── 08 Brand guidelines ─────────────────────────────────────────────── */
 
 .usage {
-  width: min(100%, 51.25rem);
+  width: min(100%, calc(51.25 * var(--rm)));
   margin-inline: auto;
 }
 
@@ -514,7 +514,7 @@
 }
 
 .credits {
-  width: min(100%, 55rem);
+  width: min(100%, calc(55 * var(--rm)));
   margin-inline: auto;
 }
 

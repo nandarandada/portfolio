@@ -23,25 +23,40 @@
   --font-ui: var(--font-body);
   /* --font-logo is not needed: the wordmark is the vector from Figma (src/components/primitives/Wordmark.tsx). */
 
-  /* Type scale — desktop values match Figma at 1280px, scaled down fluidly to 375px */
-  --fs-display: clamp(2rem, 1.4rem + 2.95vw, 3.75rem); /* 60px  Libre Baskerville Bold, lh 1.25 */
-  --fs-statement: clamp(1.75rem, 1.44rem + 1.33vw, 2.5rem); /* 40px  Libre Baskerville Bold, lh 1.25 */
-  --fs-label: clamp(1.125rem, 0.8rem + 1.4vw, 2.125rem); /* 34px  General Sans Bold, tracking 20% */
-  --fs-body: clamp(1.125rem, 1.07rem + 0.22vw, 1.25rem); /* 20px  General Sans Regular, lh 1.65 */
-  --fs-ui: 1.125rem; /* 18px  General Sans Medium, nav + footer */
-  --fs-small: 1rem; /* 16px  General Sans Italic, captions */
+  /*
+   * Large screens (FROSA_DESIGN_SYSTEM.md §5, "Large screens"). Up to 1600px nothing here changes.
+   * From 1600px, --grow runs from 0 to 1280px (reached at 2880px) and a few bounded units follow it:
+   *   --r       the content scale: 1rem → 1.2rem. Type, text measures and the composition field.
+   *   --r-soft  small text (captions, labels, UI): 1rem → 1.1rem.
+   *   --rm      media and containers: 1rem → 1.3rem, so imagery gains the most from the space.
+   * Everything else (spacing in rem, product rebuilds, icons) keeps its size, and the root font
+   * size never changes: the site is not zoomed, only these tokens grow.
+   */
+  --grow: clamp(0px, 100vw - 1600px, 1280px);
+  --r: calc(1rem + var(--grow) * 0.0025);
+  --r-soft: calc(1rem + var(--grow) * 0.00125);
+  --rm: calc(1rem + var(--grow) * 0.00375);
+
+  /* Type scale — desktop values match Figma at 1280px, scaled down fluidly to 375px; the
+     largest value grows with --r on large screens */
+  --fs-display: clamp(2rem, 1.4rem + 2.95vw, calc(3.75 * var(--r))); /* 60px  Libre Baskerville Bold, lh 1.25 */
+  --fs-statement: clamp(1.75rem, 1.44rem + 1.33vw, calc(2.5 * var(--r))); /* 40px  Libre Baskerville Bold, lh 1.25 */
+  --fs-label: clamp(1.125rem, 0.8rem + 1.4vw, calc(2.125 * var(--r))); /* 34px  General Sans Bold, tracking 20% */
+  --fs-body: clamp(1.125rem, 1.07rem + 0.22vw, calc(1.25 * var(--r))); /* 20px  General Sans Regular, lh 1.65 */
+  --fs-ui: calc(1.125 * var(--r-soft)); /* 18px  General Sans Medium, nav + footer */
+  --fs-small: calc(1 * var(--r-soft)); /* 16px  General Sans Italic, captions */
   --fs-dropcap: 2.65em; /* 53px at 20px body */
 
   /* Editorial reading scale (About my work). Values at 1280px → 375px. */
-  --fs-section: clamp(1.875rem, 1.3rem + 2.25vw, 3.125rem); /* 50 → 30  section headings */
-  --fs-step: clamp(1.5rem, 1.25rem + 0.8vw, 1.875rem); /* 30 → 24  process step titles */
-  --fs-subtitle: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem); /* 24 → 20  smaller section titles, General Sans 600 */
-  --fs-item: clamp(1.375rem, 1.15rem + 0.75vw, 1.75rem); /* 28 → 22  tool names */
-  --fs-intro: clamp(1.125rem, 1.04rem + 0.36vw, 1.3125rem); /* 21 → 18  section introductions */
-  --fs-reading: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem); /* 19 → 17  reading copy */
-  --fs-meta: 0.8125rem; /* 13  numbers and small labels */
-  --fs-caption: 0.875rem; /* 14  captions and notes under images (FROSA_DESIGN_SYSTEM.md §3) */
-  --fs-coda: clamp(1.5rem, 1.2rem + 1.05vw, 2.125rem); /* 34 → 25  closing statement */
+  --fs-section: clamp(1.875rem, 1.3rem + 2.25vw, calc(3.125 * var(--r))); /* 50 → 30  section headings */
+  --fs-step: clamp(1.5rem, 1.25rem + 0.8vw, calc(1.875 * var(--r))); /* 30 → 24  process step titles */
+  --fs-subtitle: clamp(1.25rem, 1.15rem + 0.4vw, calc(1.5 * var(--r))); /* 24 → 20  smaller section titles, General Sans 600 */
+  --fs-item: clamp(1.375rem, 1.15rem + 0.75vw, calc(1.75 * var(--r))); /* 28 → 22  tool names */
+  --fs-intro: clamp(1.125rem, 1.04rem + 0.36vw, calc(1.3125 * var(--r))); /* 21 → 18  section introductions */
+  --fs-reading: clamp(1.0625rem, 1rem + 0.25vw, calc(1.1875 * var(--r))); /* 19 → 17  reading copy */
+  --fs-meta: calc(0.8125 * var(--r-soft)); /* 13  numbers and small labels */
+  --fs-caption: calc(0.875 * var(--r-soft)); /* 14  captions and notes under images (FROSA_DESIGN_SYSTEM.md §3) */
+  --fs-coda: clamp(1.5rem, 1.2rem + 1.05vw, calc(2.125 * var(--r))); /* 34 → 25  closing statement */
   --lh-heading: 1.12;
   --lh-reading: 1.65;
 
@@ -65,9 +80,9 @@
   --space-xl: 1.5rem;
 
   /* Layout */
-  --container: 65.625rem; /* 115px margins at 1280px */
+  --container: calc(65.625 * var(--rm)); /* 1050px (115px margins at 1280px); 1365px at most */
   --gutter: 1rem;
-  --measure-narrow: 16rem; /* the editorial body column (≈255px in Figma) */
+  --measure-narrow: calc(16 * var(--r)); /* the editorial body column (≈255px in Figma); 307px at most */
   /* Serif statements: 11.6 × their size (464px at 40px, Figma ≈461px), so a statement keeps the
      same line breaks at every width and always overhangs the narrow body column on both sides.
      Rule: statement and narrow body sit centred on one axis, both left-aligned. */
@@ -77,15 +92,26 @@
   /* Where a heading starts: a short lead to the left of the narrow body column (Figma: 75–98px at
      1280), so the heading sits near the centre, not far out to the left. Percentages resolve
      against the heading's parent, which is always centred on the page. */
-  --heading-lead: clamp(2.5rem, 6.25vw, 5rem);
+  --heading-lead: clamp(2.5rem, 6.25vw, calc(5 * var(--r)));
   --heading-start: max(0px, calc(50% - var(--measure-narrow) / 2 - var(--heading-lead)));
 
   /* Editorial grid — 28 columns across the viewport at desktop (51.4px cells at 1440px), the
      scale of the case studies (Arctic Arena). Cell size is relative to each section's width
-     (container query units), so every grid region on the page shares one rhythm. */
+     (container query units), so every grid region on the page shares one rhythm.
+     On large screens (Section.module.css): from 1600px the grid gains two columns at a time
+     (steps below) so the square stays 51–70px, and compositions are laid out on a centred
+     field of --field-cols squares (--field-offset from the edge); up to 1600px the field is
+     the whole width. */
   --grid-cols: 28;
-  /* Minimum space between any text and the grid (rule: text never on or next to the grid) */
+  --field-cols: 28;
+  /* one square on a 1600px screen: the size images are capped at (thumbnails, the film) */
+  --cell-1600: calc(100rem / 28);
+  /* Technical minimum between any text and a grid line (never the intended spacing: the
+     editorial clearance comes from the composition, see --grid-extend) */
   --grid-gap: 1.5rem;
+  /* Large screens: a margin block may gain at most this many whole cells beyond its design,
+     and only on the far side from the text (the designed clearance to the text is kept) */
+  --grid-extend: 4;
 
   /* Motion */
   --ease-out: cubic-bezier(0.19, 0.8, 0.22, 1);
@@ -99,11 +125,41 @@
 @media (max-width: 1023px) {
   :root {
     --grid-cols: 18;
+    --field-cols: 18;
   }
 }
 
 @media (max-width: 599px) {
   :root {
     --grid-cols: 10;
+    --field-cols: 10;
   }
 }
+
+/* Large screens: more squares, not bigger ones. Generated so the square follows the content
+   scale (a 28-square field growing from 1600 to 1920px with --r): an even count, so the field
+   stays centred on whole squares; the square stays between 56 and 70px. */
+@media (min-width: 1678px) { :root { --grid-cols: 30; } }
+@media (min-width: 1838px) { :root { --grid-cols: 32; } }
+@media (min-width: 2006px) { :root { --grid-cols: 34; } }
+@media (min-width: 2182px) { :root { --grid-cols: 36; } }
+@media (min-width: 2369px) { :root { --grid-cols: 38; } }
+@media (min-width: 2565px) { :root { --grid-cols: 40; } }
+@media (min-width: 2772px) { :root { --grid-cols: 42; } }
+@media (min-width: 2949px) { :root { --grid-cols: 44; } }
+@media (min-width: 3086px) { :root { --grid-cols: 46; } }
+@media (min-width: 3223px) { :root { --grid-cols: 48; } }
+@media (min-width: 3361px) { :root { --grid-cols: 50; } }
+@media (min-width: 3498px) { :root { --grid-cols: 52; } }
+@media (min-width: 3635px) { :root { --grid-cols: 54; } }
+@media (min-width: 3772px) { :root { --grid-cols: 56; } }
+@media (min-width: 3909px) { :root { --grid-cols: 58; } }
+@media (min-width: 4046px) { :root { --grid-cols: 60; } }
+@media (min-width: 4183px) { :root { --grid-cols: 62; } }
+@media (min-width: 4320px) { :root { --grid-cols: 64; } }
+@media (min-width: 4458px) { :root { --grid-cols: 66; } }
+@media (min-width: 4595px) { :root { --grid-cols: 68; } }
+@media (min-width: 4732px) { :root { --grid-cols: 70; } }
+@media (min-width: 4869px) { :root { --grid-cols: 72; } }
+@media (min-width: 5006px) { :root { --grid-cols: 74; } }
+

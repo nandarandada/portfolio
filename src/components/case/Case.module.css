@@ -7,25 +7,12 @@
 
 .case {
   background: var(--case-base);
-  /* a finer grid on case pages: smaller squares than the rest of the site */
-  --grid-cols: 28;
   /* section titles sit a shorter lead left of their text (32px, not 80px), so the title and text
      read as one block nearer the centre (as the About and Work ending sections) */
   --heading-lead: clamp(1rem, 2.5vw, 2rem);
   --heading-start: max(0px, calc(50% - var(--measure-narrow) / 2 - var(--heading-lead)));
 }
 
-@media (max-width: 1023px) {
-  .case {
-    --grid-cols: 18;
-  }
-}
-
-@media (max-width: 599px) {
-  .case {
-    --grid-cols: 10;
-  }
-}
 
 /* the dark page: grain multiplied over the project's near-black purple */
 .case .base {
@@ -66,11 +53,20 @@
    wide, with --grid-gap to the content. Where the screen is too narrow for that next to the
    1050px column, the column narrows instead (the grid is never dropped). */
 .case .section {
+  /* the column's width at this screen size: 1050px, growing with --rm on large screens */
+  --case-column: calc(65.625 * var(--rm));
+  /* the editorial clearance between the side grid and the column: the 24px minimum, plus room
+     that grows on large screens so the grid never crowds the content */
+  --case-clearance: calc(var(--grid-gap) + var(--grow) * 0.05);
   --case-side: max(
     calc(var(--cell) * 2),
-    round(down, calc((100cqw - 65.625rem) / 2 - var(--grid-gap)), var(--cell))
+    min(
+      round(down, calc((100cqw - var(--case-column)) / 2 - var(--case-clearance)), var(--cell)),
+      /* never more than its 1440px width (3 squares) plus --grid-extend: the margin isn't filled */
+      calc(var(--cell) * (3 + var(--grid-extend)))
+    )
   );
-  --container: min(65.625rem, calc(100cqw - 2 * (var(--case-side) + var(--grid-gap))));
+  --container: min(var(--case-column), calc(100cqw - 2 * (var(--case-side) + var(--grid-gap))));
   --margin-cells: var(--case-side);
 }
 
@@ -130,13 +126,13 @@
 
 /* a block as narrow as the editorial text column, centred */
 .narrow {
-  width: min(100%, 34rem);
+  width: min(100%, calc(34 * var(--r)));
   margin-inline: auto;
 }
 
 /* editorial decisions: a narrow column, number above a short serif title, then the text */
 .narrow.editorial {
-  width: min(100%, 22rem);
+  width: min(100%, calc(22 * var(--r)));
 }
 
 .editorial .decision {
@@ -194,7 +190,7 @@
 
 /* wider than the text container: the large final screen */
 .wide {
-  width: min(100% - 2 * var(--gutter), 80rem);
+  width: min(100% - 2 * var(--gutter), calc(80 * var(--rm)));
   margin-inline: auto;
 }
 
@@ -233,7 +229,7 @@
 }
 
 .columnWide {
-  width: min(100%, 34rem);
+  width: min(100%, calc(34 * var(--r)));
 }
 
 .columnLabel {
@@ -306,7 +302,7 @@
 }
 
 .heroTitle {
-  font-size: clamp(3rem, 1.4rem + 6.4vw, 6rem); /* 96px at 1280 */
+  font-size: clamp(3rem, 1.4rem + 6.4vw, calc(6 * var(--r))); /* 96px at 1280 */
   line-height: var(--lh-display); /* 1.25 */
   white-space: nowrap;
 }
@@ -319,7 +315,7 @@
   width: fit-content;
   min-width: min(100%, 40rem);
   /* never wider than the narrow measure: a longer title wraps instead of pushing the block left */
-  max-width: min(48rem, calc(100vw - 2 * var(--gutter)));
+  max-width: min(calc(48 * var(--r)), calc(100vw - 2 * var(--gutter)));
   position: relative;
   left: 50%;
   translate: -50% 0;
@@ -339,7 +335,7 @@
 }
 
 .heroColumn .disciplines {
-  max-width: 34rem;
+  max-width: calc(34 * var(--r));
 }
 
 .heroColumn .columnBody {
@@ -420,7 +416,7 @@
 
 /* the brief's words: General Sans Bold 34px at 1280 in Figma (330:5400), larger than the site strip */
 .briefStrip {
-  font-size: clamp(1.25rem, 0.5rem + 2.1vw, 2.125rem);
+  font-size: clamp(1.25rem, 0.5rem + 2.1vw, calc(2.125 * var(--r)));
 }
 
 .identity {
@@ -501,6 +497,13 @@
   background: rgb(255 255 255 / 0.04);
 }
 
+/* screen recordings are 1280px wide: on larger screens the frame stops there and is centred,
+   so the recording is never shown upscaled (the page's own colour or paper shows around it) */
+.frame:has(> video) {
+  max-width: 80rem;
+  margin-inline: auto;
+}
+
 .asset {
   display: block;
   width: 100%;
@@ -529,7 +532,7 @@
 }
 
 .caption {
-  max-width: 28rem;
+  max-width: calc(28 * var(--r));
   margin-top: 0.875rem;
   font-family: var(--font-ui);
   font-size: var(--fs-caption);
@@ -609,7 +612,7 @@
   right: clamp(1rem, 2vw, 1.75rem);
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(2.5rem, 1.5rem + 4vw, 5.5rem);
+  font-size: clamp(2.5rem, 1.5rem + 4vw, calc(5.5 * var(--r)));
   line-height: 1;
   color: var(--accent);
   opacity: 0.16;
@@ -620,7 +623,7 @@
   position: relative;
   display: grid;
   gap: 0.625rem;
-  max-width: 30rem;
+  max-width: calc(30 * var(--r));
 }
 
 .placeholderId {
@@ -711,7 +714,7 @@
 .brandColumn {
   display: grid;
   gap: clamp(4rem, 8vw, 7rem);
-  width: min(100%, 34rem);
+  width: min(100%, calc(34 * var(--r)));
   margin-inline: auto;
 }
 
@@ -826,7 +829,7 @@
 .noteBlock {
   display: grid;
   gap: 0.75rem;
-  max-width: 24rem;
+  max-width: calc(24 * var(--r));
 }
 
 /* ── Closing ────────────────────────────────────────────────────────── */
@@ -845,7 +848,7 @@
 }
 
 .closingText {
-  max-width: 36rem;
+  max-width: calc(36 * var(--r));
   font-family: var(--font-display);
   font-weight: 700;
   font-size: var(--fs-step);
