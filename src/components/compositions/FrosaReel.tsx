@@ -235,9 +235,10 @@ export function FrosaReel() {
         {WORKS.map((w, i) =>
           (i === active || i === upcoming || i === leaving) && w.thumb ? (
             // a page keeps the same key, so it is already scrolling when it cuts in; a logo is
-            // mounted again when it is shown (its files already loaded), so its intro plays whole
+            // mounted again when it is shown (its files already loaded), so its intro plays whole,
+            // and keeps that key while it fades out, so it leaves as it was (not restarted)
             <div
-              key={isLogo(w) && i !== active ? `${w.slug}-ahead` : w.slug}
+              key={isLogo(w) && i === upcoming ? `${w.slug}-ahead` : w.slug}
               className={styles.slot}
               data-state={i === active ? 'on' : i === leaving ? 'leaving' : 'ahead'}
             >

@@ -264,9 +264,12 @@ function LogoSequence({ thumb, on, every = 2600, wide = false }: { thumb: Extrac
   const [index, setIndex] = useState(0);
   useEffect(() => {
     if (!on || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const id = window.setInterval(() => setIndex((i) => (i + 1) % thumb.frames.length), every);
+    // in the film (wide) each version shows once, the last one staying until the cut; on the
+    // Work page they keep taking turns
+    const last = thumb.frames.length - 1;
+    const id = window.setInterval(() => setIndex((i) => (wide ? Math.min(i + 1, last) : (i + 1) % thumb.frames.length)), every);
     return () => window.clearInterval(id);
-  }, [on, thumb.frames.length, every]);
+  }, [on, thumb.frames.length, every, wide]);
   // in a wide slot each logo sits whole in a box of its own shape, so its overlay can sit on it
   if (wide && thumb.ratio) {
     return (
@@ -336,7 +339,7 @@ export function WorkThumb({ thumb, pace, wide = false }: { thumb: Thumb; pace?: 
       <div className={styles.stage}>
         {thumb.kind === 'arctic-art' && <ArcticLoop alt={thumb.alt} background={thumb.background} on={on} />}
         {thumb.kind === 'logo' && <LogoLoop src={thumb.src} alt={thumb.alt} on={on} every={wide ? 60000 : 6000} slow={wide ? 1.8 : 1} />}
-        {thumb.kind === 'logos' && <LogoSequence thumb={thumb} on={on} every={wide ? 2500 : 2600} wide={wide} />}
+        {thumb.kind === 'logos' && <LogoSequence thumb={thumb} on={on} every={wide ? 3000 : 2600} wide={wide} />}
         {thumb.kind === 'page' && <ScrollingPage thumb={thumb} on={visible} pace={pace} />}
         {thumb.kind === 'scene' && (
           <img
