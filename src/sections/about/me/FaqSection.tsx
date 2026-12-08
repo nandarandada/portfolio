@@ -71,6 +71,17 @@ function FaqItem({ item }: { item: FaqItemData }) {
       </summary>
       <div ref={answer} className={styles.answer}>
         <p>{item.answer}</p>
+        {item.image && (
+          <img
+            src={item.image.src}
+            alt={item.image.alt}
+            width={item.image.width}
+            height={item.image.height}
+            loading="lazy"
+            decoding="async"
+            className={styles.photo}
+          />
+        )}
         {item.link && (
           <TextLink href={item.link.href} className={styles.link}>
             {item.link.label} <span aria-hidden="true">→</span>

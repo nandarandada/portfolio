@@ -62,7 +62,8 @@ export const fromPhotoshop = {
   headline: 'From Photoshop to product strategy.',
   body: [
     'Over 12 years in design, from visual identities and digital experiences to UX research and product strategy.',
-    'The tools have changed. My attention to detail hasn’t.',
+    'I started in Photoshop. Today AI is my main tool for documenting, designing, building and testing every solution.',
+    'The tools have changed. My care for the people who use what I design hasn’t.',
   ],
   /** Presenting at an all-hands, kept in the photo's own portrait format. */
   media: {
@@ -154,11 +155,12 @@ export const languages = {
   ],
 };
 
-export type FaqItem = { question: string; answer: string; link?: { label: string; href: string } };
+export type FaqItem = { question: string; answer: string; link?: { label: string; href: string }; image?: { src: string; alt: string; width: number; height: number } };
 
 /**
  * FAQ at the end of About me, replacing the languages block. Every answer restates something the
- * site already says (contact page, About my work, the timeline, the industries band): no new claims.
+ * site already says (contact page, About my work, the timeline, the industries band), apart from
+ * the free-time answer, which is in Fernanda’s own words.
  */
 export const faq = {
   label: 'FAQ',
@@ -195,6 +197,12 @@ export const faq = {
     {
       question: 'Which tools do you use?',
       answer: 'Figma for design systems and collaborative design. AI-assisted tools for exploration and for vibe coding the final front end, which developers then review, guided by design-system documentation I write so the quality holds. My visual foundation started in Photoshop and Sketch.',
+    },
+    {
+      // free time: Fernanda's own words, 2026-12-08
+      question: 'What do you do outside work?',
+      answer: 'I love ice hockey, swimming and rowing, and in my free time I dance and paint. At home, I share life with my husband and our two cats, Alpargata and Lina.',
+      image: { src: '/about/faq-ice-hockey.webp', alt: 'Fernanda Rosa at an ice hockey game, in a white team jersey, holding popcorn and a coffee beside the rink.', width: 768, height: 1024 },
     },
     {
       question: 'How can I get in touch?',

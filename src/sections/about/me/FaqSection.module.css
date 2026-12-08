@@ -97,7 +97,19 @@
   font-family: var(--font-body);
   font-size: var(--fs-body);
   line-height: var(--lh-body);
+}
+
+/* the text is softened; a photo in an answer keeps its full colour */
+.answer > :not(.photo) {
   opacity: var(--opacity-soft);
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 0.25rem;
+  border-radius: 10px;
 }
 
 /* the answer is body text: the narrow column, centred on the page (a lead in from the question) */
