@@ -209,7 +209,7 @@ export const projects: Project[] = [
     order: 3,
     period: '2022',
     categories: ['ux'],
-    thumb: { kind: 'page', src: '/work/great-pet-living/home-desktop.webp', alt: 'The Great Pet Living home page, scrolling.', width: 1600, height: 9028, device: 'desktop', background: '#004A3E', chrome: false , elements: [{ src: '/work/great-pet-living/category-entertainment.webp', x: 1, y: 30, w: 17, motion: 'float', tilt: -6, card: true }, { src: '/work/great-pet-living/category-pet-travel.webp', x: 82, y: 12, w: 16, motion: 'float', tilt: 5, delay: 1.4, card: true }] },
+    thumb: { kind: 'page', src: '/work/great-pet-living/home-desktop-r2.webp', alt: 'The Great Pet Living home page, scrolling.', width: 1600, height: 9028, device: 'desktop', background: '#004A3E', chrome: false , elements: [{ src: '/work/great-pet-living/category-entertainment.webp', x: 1, y: 30, w: 17, motion: 'float', tilt: -6, card: true }, { src: '/work/great-pet-living/category-pet-travel.webp', x: 82, y: 12, w: 16, motion: 'float', tilt: 5, delay: 1.4, card: true }] },
   },
   {
     slug: 'the-lanners',

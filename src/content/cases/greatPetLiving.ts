@@ -164,7 +164,7 @@ export const explorations = {
       tab: 'Approved',
       title: 'Approved',
       text: 'Posters brought styles from other kinds of design work into the interface. The categories became cut-out collages, which I made.',
-      page: page('GL-13', 'Approved, full home page', 'home-desktop.webp', 'The approved home page, top to bottom: cards on offset blocks, collaged categories, an outlined headline, the community band, what’s new, trend week, quizzes, sign-up and the footer.', [1600, 9028], 'home-desktop-small.webp'),
+      page: page('GL-13', 'Approved, full home page', 'home-desktop-r2.webp', 'The approved home page, top to bottom: cards on offset blocks, collaged categories, an outlined headline, the community band, what’s new, trend week, quizzes, sign-up and the footer.', [1600, 9028], 'home-desktop-small.webp'),
       summary: {
         explored: 'Poster-inspired composition; categories as cut-out collages.',
         response: 'Approved.',

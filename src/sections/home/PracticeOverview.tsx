@@ -83,7 +83,14 @@ function ProcessCycle() {
   return (
     <figure className={styles.cycle}>
       <figcaption className={styles.cycleLabel}>{label}</figcaption>
-      <svg viewBox="0 0 1000 580" className={styles.cycleArt} aria-hidden="true">
+      <div className={styles.cycleDrawing} aria-hidden="true">
+      {/* a dot travelling round the loop, clockwise from Build (hidden under reduced motion): a
+          turning ring under the drawing, so the GPU moves it and the drawing never repaints */}
+      <span
+        className={styles.cycleOrbit}
+        style={{ left: `${((RING.cx - RING.r) / 1000) * 100}%`, top: `${((RING.cy - RING.r) / 580) * 100}%`, width: `${((RING.r * 2) / 1000) * 100}%` }}
+      />
+      <svg viewBox="0 0 1000 580" className={styles.cycleArt}>
         <defs>
           <marker id="cycle-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
             <path d="M 0 0 L 10 5 L 0 10 z" className="cycle-arrow-head" />
@@ -96,14 +103,6 @@ function ProcessCycle() {
         {degs.map((d, i) => (
           <path key={d} d={arc(d, degs[(i + 1) % 4] + (i === 3 ? 360 : 0))} className={i === 3 ? 'cycle-line cycle-return' : 'cycle-line'} markerEnd="url(#cycle-arrow)" fill="none" />
         ))}
-        {/* a dot travelling round the loop, clockwise from Build (hidden under reduced motion) */}
-        <circle r={6} className="cycle-runner">
-          <animateMotion
-            dur="9s"
-            repeatCount="indefinite"
-            path={`M ${RING.cx - RING.r} ${RING.cy} A ${RING.r} ${RING.r} 0 1 1 ${RING.cx + RING.r} ${RING.cy} A ${RING.r} ${RING.r} 0 1 1 ${RING.cx - RING.r} ${RING.cy}`}
-          />
-        </circle>
         {/* centre of the loop: the way back round */}
         <text textAnchor="middle" className="cycle-centre">
           <tspan x={RING.cx} y={RING.cy - 4} className="cycle-centre-mark">↻</tspan>
@@ -126,6 +125,7 @@ function ProcessCycle() {
           </g>
         ))}
       </svg>
+      </div>
       <ol className={styles.cycleSteps}>
         {steps.map((step, i) => (
           <li key={step.title} className={styles.cycleStep}>

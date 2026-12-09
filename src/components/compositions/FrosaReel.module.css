@@ -42,6 +42,11 @@
   visibility: hidden;
 }
 
+/* the next work waits still: its motion starts when it comes on, not unseen beforehand */
+.slot[data-state='ahead'] * {
+  animation-play-state: paused !important;
+}
+
 .slot[data-state='leaving'] {
   z-index: 0;
 }

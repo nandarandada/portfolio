@@ -15,12 +15,24 @@
   animation-play-state: paused !important;
 }
 
+/* off screen nothing inside moves (an inline SVG's own animations would otherwise run every
+   frame unseen); each picks up where it was once the thumbnail is back in view */
+.thumb:not([data-on]) .stage *,
+.thumb:not([data-on]) .stage *::before,
+.thumb:not([data-on]) .stage *::after {
+  animation-play-state: paused !important;
+}
+
 /* ── Brand: the Arctic Arena key art, cropped to the slot from its centre ── */
 .art {
   position: absolute;
   inset: 0;
   display: grid;
   place-items: center;
+  /* its own layer: the artwork's glow and dots repaint every frame, and only this box redraws
+     (not the whole film band, which on a 4K screen is several times larger) */
+  contain: paint;
+  will-change: transform;
 }
 
 .art > * {

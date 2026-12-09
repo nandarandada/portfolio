@@ -76,10 +76,11 @@
   }
 }
 
+/* opacity only: the stars carry a glow filter, and changing their size made the browser lay out
+   and redraw all sixty every frame (heavy on 4K screens); a fade alone reads the same at their size */
 @keyframes aa-twinkle {
   50% {
     opacity: 0.35;
-    transform: scale(0.8);
   }
 }
 
