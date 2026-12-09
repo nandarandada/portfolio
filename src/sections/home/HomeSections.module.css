@@ -142,6 +142,9 @@
   .overviewText {
     align-self: flex-start;
     max-width: calc(30 * var(--r));
+    /* the panel starts under the grid band, so the title keeps a square of air above it, as on
+       large screens (the negative top margin pulled it up against the band's last line) */
+    margin-top: 0;
   }
 
   .overviewFrame {
