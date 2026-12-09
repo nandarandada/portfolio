@@ -20,14 +20,14 @@ const app = (
 );
 
 // Each page is saved by the build with its content already in it (scripts/og/pages.mjs), marked
-// with its own address. When that matches, the app takes the page over as it is (hydrates), with
-// a case study downloaded first so nothing waits on it; any other address (an unknown one served
-// the home page) is drawn fresh.
+// with its own address ("404" on the page served for unknown addresses). When that matches, the
+// app takes the page over as it is (hydrates), with a case study downloaded first so nothing
+// waits on it; anything else is drawn fresh.
 const saved = root.dataset.path;
 const here = pathname.replace(/\/$/, '') || '/';
 const slug = /\/work\/([\w-]+)$/.exec(here)?.[1];
 void Promise.all([prepareLocale(locale), slug ? loadCase(slug).catch(() => undefined) : undefined]).then(() => {
-  if (saved && saved === here) {
+  if (saved && (saved === here || saved === '404')) {
     hydrateRoot(root, app);
   } else {
     root.replaceChildren();

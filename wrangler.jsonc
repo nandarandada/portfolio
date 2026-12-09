@@ -5,7 +5,8 @@
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist",
-    // the site is a single-page app: any address without a file (e.g. /de/work/ran) gets index.html
-    "not_found_handling": "single-page-application"
+    // every page has its own saved file (scripts/og/pages.mjs); any other address gets the
+    // nearest 404.html (/de/… → /de/404.html) with a real 404 status
+    "not_found_handling": "404-page"
   }
 }

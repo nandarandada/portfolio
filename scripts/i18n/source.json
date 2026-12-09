@@ -2951,6 +2951,8 @@
   "Pause video",
   "Play video",
   "Pause animations",
-  "Play animations"
+  "Play animations",
+  "The address may be mistyped, or the page may have moved. You can continue from here:",
+  "Places to continue"
  ]
 }

@@ -1,6 +1,7 @@
 import { BackToTop } from '../components/layout/BackToTop';
 import { useParams } from 'react-router-dom';
 import { PlaceholderPage } from './PlaceholderPage';
+import { NotFoundPage } from './NotFoundPage';
 import { findProject, workTypeLabels } from '../content/projects';
 import { Suspense } from 'react';
 import { caseFooterColors, caseStudies, readyCase } from './cases';
@@ -38,6 +39,4 @@ export function ProjectPage() {
   return <PlaceholderPage title={project.title} note={note} />;
 }
 
-export function NotFoundPage() {
-  return <PlaceholderPage title={t("Page not found")} note={t("This page doesn’t exist.")} />;
-}
+export { NotFoundPage };

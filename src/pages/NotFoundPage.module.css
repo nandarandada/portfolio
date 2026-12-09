@@ -1,0 +1,97 @@
+/* The 404 page: Contact's composition (text left, a panel over the grid at the right) */
+.page {
+  min-height: calc(var(--cell) * 13);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: calc(var(--field-offset) + var(--cell) * 15 - var(--container-offset)) minmax(0, 1fr);
+  grid-template-areas: 'intro card';
+  column-gap: var(--cell);
+  padding-top: calc(var(--cell) * 5);
+  padding-bottom: calc(var(--cell) * 4);
+}
+
+.intro {
+  grid-area: intro;
+  display: grid;
+  align-content: start;
+  gap: 2.5rem;
+}
+
+.body {
+  max-width: calc(28 * var(--r));
+  opacity: var(--opacity-soft);
+}
+
+/* the ways on: one row of links, the same rhythm as Contact's topics */
+.ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em 2em;
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: var(--fs-ui);
+}
+
+/* a compact panel at the right, over the grid block (whole cells wide, snapped to the grid) */
+.cardWrap {
+  grid-area: card;
+  align-self: start;
+  justify-self: end;
+  width: calc(var(--cell) * 5);
+  margin-top: calc(var(--cell) * 1);
+}
+
+.card {
+  display: grid;
+  gap: var(--space-md);
+  padding: 2.5rem var(--space-xl);
+}
+
+/* the code at the page heading's size, in red */
+.code {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-display);
+  line-height: 1;
+  color: var(--color-red);
+}
+
+.codeLabel {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: var(--fs-small);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+@media (max-width: 1023px) {
+  .inner {
+    grid-template-columns: 1fr;
+    grid-template-areas: 'card' 'intro';
+    row-gap: 2.5rem;
+    padding-top: 9.375rem;
+    padding-bottom: 6rem;
+  }
+
+  .cardWrap {
+    justify-self: start;
+    width: auto;
+    margin-top: 0;
+  }
+
+  .card {
+    padding: 0;
+  }
+}
+
+/* phones: the four ways in two columns, so none is left alone on a line */
+@media (max-width: 599px) {
+  .ways {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    gap: 0.75em 2.5em;
+  }
+}

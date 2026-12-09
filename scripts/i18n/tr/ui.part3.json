@@ -16,5 +16,7 @@
  "301": ["Pausar vídeo", "Pausar vídeo", "Video pausieren"],
  "302": ["Reproducir vídeo", "Reproduzir vídeo", "Video abspielen"],
  "303": ["Pausar animaciones", "Pausar animações", "Animationen pausieren"],
- "304": ["Reproducir animaciones", "Reproduzir animações", "Animationen abspielen"]
+ "304": ["Reproducir animaciones", "Reproduzir animações", "Animationen abspielen"],
+ "305": ["Puede que la dirección esté mal escrita o que la página se haya movido. Puedes seguir desde aquí:", "Talvez o endereço esteja digitado errado ou a página tenha mudado de lugar. Você pode continuar daqui:", "Vielleicht ist die Adresse falsch geschrieben oder die Seite wurde verschoben. Von hier aus können Sie weitergehen:"],
+ "306": ["Lugares para continuar", "Lugares para continuar", "Wege von hier"]
 }

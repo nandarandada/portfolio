@@ -135,5 +135,27 @@ for (const path of paths) {
     written++;
   }
 }
+// the page for addresses that don't exist, one per language: Cloudflare serves the nearest
+// 404.html with a real 404 status (wrangler.jsonc), so /de/irgendwas gets the German one
+for (const locale of Object.keys(LOCALES)) {
+  const prefix = LOCALES[locale].prefix;
+  const title = `${tr(locale, 'Page not found')} — Frosa`;
+  let html = template.replace('<html lang="en">', `<html lang="${LOCALES[locale].tag}">`);
+  html = html.replace(/<title>[^<]*<\/title>/, `<title>${attr(title)}</title>`);
+  html = setMeta(html, 'og:title', title);
+  html = setMeta(html, 'robots', 'noindex', 'name');
+  try {
+    // any address the routes don't know draws the same page; the browser takes it over as it is
+    const body = await render(`${prefix}/404`, locale, locale === 'en' ? {} : dicts[locale]);
+    html = html.replace('<div id="root"></div>', `<div id="root" data-path="404">${body}</div>`);
+  } catch (error) {
+    console.warn(`pages: could not render the ${locale} 404 page: ${error.message}`);
+  }
+  const out = join(DIST, prefix, '404.html');
+  if (!existsSync(dirname(out))) mkdirSync(dirname(out), { recursive: true });
+  writeFileSync(out, html);
+  written++;
+}
+
 rmSync(SSR_OUT, { recursive: true, force: true });
 console.log(`pages: wrote ${written} HTML files${SITE ? '' : ' (no SITE_URL: addresses are relative)'}`);
