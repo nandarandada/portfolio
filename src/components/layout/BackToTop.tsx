@@ -14,6 +14,9 @@ export function BackToTop() {
   const [shown, setShown] = useState(false);
   const [colours, setColours] = useState<CSSProperties>({});
   const { pathname } = useLocation();
+  // the portal needs <body>: none in the saved HTML, so it appears once the page is running
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
 
   // the button lives on <body>, outside the case's colour scope: read the palette from the page.
   // Case studies download on demand, so the theme may arrive after the route changes: read it
@@ -55,6 +58,7 @@ export function BackToTop() {
   };
   // rendered on <body>: the page wrapper is transformed (page transitions), which would pin a
   // fixed element to the page instead of the screen
+  if (!mounted) return null;
   return createPortal(
     <button
       type="button"

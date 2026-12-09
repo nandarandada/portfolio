@@ -1,16 +1,18 @@
 /**
  * Runs after `vite build`: writes one HTML file per page and language into dist/, each a copy of
  * the built index.html with that page's own title, description, share image, canonical address and
- * language alternates. The app itself is unchanged (it starts the same way from any of them); the
- * files exist for readers that don't run JavaScript: LinkedIn, WhatsApp, Slack and other link
- * previews, and search engines' first pass.
+ * language alternates, and the page itself already rendered inside it (src/entry-server.tsx).
+ * The files exist for readers that don't run JavaScript: AI assistants, LinkedIn, WhatsApp, Slack
+ * and other link previews, and search engines. In the browser the app takes the page over as it is
+ * (src/main.tsx), so visitors see the same site.
  *
  * Files are named /work/ran.html, /de/work/ran.html, /de.html…, which Cloudflare serves for
  * /work/ran, /de/work/ran and /de. Usage: node scripts/og/pages.mjs (part of `npm run build`).
  */
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 import { dirname, join } from 'node:path';
-import { createServer, loadEnv } from 'vite';
+import { build, createServer, loadEnv } from 'vite';
 
 const DIST = 'dist';
 const env = loadEnv('production', '.', '');
@@ -61,6 +63,38 @@ const setMeta = (html, key, value, by = 'property') => {
   return re.test(html) ? html.replace(re, `$1${attr(value)}$2`) : html.replace('</head>', `    <meta ${by}="${key}" content="${attr(value)}" />\n  </head>`);
 };
 
+// React's production build for the renderer, as in the browser (no development-only warnings)
+process.env.NODE_ENV = 'production';
+
+// the page renderer, built for Node (outside dist/, so it is never published)
+const SSR_OUT = 'node_modules/.frosa-ssr';
+await build({ logLevel: 'warn', build: { ssr: 'src/entry-server.tsx', outDir: SSR_OUT, copyPublicDir: false, emptyOutDir: true, manifest: false, chunkSizeWarningLimit: 100000 } });
+const { render } = await import(pathToFileURL(join(SSR_OUT, 'entry-server.js')).href);
+
+// a case study is its own download with its own stylesheet: its saved page links both, so it shows
+// styled at once and the browser can take it over without waiting
+const MANIFEST = join(DIST, '.vite', 'manifest.json');
+const manifest = JSON.parse(readFileSync(MANIFEST, 'utf8'));
+rmSync(join(DIST, '.vite'), { recursive: true, force: true });
+const registry = readFileSync('src/pages/cases/index.ts', 'utf8');
+const caseFiles = Object.fromEntries([...registry.matchAll(/['"]?([\w-]+)['"]?:\s*\(\)\s*=>\s*import\('\.\/(\w+)'\)/g)].map((m) => [m[1], `src/pages/cases/${m[2]}.tsx`]));
+const entryCss = new Set(Object.values(manifest).filter((c) => c.isEntry).flatMap((c) => c.css || []));
+function caseAssets(slug) {
+  const key = caseFiles[slug];
+  if (!key || !manifest[key]) return '';
+  const css = new Set();
+  const js = new Set();
+  const walk = (k, seen = new Set()) => {
+    if (seen.has(k) || !manifest[k] || manifest[k].isEntry) return;
+    seen.add(k);
+    js.add(manifest[k].file);
+    (manifest[k].css || []).forEach((c) => entryCss.has(c) || css.add(c));
+    (manifest[k].imports || []).forEach((i) => walk(i, seen));
+  };
+  walk(key);
+  return [...[...css].map((c) => `<link rel="stylesheet" href="/${c}" />`), ...[...js].map((f) => `<link rel="modulepreload" href="/${f}" />`)].join('\n    ');
+}
+
 const template = readFileSync(join(DIST, 'index.html'), 'utf8');
 const paths = ['/', '/work', '/about', '/contact', '/imprint', '/privacy', ...cases.map((c) => `/work/${c.slug}`)];
 let written = 0;
@@ -84,6 +118,16 @@ for (const path of paths) {
     html = html.replace('</head>', `    ${links.join('\n    ')}\n  </head>`);
 
     const prefix = LOCALES[locale].prefix;
+    const address = `${prefix}${prefix && path === '/' ? '' : path}` || '/';
+    const slug = /^\/work\/([\w-]+)$/.exec(path)?.[1];
+    if (slug) html = html.replace('</head>', `    ${caseAssets(slug)}\n  </head>`);
+    try {
+      const body = await render(address, locale, locale === 'en' ? {} : dicts[locale]);
+      html = html.replace('<div id="root"></div>', `<div id="root" data-path="${address}">${body}</div>`);
+    } catch (error) {
+      // the page still works (the app draws it in the browser), it just isn't saved with its content
+      console.warn(`pages: could not render ${address}: ${error.message}`);
+    }
     const file = path === '/' ? (prefix ? `${prefix}.html` : '/index.html') : `${prefix}${path}.html`;
     const out = join(DIST, file);
     if (!existsSync(dirname(out))) mkdirSync(dirname(out), { recursive: true });
@@ -91,4 +135,5 @@ for (const path of paths) {
     written++;
   }
 }
+rmSync(SSR_OUT, { recursive: true, force: true });
 console.log(`pages: wrote ${written} HTML files${SITE ? '' : ' (no SITE_URL: addresses are relative)'}`);

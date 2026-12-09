@@ -3,7 +3,7 @@ import { useParams } from 'react-router-dom';
 import { PlaceholderPage } from './PlaceholderPage';
 import { findProject, workTypeLabels } from '../content/projects';
 import { Suspense } from 'react';
-import { caseFooterColors, caseStudies } from './cases';
+import { caseFooterColors, caseStudies, readyCase } from './cases';
 import { t } from '../i18n/translate';
 
 /** /work/[slug]: the designed case study when there is one, otherwise a placeholder page. */
@@ -11,6 +11,16 @@ export function ProjectPage() {
   const { slug = '' } = useParams();
   const project = findProject(slug);
   if (!project) return <NotFoundPage />;
+  // already downloaded (a saved page being taken over, or the build saving it): drawn directly,
+  // so the page is taken over in one pass with the rest of the site
+  const Ready = readyCase(project.slug);
+  if (Ready)
+    return (
+      <>
+        <Ready />
+        <BackToTop />
+      </>
+    );
   const CaseStudy = caseStudies[project.slug];
   if (CaseStudy)
     return (

@@ -37,6 +37,24 @@ export function preloadCase(slug: string) {
   void loaders[slug]?.();
 }
 
+// case studies already downloaded, by slug: rendered directly, without suspending
+const ready: Record<string, ComponentType> = {};
+
+/** A case study that is already downloaded, if any. */
+export const readyCase = (slug: string): ComponentType | undefined => ready[slug];
+
+/**
+ * Downloads a case study and resolves once it is ready. The browser calls it before taking over
+ * a saved case page, so the page is taken over in one pass, with nothing left waiting.
+ */
+export function loadCase(slug: string): Promise<unknown> {
+  const load = loaders[slug];
+  if (!load) return Promise.resolve();
+  return load().then((Case) => {
+    ready[slug] = Case;
+  });
+}
+
 /** Each case's dark page colour, carried into the footer so the page ends on one surface. */
 export const caseFooterColors: Record<string, string> = {
   'arctic-arena': arcticArenaTheme.base,

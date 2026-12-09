@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { BrowserRouter, matchPath, Route, Routes, useLocation, useNavigationType } from 'react-router-dom';
+import { StaticRouter } from 'react-router-dom/server';
 import { SiteHeader } from './components/layout/SiteHeader';
 import { SiteFooter } from './components/layout/SiteFooter';
 import { AboutPage } from './pages/AboutPage';
@@ -140,6 +141,19 @@ export function App({ initialLocale }: { initialLocale: Locale }) {
         <BrowserRouter key={locale} basename={basenameFor(locale) || undefined}>
           <Shell />
         </BrowserRouter>
+      )}
+    </LocaleProvider>
+  );
+}
+
+/** The same app at a fixed address, for the build to save each page as full HTML (entry-server). */
+export function StaticApp({ locale, location }: { locale: Locale; location: string }) {
+  return (
+    <LocaleProvider initial={locale}>
+      {() => (
+        <StaticRouter location={location} basename={basenameFor(locale) || undefined}>
+          <Shell />
+        </StaticRouter>
       )}
     </LocaleProvider>
   );

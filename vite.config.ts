@@ -57,6 +57,9 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, '.', '');
   const siteUrl = (env.SITE_URL || '').replace(/\/$/, '');
   return {
+    // a list of the built files per source module: scripts/og/pages.mjs reads it to link a case
+    // study's own stylesheet and script into its saved page (then deletes it)
+    build: { manifest: true },
     plugins: [
       react(),
       {
